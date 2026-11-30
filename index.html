@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>공허 기생충 v128</title>
+<title>공허 기생충 v129</title>
 <style>
 :root{--bg:#120e1a;--fg:#ece6f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120e1a;--fg:#ece6f7}}
@@ -22,7 +22,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Apple 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js"></script>
 <script>
 // ===== 멈춤 대책: 오류 보고 · 루프 보호 · 감시견 (v33) =====
-window.VP_VER='v128';
+window.VP_VER='v129';
 // 전체 화면 (v41)
 window.vpFS={ok(){return !!(document.fullscreenEnabled||document.webkitFullscreenEnabled)},on(){return !!(document.fullscreenElement||document.webkitFullscreenElement)},
  toggle(){try{if(this.on()){const f=document.exitFullscreen||document.webkitExitFullscreen;f&&f.call(document);return true}if(!this.ok())return false;const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;const r=f.call(e,{navigationUI:'hide'});
@@ -57,7 +57,9 @@ const rnd=n=>Math.random()*n|0,pick=a=>a[rnd(a.length)];
 const CRM=2,NPHY=new Set(['거품 분사','떨어지는 종유석','수정 새끼 게','달라붙은 새끼 게','정동 지뢰','수정 가시','정동 파편']);
 const CRP=0.03;
 const STLP=.2;
-const C3CD=1.1,C3P=.05,GDK_HPM=1.2,GDK_STUNM=1,GDK_DMGM=1.05,HCR_HPM=1.1,HCR_DMGM=1.05,OBS_HPM=.9,OBS_DMGM=.85;
+const C3CD=1.1,C3P=.05,GDK_HPM=.97,GDK_STUNM=1,GDK_DMGM=.88,HCR_HPM=.92,HCR_DMGM=.88,OBS_HPM=.78,OBS_DMGM=.72;
+// v129 최종 보스 손잡이: 체력 · 플레이어가 받는 피해 · 스킬 사이 쉬는 시간 · 여왕 노출 시간
+const SW_HPM=1.4,SW_DMGM=1.45,SW_CDM=.85,SW_EXM=.95;
 const DSHCD=4,CAR_BASE=.15,CAR_STUN=2,MBCAR={gdk:1};
 const CRR=1;
 const MBQ={p:{q:'허기의 왕관',b:'허기의 왕관',s:'통째 삼키기',d:'턱들이 흩어져 사냥하거나 하늘에서 내리꽂는 동안 가운데 구멍을 물 수 있다 — 붉은 표식이 붙은 유충은 왕관에 닿기 전에 먼저 먹을 것.',sd:'앞의 적 하나를 큰 칼날 턱으로 물어 삼킨다 — 체력 30% 이하 일반 몬스터는 통째로 삼키고 체력 25% 회복, 그 밖엔 물기 ×3 피해 + 출혈 · 재사용 6초'},c:{q:'정동 집게왕의 수정 동굴',b:'정동 집게왕',s:'수정 돌진',d:'등의 정동이 갑주처럼 단단해 물어도 잘 들어가지 않는다 — 돌진은 수정 기둥을 부수며 달려오고, 부서진 기둥의 파편을 먹어 등에 수정을 채운 뒤 몸 공격을 수정으로 막으면 기절한다. 떨어진 종유석은 새 수정 기둥이 된다. 체력이 반으로 줄면 큰 집게를 넓게 휘두른다.',sd:'짧게 돌진해 처음 부딪힌 적에게 큰 피해를 주고 멀리 밀쳐 낸다 · 재사용 7초'},v:{q:'틈 너머의 관찰자',b:'틈 너머의 관찰자',s:'균열 도약',d:'시선 안에 오래 있으면 응시가 차오른다 — 떠 있는 갑주 조각 그림자에 숨을 것. 가장자리에서 뜬 눈을 모두 물어 감기면 큰 눈이 끌려 나온다.',sd:'바라보는 쪽으로 순간이동하고 도착한 자리에서 균열이 터진다 · 재사용 7초'}};
@@ -256,7 +258,7 @@ function z2Tex(s){
   x.fillStyle='#ffe066';x.fillRect(11,19,1,1);x.fillRect(18,19,1,1);x.fillStyle='#fff8c0';x.fillRect(11,18,1,1);x.fillRect(18,18,1,1);
   x.fillStyle='#24093c';x.fillRect(12,23,6,1);x.fillStyle='#ff9ad8';x.fillRect(13,23,1,1);x.fillRect(16,23,1,1)});
  // 빛 포자
- tex(s,'lsp',12,12,2,x=>{disc(x,6,6,5.6,'rgba(255,214,90,.22)');disc(x,6,6,4.2,'rgba(255,224,102,.45)');disc(x,6,6,2.8,'#ffd040');disc(x,6,6,1.8,'#fff4b0');x.fillStyle='#ffffff';x.fillRect(5,5,1,1);x.fillStyle='#ffcf40';x.fillRect(6,0,1,2);x.fillRect(6,10,1,2);x.fillRect(0,6,2,1);x.fillRect(10,6,2,1)});
+ tex(s,'lsp',12,12,2,x=>{disc(x,6,6,5.6,'rgba(130,220,255,.22)');disc(x,6,6,4.2,'rgba(160,232,255,.45)');disc(x,6,6,2.8,'#6fd4ff');disc(x,6,6,1.8,'#dcf6ff');x.fillStyle='#ffffff';x.fillRect(5,5,1,1);x.fillStyle='#7fdcff';x.fillRect(6,0,1,2);x.fillRect(6,10,1,2);x.fillRect(0,6,2,1);x.fillRect(10,6,2,1)});
  tex(s,'lar',12,3,2,x=>{x.fillStyle='#7a5410';x.fillRect(0,0,11,3);x.fillStyle='#ffd040';x.fillRect(1,1,9,1);x.fillStyle='#ffffff';x.fillRect(8,1,4,1)});
  // 감시자 (정예): 오른쪽을 보는 갑각 생물 · 등의 발광 기관에서 미끼 줄기가 머리 앞으로
  tex(s,'wd',34,28,2,x=>{el(x,16,24,14,3,'rgba(0,0,0,.45)');
@@ -301,8 +303,8 @@ function poolTex(s,key,lb,b){const W=Math.ceil((b.X-b.x)/2),H=Math.ceil((b.Y-b.y
  tex(s,key,W,H,2,x=>{for(let v=0;v<H;v++)for(let u=0;u<W;u++){const wx=b.x+u*2+1,wy=b.y+v*2+1;
    if(!In(wx,wy)){if(In(wx,wy-4)){x.fillStyle='rgba(0,0,0,.25)';x.fillRect(u,v,1,1)}continue}
    const ed=!In(wx-2,wy)||!In(wx+2,wy)||!In(wx,wy-2)||!In(wx,wy+2),lip=!In(wx,wy-4);
-   let c=ed?'#08140c':Dp(wx,wy)?'#123220':lip?'#3e8a46':'#205a30';if(!ed&&Math.random()<.04)c='#8ae6a0';x.fillStyle=c;x.fillRect(u,v,1,1)}
-  for(let n=0;n<lb.length*2;n++){const l=pick(lb),a=Math.random()*6.283,r=Math.random()*.6,bx=(l.x+Math.cos(a)*l.rx*r-b.x)/2,by=(l.y+Math.sin(a)*l.ry*r-b.y)/2;disc(x,bx,by,1.4,'#4aa060');x.fillStyle='#c0ffd0';x.fillRect(bx-1|0,by-1|0,1,1)}})}
+   let c=ed?'#06121a':Dp(wx,wy)?'#0f2a30':lip?'#2e6c68':'#1a4a4c';if(!ed&&Math.random()<.04)c='#7ad8d0';x.fillStyle=c;x.fillRect(u,v,1,1)}
+  for(let n=0;n<lb.length*2;n++){const l=pick(lb),a=Math.random()*6.283,r=Math.random()*.6,bx=(l.x+Math.cos(a)*l.rx*r-b.x)/2,by=(l.y+Math.sin(a)*l.ry*r-b.y)/2;disc(x,bx,by,1.4,'#3a8c86');x.fillStyle='#b8f4ee';x.fillRect(bx-1|0,by-1|0,1,1)}})}
 
 // ===== 구역 생성 (4x4 방 격자) =====
 function gen(z=1){
@@ -548,7 +550,7 @@ class G extends Phaser.Scene{
   // 이미 장애물과 겹쳐 있으면(산호가 다시 자란 경우 등) 빠져나올 수 있게 그대로 움직인다
   if(this.blk(o.x,o.y,m,nc)){o.x=x;o.y=y;return}
   if(!this.blk(x,y,m,nc)){o.x=x;o.y=y}else if(!this.blk(x,o.y,m,nc))o.x=x;else if(!this.blk(o.x,y,m,nc))o.y=y}
- hurt(d,src,m){if(this.dshI>0){this.dshDodge(src);return}if(this.wallT>0){if(m&&m.on&&!this.wallR){this.wallR=1;this.time.delayedCall(250,()=>{this.wallR=0});if(m.k=='em'&&m.ph==2)this.dmgM(m,d*.8,1);else this.dmgM(m,d);this.dtx(m.x,m.y-18,'방벽 반사 '+Math.round(d),'#9fd8ff')}return}if(this.inv>0)return;if(this.lin.c>=2&&this.cry>0&&d>0){this.cryBlock(d,src,m);return}this.inv=.5;this.lastHit={src:src||'공격',t:this.time.now};const L=this.lin;
+ hurt(d,src,m){if(this.dshI>0){this.dshDodge(src);return}if(this.wallT>0){if(m&&m.on&&!this.wallR){this.wallR=1;this.time.delayedCall(250,()=>{this.wallR=0});if(m.k=='em'&&m.ph==2)this.dmgM(m,d*.8,1);else this.dmgM(m,d);this.dtx(m.x,m.y-18,'방벽 반사 '+Math.round(d),'#9fd8ff')}return}if(this.inv>0)return;if(this.swOn&&this.swOn.on)d*=SW_DMGM*Phaser.Math.Clamp(1+.03*(this.plv-12),.85,1.25);if(this.lin.c>=2&&this.cry>0&&d>0){this.cryBlock(d,src,m);return}this.inv=.5;this.lastHit={src:src||'공격',t:this.time.now};const L=this.lin;
   let cb=1;
   const dd=d*this.dmt*cb;this.en-=dd;this.bd.forEach(o=>o.setTint(0xff6a8a));this.time.delayedCall(150,()=>this.bd.forEach(o=>o.clearTint()));this.cameras.main.shake(70,.0015);
   if(L.c>=1&&m&&m.on&&dd>0){const rd=dd/cb*(L.c>=3?.75:.4),kd=m.k=='em'&&m.ph==2?this.dmgM(m,rd*.8,1):this.dmgM(m,rd);this.dtx(m.x,m.y-18,'반사 '+Math.round(rd),'#9fd8ff');if(kd&&L.c>=3&&this.cry<CRM)this.cry++}}
@@ -953,8 +955,8 @@ class G extends Phaser.Scene{
   const ex=ox+Math.cos(a)*L,ey=oy+Math.sin(a)*L,g=this.add.graphics().setDepth(41);g.lineStyle(16,0xff5a5a,.5).lineBetween(ox,oy,ex,ey).lineStyle(5,0xfff0f0,1).lineBetween(ox,oy,ex,ey);this.tweens.add({targets:g,alpha:0,duration:350,onComplete:()=>g.destroy()});this.cameras.main.shake(140,.006);
   const p=this.pl,px=p.x-ox,py=p.y-oy,t=px*Math.cos(a)+py*Math.sin(a),n=Math.abs(-px*Math.sin(a)+py*Math.cos(a));if(t>-6&&t<L+10&&n<18){this.inv=0;this.hurt(Math.round(C.WD.dmg*(m.df||1)),'감시자의 광선',m)}}
  // 빛줄기: 등불 기둥(회전) + 감시자의 미끼 등불 · 기둥·바위가 그림자를 만든다
- beams(){const a=this.cur,B=[];for(const w of a.tw||[])B.push({x:w.x,y:w.y,a:w.a,hw:w.hw,len:w.len,c:0xfff0b0,o:28});
-  for(const m of a.en)if(m.on&&m.k=='wd'&&m.spr&&(m.wlit=0,m.st!='cool'&&m.st!='fire'))B.push({x:m.x+Math.cos(m.fa)*32,y:m.y+Math.sin(m.fa)*32,a:m.fa,hw:m.st=='charge'?.09:.24,len:460,c:m.st=='charge'?0xff4a4a:0xfff0b0,o:4,m});return B}
+ beams(){const a=this.cur,B=[];for(const w of a.tw||[])B.push({x:w.x,y:w.y,a:w.a,hw:w.hw,len:w.len,c:0xcfe6ff,o:28});
+  for(const m of a.en)if(m.on&&m.k=='wd'&&m.spr&&(m.wlit=0,m.st!='cool'&&m.st!='fire'))B.push({x:m.x+Math.cos(m.fa)*32,y:m.y+Math.sin(m.fa)*32,a:m.fa,hw:m.st=='charge'?.09:.24,len:460,c:m.st=='charge'?0xff4a4a:0xcfe6ff,o:4,m});return B}
  beamU(dt){const a=this.cur,p=this.pl,D=this.bmD,G=this.bmG,now=this.time.now;for(const w of a.tw||[])w.a+=w.spd*dt;
   D.clear().fillStyle(0x05030c,.52).fillRect(0,0,800,360);G.clear();let lit=0;
   for(const b of this.beams()){const n=20,pts=[{x:b.x,y:b.y}],rl=[];
@@ -964,7 +966,7 @@ class G extends Phaser.Scene{
    G.fillStyle(b.c,.35).fillCircle(b.x,b.y,9).fillStyle(0xffffff,.5).fillCircle(b.x,b.y,4);
    const pa=Phaser.Math.Angle.Wrap(Math.atan2(p.y-b.y,p.x-b.x)-b.a),pd=Math.hypot(p.x-b.x,p.y-b.y);let h=0;if(Math.abs(pa)<b.hw&&pd>b.o-8&&this.zone(p.x,p.y+4)!=2){const i=Math.round((pa+b.hw)/(2*b.hw)*n);h=pd<rl[i]+8?1:0}
    if(h)lit=1;if(b.m)b.m.wlit=h}
-  for(const m of a.en)if(m.on&&m.k=='lsp'&&m.spr)G.fillStyle(0xffe066,.16).fillCircle(m.spr.x,m.spr.y,16);
+  for(const m of a.en)if(m.on&&m.k=='lsp'&&m.spr)G.fillStyle(0x8fdcff,.16).fillCircle(m.spr.x,m.spr.y,16);
   if(lit&&!this.lit){for(const m of a.en)if(m.on&&!m.k&&(m.st=='idle'||m.st=='hunt'||m.st=='eat')){m.st='chase';m.prey=null;m.side=Math.random()<.5?1:-1;this.exc(m)}}
   this.lit=lit;if(!this.litTx)this.litTx=this.add.text(0,0,'빛에 노출됨',ST({fontSize:'10px',color:'#ffe066',fontStyle:'bold'})).setOrigin(.5).setDepth(61);this.litTx.setVisible(!!lit).setPosition(p.x,p.y-26)}
  // ===== 진화 나무 (시작 설명서 + 플레이 중 퀘스트창) =====
@@ -2276,7 +2278,7 @@ class G extends Phaser.Scene{
   this.zi=3;this.boss=true;this.exR=0;this.exT=0;this.zt0=this.time.now;if(this.exTx)this.exTx.setVisible(false);if(this.hvT)this.hvT.setVisible(false);
   const room={r:0,c:0,d:{N:0,S:0,W:0,E:0},ct:{},hp:{},obs:[],zn:[],food:[],en:[],seen:1,tr:'void',dd:5};
   for(const[c,r]of[[3,2],[16,2],[3,6],[16,6]])room.food.push({t:'s',c,r,p:0,on:1});
-  const lv=Math.min(18,this.plv+2),MH=Math.round(760+84*this.plv);
+  const lv=Math.min(18,this.plv+2),MH=Math.round((760+84*this.plv)*SW_HPM);
   room.en.push({k:'sw',x:400,y:170,on:1,mh:MH,hp:MH,lv,df:1+.025*(lv-1),ph:1,st:'intro',cd:1,gone:1,ex:0});
   this.lv={rooms:[room],start:room,exit:null,at:(r,c)=>r==0&&c==0?room:null};
   const p=this.pl;p.setPosition(400,292);p.setVelocity(0,0);this.vx=this.vy=this.jx=this.jy=0;this.ang=-Math.PI/2;this.sp.forEach((q,i)=>{q.x=400;q.y=296+7*(i+1)});this.en=Math.min(this.emax,this.en+40);this.inv=2;this.rwo=[];this.emb=[];this.emPull=null;this.emMir=0;
@@ -2303,7 +2305,7 @@ class G extends Phaser.Scene{
  swHurt(m,v,src,cd){const now=this.time.now;if(cd&&(m.hc||0)>now)return;if(cd)m.hc=now+cd*1000;this.hurt(Math.round(v*m.df),src,m)}
  swFood(m,x,y,n){for(let i=0;i<n;i++){let q=null;for(const o of m.P)if(o.on&&Math.random()<.2){q=o;break}if(q)q.on=0;if(this.cur.food.filter(f=>f.on).length>=6)break;
   const fx=Phaser.Math.Clamp((q?q.x:x)+(Math.random()-.5)*50,60,740),fy=Phaser.Math.Clamp((q?q.y:y)+(Math.random()-.5)*36,60,300),cr=this.lin.c>=2&&(m.fdN=(m.fdN||0)+1)%2==0,f={t:cr?'c':'s',x:fx,y:fy,c:-1,r:-1,p:0,on:1};f.spr=this.add.image(fx,fy,this.fTex(f)).setDepth(5);this.cur.food.push(f)}}
- swExpose(m,t,food){if(m.MC&&--m.mcLeft<=0)this.swMcMerge(m);for(const q of m.P)q.cc=undefined;m.st='expose';m.tm=t;m.ex=1;m.gone=0;m.sk=null;m.hzF=null;this.emPull=null;if(food){this.swFood(m,m.x,m.y,food);if(this.lin.v>=1)this.ess(this.lin.v>=3?3:1,m.x,m.y)}
+ swExpose(m,t,food){if(m.MC&&--m.mcLeft<=0)this.swMcMerge(m);for(const q of m.P)q.cc=undefined;m.st='expose';m.tm=t*SW_EXM;m.ex=1;m.gone=0;m.sk=null;m.hzF=null;this.emPull=null;if(food){this.swFood(m,m.x,m.y,food);if(this.lin.v>=1)this.ess(this.lin.v>=3?3:1,m.x,m.y)}
   m.exN=(m.exN||0)+1;if(m.exN<=3)this.dtx(400,64,'지금 여왕을 무시오','#ffe066')}
  swPick(m){const P2=m.ph==2;m.seq++;
   if(m.seq%2==1)return pick(['fist','wave',P2?'ringc':'ringr']);
@@ -2318,7 +2320,7 @@ class G extends Phaser.Scene{
   if(m.ph==1&&m.hp<=m.mh*.5){this.swTrans(m);return}
   m.hzF=null;
   if(m.st=='idle'){m.ex=0;this.swIdle(m,dt,p);m.cd-=dt;if(m.cd<=0){const k=this.swPick(m);m.st='sk';m.sk={k,t:0};this['sw_'+k+'0'](m,p,m.sk)}}
-  else if(m.st=='expose'){m.tm-=dt;this.swScatter(m,dt);if(m.tm<=0){m.ex=0;m.st='idle';m.cd=m.ph==2?.6:.9}}
+  else if(m.st=='expose'){m.tm-=dt;this.swScatter(m,dt);if(m.tm<=0){m.ex=0;m.st='idle';m.cd=(m.ph==2?.6:.9)*SW_CDM}}
   else if(m.st=='sk'){const K=m.sk;K.t+=dt;if(this['sw_'+K.k](m,dt,p,K)){K.done=1}if(K.done&&m.st=='sk')this.swExpose(m,K.ex??1,K.food||0)}
   this.swMove(m,dt,m.st=='sk'?(m.sk&&m.sk.kf):0);
   // 여왕
@@ -3150,6 +3152,7 @@ class G extends Phaser.Scene{
   if(m.st=='dart')this.mv(m,Math.cos(an)*v*dt,Math.sin(an)*v*dt,12);else this.steer(m,an+wig,v,dt,12);
   if(a.vt){const w=this.flowAt(m.x,m.y);this.mv(m,w[0]*.35*dt,w[1]*.35*dt,12)}
   const mx=m.x-ox,my=m.y-oy;if(Math.hypot(mx,my)>.2)m.dir=Math.atan2(my,mx);
+  if(!m.spr||!m.on)return;
   // 반투명 주기 5.2초: 3초 또렷 → 0.5초 흐려짐 → 1.2초 반투명(완전히 사라지지는 않음) → 0.5초 돌아옴
   const t=((now/1000+(m.to||0))%5.2);let al=t<3?1:t<3.5?1-(t-3)/.5*.74:t<4.7?.26+.05*Math.sin(now/90):.26+(t-4.7)/.5*.74;
   const sw=Math.sin(now/90+(m.ph||0))*.08;m.spr.setPosition(m.x,m.y).setRotation((m.dir??an)+Math.PI/2+sw).setAlpha(al);
@@ -3513,7 +3516,7 @@ class G extends Phaser.Scene{
   const dk=this.cur.tr=='dark';for(const m of this.cur.en)if(m.lvT)m.lvT.setVisible(false);
   for(const m of this.cur.en)if(m.on&&m.spr&&!(m.k=='rek'&&m.st!='up'&&m.st!='dig')){if(m.k=='rw'){this.rwBar(g,m);continue}if(m.k=='em'){this.emBar(g,m);continue}if(m.k=='sw'){this.swBar(g,m);continue}if(m.mb){this.mbBar(g,m);continue}if(dk&&this.lin.v<1&&Math.hypot(m.x-this.pl.x,m.y-this.pl.y)>110)continue;if(m.k=='lmp'&&m.spr.alpha<.6)continue;
    const mh=m.mh||MON(m.k).hp,r=Math.max(0,Math.min(1,m.hp/mh)),w=({rek:34,gna:22,vdl:16,spn:22,lsp:14,qn:46,wd:52})[m.k]||28,yy=m.spr.y-(m.k=='gna'?18*(m.sz||1):({rek:36,vdl:16,spn:20,lsp:16,qn:38,wd:34})[m.k]||22);
-   g.fillStyle(0x12091f,.85).fillRect(m.spr.x-w/2-1,yy-1,w+2,6);if(m.lvT&&m.k!='vdl'&&m.k!='lsp'){const df=m.lv-this.plv,lc=df>=2?'#ff7a7a':df<=-2?'#a0a0b8':'#ffffff';m.lvT.setVisible(true).setPosition(m.spr.x-w/2-3,yy+2);if(m.lvc!==lc){m.lvT.setColor(lc);m.lvc=lc}}g.fillStyle(({gna:0x7cc4ff,rek:0xc070ff,vdl:0xffe066,spn:0xd070ff,lsp:0xffe066,qn:0xff6ab0,wd:0xff9a4a})[m.k]||0xff4a6a).fillRect(m.spr.x-w/2,yy,w*r,4);if(!m.k||m.k=='rek'){const hv=Math.max(0,(m.hg??70)/100);g.fillStyle(0x12091f,.85).fillRect(m.spr.x-w/2-1,yy+5,w+2,4);g.fillStyle(m.hg<40?0xff7a2a:0xffd060).fillRect(m.spr.x-w/2,yy+6,w*hv,2)}}
+   g.fillStyle(0x12091f,.85).fillRect(m.spr.x-w/2-1,yy-1,w+2,6);if(m.lvT&&m.k!='vdl'&&m.k!='lsp'){const df=m.lv-this.plv,lc=df>=2?'#ff7a7a':df<=-2?'#a0a0b8':'#ffffff';m.lvT.setVisible(true).setPosition(m.spr.x-w/2-3,yy+2);if(m.lvc!==lc){m.lvT.setColor(lc);m.lvc=lc}}g.fillStyle(({gna:0x7cc4ff,rek:0xc070ff,vdl:0xffe066,spn:0xd070ff,lsp:0x8fdcff,qn:0xff6ab0,wd:0xff9a4a})[m.k]||0xff4a6a).fillRect(m.spr.x-w/2,yy,w*r,4);if(!m.k||m.k=='rek'){const hv=Math.max(0,(m.hg??70)/100);g.fillStyle(0x12091f,.85).fillRect(m.spr.x-w/2-1,yy+5,w+2,4);g.fillStyle(m.hg<40?0xff7a2a:0xffd060).fillRect(m.spr.x-w/2,yy+6,w*hv,2)}}
   {const a='Lv.'+this.plv,b=Math.ceil(this.en)+'/'+this.emax+(this.lin.c>=3&&!this.rvU?' ✦':'');if(this.t1.text!==a)this.t1.setText(a);if(this.tHp&&this.tHp.text!==b)this.tHp.setText(b)}
   {let hint=this.molts>=this.lmax()?((this.zi||1)<2?'1구역 변이 한계 (3/3)':'변이 한계 도달 (5/5)'):'진화 완료';if(this.canMolt())hint='탈피 가능 (적이 없을 때)';else{let b=null,br=-1;for(const k of LK){const t=this.lin[k];if(this.molts>=this.lmax()||t>=3||(t==2&&!LK.some(o=>o!=k&&this.lin[o]>=1)))continue;const r=this.lavail(k)/this.lcost(k);if(r>br){br=r;b=k}}if(b)hint=LN[b]+' '+(this.lin[b]+1)+'단계 '+Math.max(0,this.lavail(b))+' / '+this.lcost(b)}
    if(0){if(!this.rgT)this.rgT=LK.map((k,i)=>this.add.text(684+i*40,150,LN[k][0],ST({fontSize:'11px',fontStyle:'bold',color:LCS[k]})).setOrigin(.5).setDepth(61));
