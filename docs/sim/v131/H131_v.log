@@ -1,0 +1,12 @@
+{"tag":"H131","lin":"v","seed":1001,"res":"dead","wall":262,"t":1885.3,"lv":10,"linEnd":"p3c0v2","ended":"허기의 턱 — 내리꽂기에 쓰러졌다","ev":[["2구역",955,"Lv4","p2c0v1"],["퀘스트","p",1821,"Lv10","p3c0v2"],["중간보스","p",1824,"Lv10"],["끝",1885,"허기의 턱 — 내리꽂기에 쓰러졌다"]],"mb":{"k":"p","win":false,"minE":0.01},"sw":null,"dmgTop":[["허기의 턱 — 내리꽂기",228],["땅울음의 물기",149],["가시 산호충의 가시",106],["땅울음의 솟구치기",71],["낫그늘의 할퀴기",68]],"flags":[],"eco":["fl>fs","fu>h","fs>fu","gna>fc","kha>fl","kha>fs"],"ecoN":86,"ecoOff":{"gna>fc":244,"lmp>fs":171,"fl>fs":436,"kha>fl":154,"kha>fs":360,"kha>lmp":13,"vtx>lmp":12,"rek>fl":1,"fu>h":69,"fs>fu":66,"rek>gna":30,"rock>gna":22,"kha>h":7,"rek>fs":33,"lmp>fl":9},"assist":["200초 봇 보조: 탈피 방1,2 (52,48) go W pts3 탈피가능pc","330초 봇 보조: 옆 방으로 방1,2 (52,304) go E pts0 탈피가능","825초 봇 보조: 탈피 방0,1 (621,168) go E pts3 탈피가능pc","955초 봇 보조: 출구로 방0,1 (621,168) go E pts0 탈피가능","1410초 봇 보조: 옆 방으로 방3,2 (708,304) fight pts3 탈피가능pc","1820초 봇 보조: 탈피 방3,1 (675,184) go E pts3 탈피가능pc"],"errs":[],"mon":[1865,2,10,"p3c0v2",129,286,17,0,88],"monMax":[313,286,186,3,98]}
+{"tag":"H131","lin":"v","seed":1002,"res":"eval-error","wall":332,"t":745,"lv":7,"linEnd":"p0c1v2","flags":[],"assist":[],"errs":["EVAL page.evaluate: Target page, context or browser has been closed"],"mon":[725,1,7,"p0c1v2",176,208,49,0,44],"monMax":[334,209,146,4,75]}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+browser.newPage: Target page, context or browser has been closed
+    at /home/claude/play/fullx.js:7:53 {
+  log: []
+}
+
+Node.js v22.23.5
