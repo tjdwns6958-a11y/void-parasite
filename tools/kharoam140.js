@@ -1,0 +1,8 @@
+const {chromium}=require('playwright');const GF=process.argv[2]||'game140.html',TAG=process.argv[3]||'r';
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl']});const p=await b.newPage({viewport:{width:800,height:360},deviceScaleFactor:1});const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
+await p.addInitScript(()=>{window.__vpNoTree=1;window.__vpNoSave=1;window.__vpZ=1;let a=99;Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}});
+await p.goto('file:///home/claude/play/'+GF);await p.waitForFunction(()=>window.GAME&&GAME.scene.getScene('G')&&GAME.scene.getScene('G').pl,null,{timeout:30000});await p.waitForTimeout(1200);await p.mouse.click(400,338);await p.waitForTimeout(400);await p.mouse.click(400,338);await p.waitForTimeout(600);
+await p.evaluate(()=>{const G=GAME,s=G.scene.getScene('G');if(s.hint)s.hint.destroy();s.inv=1e9;s.hurt=()=>{};G.loop.sleep();s.tweens.getDelta=function(){return 16.667*this.timeScale};window.__T=performance.now();window.STEP=n=>{for(let i=0;i<n;i++){__T+=16.667;G.step(__T,16.667)}};
+ const a=s.lv.rooms.find(r=>r!==s.lv.start&&r.en.filter(e=>!e.k).length>=2)||s.lv.rooms[1];a.en=a.en.filter(e=>!e.k).map(e=>({...e,v140:1,st:'idle',hg:60}));a.food=[];s.enter(a);s.pl.body.reset(60,330)});
+const st=[];for(let i=0;i<90;i++){await p.evaluate(()=>{const s=GAME.scene.getScene('G');s.pl.body.reset(60,330);s.pl.setVelocity(0,0);STEP(3)});if(i%15==0)st.push(await p.evaluate(()=>GAME.scene.getScene('G').cur.en.filter(m=>!m.k).map(m=>m.st+(m.hid?'*':'')).join(',')));await p.screenshot({path:`kr_${TAG}_${String(i).padStart(2,'0')}.png`})}
+console.log(st,errs);await b.close()})();

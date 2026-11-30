@@ -1,0 +1,10 @@
+const {chromium,devices}=require('playwright');
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl']});const ctx=await b.newContext({...devices['iPhone 13 landscape']});const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
+const W=ms=>p.waitForTimeout(ms);const V=p.viewportSize();console.log(V);
+await p.addInitScript(()=>{window.__vpNoSave=1});
+await p.goto('file:///home/claude/play/game146.html');await W(5000);await p.screenshot({path:'audit/ph0_title.png'});
+const tap=async(x,y)=>{const s=await p.evaluate(()=>[GAME.canvas.getBoundingClientRect().left,GAME.canvas.getBoundingClientRect().top,GAME.canvas.getBoundingClientRect().width/800]);await p.touchscreen.tap(s[0]+x*s[2],s[1]+y*s[2])};
+await tap(400,246);await W(1200);await p.screenshot({path:'audit/ph1_tut.png'});await tap(400,338);await W(800);await p.screenshot({path:'audit/ph2_tut2.png'});await tap(400,338);await W(2000);await p.screenshot({path:'audit/ph3_play.png'});
+await W(6000);await p.screenshot({path:'audit/ph4_play.png'});
+await p.evaluate(()=>{const s=GAME.scene.scenes[0];s.org=s.mn=s.ve=50;s.moltOpen()});await W(800);await p.screenshot({path:'audit/ph5_molt.png'});
+console.log(errs,await p.evaluate(()=>[VZ,innerWidth,innerHeight,devicePixelRatio]));await b.close()})();

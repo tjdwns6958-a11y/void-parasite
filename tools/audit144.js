@@ -1,0 +1,14 @@
+const {chromium}=require('playwright');const O='audit/';
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl']});const p=await b.newPage({viewport:{width:800,height:360},deviceScaleFactor:1});const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,160)));
+const W=ms=>p.waitForTimeout(ms);const S=(f,a)=>p.evaluate(f,a);
+await p.addInitScript(()=>{window.__vpZ=1;window.__vpNoTitle=1;window.__vpNoSave=1});
+await p.goto('file:///home/claude/play/game144.html');await W(600);await p.screenshot({path:O+'00_load.png'});await W(3900);await p.screenshot({path:O+'01_title.png'});
+await p.mouse.click(400,338);await W(800);await p.screenshot({path:O+'02_title2.png'});await p.mouse.click(400,338);await W(1500);await p.screenshot({path:O+'03_start.png'});
+await W(4000);await p.screenshot({path:O+'04_start4s.png'});
+await p.keyboard.press('Escape');await W(600);await p.screenshot({path:O+'05_pause.png'});await p.keyboard.press('Escape');await W(600);
+await S(()=>{const s=GAME.scene.scenes[0];s.org=s.mn=s.ve=50;s.moltOpen()});await W(800);await p.screenshot({path:O+'06_molt.png'});
+await S(()=>{const s=GAME.scene.scenes[0];if(s.molt){s.molt.sel='p';s.moltDone()}});await W(1500);await p.screenshot({path:O+'07_after_molt.png'});
+await S(()=>{const s=GAME.scene.scenes[0];const r=s.lv.rooms.find(r=>r!==s.lv.start&&r.en.length>=3);s.enter(r);s.pl.body.reset(400,300)});await W(1500);await p.screenshot({path:O+'08_fight.png'});
+await S(()=>{const s=GAME.scene.scenes[0];s.inv=0;s.hp=1;try{s.hurt(50,'시험')}catch(e){}});await W(4000);await p.screenshot({path:O+'09_over.png'});
+await W(3000);await p.screenshot({path:O+'10_over2.png'});
+console.log(errs);await b.close()})();
