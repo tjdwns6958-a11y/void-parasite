@@ -1,0 +1,9 @@
+{"win":true,"st":{},"dead":false,"time":46.2,"hp":"obs:0/645","minE":79,"emax":140,"bdmg":27.5,"dmg":{"나선 구체":43,"앵무조개의 눈빛":14},"bites":36,"lin":"p1c1v3","errors":[],"vpErr":0,"blk":[0,0,0,0]}
+{"win":true,"st":{},"dead":false,"time":49.6,"hp":"obs:0/645","minE":59,"emax":140,"bdmg":27.5,"dmg":{"관찰자의 광선":8,"나선 구체":43,"공허 촉수":25},"bites":54,"lin":"p1c1v3","errors":[],"vpErr":0,"blk":[0,0,0,0]}
+{"win":true,"st":{},"dead":false,"time":46,"hp":"obs:0/645","minE":83,"emax":140,"bdmg":27.5,"dmg":{"관찰자의 광선":8,"나선 구체":44},"bites":35,"lin":"p1c1v3","errors":[],"vpErr":0,"blk":[0,0,0,0]}
+{"win":false,"st":{},"dead":true,"time":58.2,"hp":"obs:47/645","minE":0,"emax":135,"bdmg":25.6,"dmg":{"관찰자의 광선":8,"가장자리 눈의 빛살":10,"나선 구체":58,"공허 촉수":75,"앵무조개의 눈빛":14,"먹물 파동":17},"bites":33,"lin":"p1c1v3","errors":[],"vpErr":0,"blk":[0,0,0,0]}
+{"win":true,"st":{},"dead":false,"time":48.2,"hp":"obs:0/645","minE":73,"emax":140,"bdmg":27.5,"dmg":{"가장자리 눈의 빛살":10,"앵무조개의 눈빛":28,"공허 촉수":25},"bites":42,"lin":"p1c1v3","errors":[],"vpErr":0,"blk":[0,0,0,0]}
+{"win":false,"st":{},"dead":true,"time":50.4,"hp":"obs:105/645","minE":6,"emax":135,"bdmg":25.6,"dmg":{"촉수 내려찍기":45,"나선 구체":29,"공허 촉수":50,"앵무조개의 눈빛":14,"먹물 파동":17},"bites":34,"lin":"p1c1v3","errors":[],"vpErr":0,"blk":[0,0,0,0]}
+{"win":true,"st":{},"dead":false,"time":55.1,"hp":"obs:0/645","minE":58,"emax":140,"bdmg":27.5,"dmg":{"관찰자의 광선":8,"가장자리 눈의 빛살":10,"나선 구체":44,"촉수 내려찍기":15},"bites":43,"lin":"p1c1v3","errors":[],"vpErr":0,"blk":[0,0,0,0]}
+{"win":true,"st":{},"dead":false,"time":42.5,"hp":"obs:0/645","minE":41,"emax":140,"bdmg":27.5,"dmg":{"나선 구체":71,"공허 촉수":25},"bites":30,"lin":"p1c1v3","errors":[],"vpErr":0,"blk":[0,0,0,0]}
+v human 8 WIN 6/8 avgTime 49.5
