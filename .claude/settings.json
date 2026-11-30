@@ -14,7 +14,7 @@
     }
   },
   "enabledPlugins": {
-    "design@knowledge-work-plugins": false,
+    "design@knowledge-work-plugins": true,
     "playwright@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": false,
     "feature-dev@claude-plugins-official": false,
