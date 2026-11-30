@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>공허 기생충 v133</title>
+<title>공허 기생충 v134</title>
 <style>
 :root{--bg:#120e1a;--fg:#ece6f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120e1a;--fg:#ece6f7}}
@@ -22,7 +22,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Apple 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js"></script>
 <script>
 // ===== 멈춤 대책: 오류 보고 · 루프 보호 · 감시견 (v33) =====
-window.VP_VER='v133';
+window.VP_VER='v134';
 // 전체 화면 (v41)
 window.vpFS={ok(){return !!(document.fullscreenEnabled||document.webkitFullscreenEnabled)},on(){return !!(document.fullscreenElement||document.webkitFullscreenElement)},
  toggle(){try{if(this.on()){const f=document.exitFullscreen||document.webkitExitFullscreen;f&&f.call(document);return true}if(!this.ok())return false;const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;const r=f.call(e,{navigationUI:'hide'});
@@ -511,7 +511,7 @@ class G extends Phaser.Scene{
     if(ty=='hole'){const im=this.add.image(x,y,'hole').setDepth(.7);this.dec.push(im);this.tweens.add({targets:im,scaleX:1.04,scaleY:.97,duration:900,yoyo:true,repeat:-1,ease:'Sine.inOut'})}
     else if(ty=='vort'){if(!(a.vt&&a.vk==k))this.vtxOut(x,y)}
     else{const g=this.add.image(x,y,'wglow').setDepth(.8).setTint(0xb070ff).setAlpha(.6).setScale(.5),im=this.add.image(x,y,'rift').setDepth(5.5);this.dec.push(g,im);this.tweens.add({targets:im,scaleX:{from:.85,to:1.15},duration:600,yoyo:true,repeat:-1,ease:'Sine.inOut'});this.rfs.push([x,y])}}}
-  this.minPts=[];this.v117Frame(a);this.ecoBg(a);this.ecoRecap(a);
+  this.minPts=[];this.v117Frame(a);this.ecoBg(a);this.ecoRecap(a);this.v134Room(a);
   (a.gm||[]).forEach(([x,y,v])=>{const im=this.add.image(x,y,v?'mush':'moss').setDepth(45);this.dec.push(im);this.tweens.add({targets:im,alpha:{from:.75,to:1},duration:900+Math.random()*600,yoyo:true,repeat:-1})});
   const grp=new Map();a.obs.forEach(o=>{this.walls.create(...P(o[0],o[1]),'blk').setVisible(false);if(!grp.has(o[3]))grp.set(o[3],[]);grp.get(o[3]).push(o)});
   grp.forEach((cs,g)=>{const[,,w,,si,ac,ar]=cs[0];
@@ -3070,7 +3070,7 @@ class G extends Phaser.Scene{
     }
    if(hold&&f===tg&&!(f.ready>t)&&!(this.sil>0)){f.p+=dt/C.F[f.t].t;this.moEat=f}else f.p=Math.max(0,f.p-dt*2);
    if(f.p>=1)this.consume(f)}
-  this.bcd-=dt;this.inv-=dt;this.sil=Math.max(0,(this.sil||0)-dt);if(a.vt)this.swirl(dt);this.regen(dt);this.ecoU(dt);this.v131U(dt);this.gateU(t,p);if(this.rfs&&this.rfs.length&&Math.random()<.3){const[x,y]=pick(this.rfs),an=Math.random()*6.283,b=this.add.circle(x+Math.cos(an)*22,y+Math.sin(an)*28,1.5,0xe0a0ff,.9).setDepth(12);this.tweens.add({targets:b,x,y,alpha:0,duration:500,onComplete:()=>b.destroy()})}if(this.dk){this.dk.clear().fill(0x05030a,.94).erase('lit',p.x-110,p.y-106);if(a.gm){if(!this.lsm)this.lsm=this.make.image({key:'lit',add:false});for(const[x,y]of a.gm){this.lsm.setScale(.48+Math.sin(t/400+x)*.04).setPosition(x,y);this.dk.erase(this.lsm)}}}
+  this.bcd-=dt;this.inv-=dt;this.sil=Math.max(0,(this.sil||0)-dt);if(a.vt)this.swirl(dt);this.regen(dt);this.ecoU(dt);this.v131U(dt);this.v134U(dt);this.gateU(t,p);if(this.rfs&&this.rfs.length&&Math.random()<.3){const[x,y]=pick(this.rfs),an=Math.random()*6.283,b=this.add.circle(x+Math.cos(an)*22,y+Math.sin(an)*28,1.5,0xe0a0ff,.9).setDepth(12);this.tweens.add({targets:b,x,y,alpha:0,duration:500,onComplete:()=>b.destroy()})}if(this.dk){this.dk.clear().fill(0x05030a,.94).erase('lit',p.x-110,p.y-106);if(a.gm){if(!this.lsm)this.lsm=this.make.image({key:'lit',add:false});for(const[x,y]of a.gm){this.lsm.setScale(.48+Math.sin(t/400+x)*.04).setPosition(x,y);this.dk.erase(this.lsm)}}}
   if(a.wtc){this.pt2=(this.pt2||0)-dt;if(this.pt2<=0){this.pt2=.18;const cx=(a.wtc[0]+1)*C.T,cy=(a.wtc[1]+.2)*C.T,b=this.add.circle(cx+(Math.random()-.5)*110,cy+(Math.random()-.5)*60,1.5,Math.random()<.5?0xffe080:0xb0ffc0,.9).setDepth(12);this.tweens.add({targets:b,y:b.y+30+Math.random()*30,x:b.x+(Math.random()-.5)*30,alpha:0,duration:1800,onComplete:()=>b.destroy()})}}
   this.atkU(dt,k);
   this.req=0;this.linPre();if(this.bmD)this.beamU(dt);else this.lit=0;this.foe(dt,p);this.linPost(dt);this.prjU(dt,p);this.eprjU(dt,p);this.mbU(dt,p);if(this.cine)return;if(this.cur.cor)this.corU();this.pprjU(dt);this.famU(dt);
@@ -3665,6 +3665,25 @@ class G extends Phaser.Scene{
    if(R()<.85){g.lineStyle(wd,vc,va);g.beginPath();g.moveTo(pts[0][0],pts[0][1]);pts.forEach(p=>g.lineTo(p[0],p[1]));g.strokePath()}
    if(R()<.6){const q=pts[(pts.length*.6)|0];g.lineStyle(1,vc,va*.7);g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[0]+Math.cos(an+1)*10,q[1]+Math.sin(an+1)*5);g.strokePath()}}
   this.tweens.add({targets:g,alpha:{from:.5+R()*.2,to:1},duration:1800+(sd%9)*300,yoyo:true,repeat:-1,ease:'Sine.inOut'})}
+
+ // ===================== v134 맵·인터페이스: 처음 봐도 알 수 있게 =====================
+ // ① 통로: 바깥을 가리키는 바닥 화살표(맥박) + 그 너머 방 이름(가 본 방=종류, 안 가 본 방=?, 출구=출구)
+ // ② 처음 들어간 방: 방 이름 밑에 사는 것 한 줄  ③ 먹이·사체·결정에 처음 다가가면 한 번 설명
+ v134Room(a){if(this.boss||this.mbOn||!a||!this.lv||!this.lv.at)return;const D={N:[-1,0],S:[1,0],W:[0,-1],E:[0,1]},P={N:[400,48,0,-1],S:[400,314,0,1],W:[48,180,-1,0],E:[752,180,1,0]};
+  for(const k in D){if(!a.d||!a.d[k]||(a.ct&&a.ct[k]&&a.ct[k]!='cave'))continue;const b=this.lv.at(a.r+D[k][0],a.c+D[k][1]);if(!b)continue;const[x,y,dx,dy]=P[k],g=this.add.graphics().setDepth(.9);this.dec.push(g);
+   for(let i=0;i<3;i++){const cx=x+dx*i*10,cy=y+dy*i*10,px=-dy,py=dx;g.lineStyle(5,0x0b0814,.35);g.beginPath();g.moveTo(cx-px*9-dx*5,cy-py*9-dy*5);g.lineTo(cx,cy);g.lineTo(cx+px*9-dx*5,cy+py*9-dy*5);g.strokePath();g.lineStyle(2.5,0xe8ecff,.85-i*.2);g.beginPath();g.moveTo(cx-px*9-dx*5,cy-py*9-dy*5);g.lineTo(cx,cy);g.lineTo(cx+px*9-dx*5,cy+py*9-dy*5);g.strokePath()}
+   this.tweens.add({targets:g,alpha:{from:.35,to:1},duration:1100,yoyo:true,repeat:-1,ease:'Sine.inOut'});
+   const nm=b===this.lv.exit&&b.seen?'출구':b.seen?(b.tr&&TR[b.tr]?TR[b.tr][0]:'방'):'?',lx=k=='N'||k=='S'?x+52:k=='W'?x+16:x-16,ly=k=='N'||k=='S'?y:y-34;
+   const t=this.add.text(lx,ly,nm,ST({fontSize:'10px',color:nm=='?'?'#a89fd0':nm=='출구'?'#ff9ac0':'#e0d8ff',backgroundColor:'#0b0814aa',padding:{x:4,y:1}})).setOrigin(.5).setDepth(46).setAlpha(.9);this.dec.push(t)}
+  if(!a.v134){a.v134=1;const N={kha:'낫그늘',rek:'땅울음',gna:'유생',lmp:'칠성장어',spn:'가시 산호충',wd:'감시자',qn:'산호 여왕',vdl:'보이드링',lsp:'빛 포자'},C={};
+   for(const e of a.en)if(e.on){const k=e.k||'kha';if(N[k])C[N[k]]=(C[N[k]]||0)+1}const F={l:'개구리',s:'진드기',c:'결정'};for(const f of a.food)if(f.on&&F[f.t])C[F[f.t]]=(C[F[f.t]]||0)+1;
+   const parts=Object.entries(C).map(([n,c])=>n+' '+c);if(parts.length&&a!==this.lv.start){const t=this.add.text(400,48,parts.join(' · '),ST({fontSize:'10px',color:'#c8c0e8',backgroundColor:'#0b0814cc',padding:{x:6,y:2}})).setOrigin(.5).setDepth(61).setAlpha(0);this.dec.push(t);this.tweens.add({targets:t,alpha:1,duration:300,hold:2600,yoyo:true,onComplete:()=>t.destroy()})}}}
+ v134U(dt){if(this.boss||this.mbOn||this.over||this.cine||!this.cur)return;this.v134c=(this.v134c||0)-dt;if(this.v134c>0)return;this.v134c=.25;const T=this.v134T||(this.v134T={}),p=this.pl,touch=this.sys.game.device.input.touch;
+  const tip=(f,k,txt)=>{T[k]=1;const t=this.add.text(f.spr.x,f.spr.y-22,txt,ST({fontSize:'10px',color:'#e8e0ff',backgroundColor:'#0b0814dd',padding:{x:6,y:3}})).setOrigin(.5,1).setDepth(95).setAlpha(0);this.dec.push(t);this.tweens.add({targets:t,alpha:1,duration:250,hold:3200,yoyo:true,onComplete:()=>t.destroy()})};
+  for(const f of this.cur.food){if(!f.on||!f.spr)continue;const d=Math.hypot(f.spr.x-p.x,f.spr.y-p.y);if(d>70)continue;
+   if((f.t=='s'||f.t=='l')&&!T.food){tip(f,'food',touch?'먹이 — 섭취 버튼을 누르고 있으면 먹는다':'먹이 — W를 누르고 있으면 먹는다');return}
+   if(f.t=='h'&&!T.h){tip(f,'h','사체 — 먹으면 회복 · 두면 균사가 덮어 분해한다');return}
+   if(f.t=='c'&&!T.c){tip(f,'c','결정 — 무기물(갑각 재료) · 섭취로 먹는다');return}}}
 
  hud(){
   const g=this.gfx;g.clear();const GL=this.gL,GR=this.gR;GL.clear();GR.clear();
