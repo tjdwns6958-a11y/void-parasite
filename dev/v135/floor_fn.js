@@ -1,0 +1,13 @@
+
+ v117Floor(){const FV=window.__flv||FLV,st=this.v117Bg(),z=Math.min(3,this.zi||1),key='fl135_'+FV+st+z;if(this.textures.exists(key))return key;
+  const W=800,H=360,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d'),im=x.createImageData(W,H),d=im.data,S=z*31+st.charCodeAt(0),
+   base=z==1?[58,53,70]:z==2?[22,17,36]:[13,10,25],q=v=>Math.max(0,Math.min(255,Math.round(v/3)*3));
+  const CS=FV==2?72:FV==1?88:58,seed=[];if(st=='A'&&FV!=3)for(let j=-1;j<=Math.ceil(H/CS)+1;j++)for(let i=-1;i<=Math.ceil(W/CS)+1;i++)seed.push([i,j,(i+.15+.7*v117h(i,j,S))*CS,(j+.15+.7*v117h(i,j,S+5))*CS]);
+  for(let py=0;py<H;py++)for(let px=0;px<W;px++){const o=(py*W+px)*4,n=v117f(px/34,py/34,S),fine=v117h(px,py,S+9);let k=.82+.36*n+(fine-.5)*.1,add=[0,0,0];
+   if(st=='A'&&FV==3){const mt=v117f(px/120,py/120,S+21),ri=1-Math.abs(2*v117f(px/64,py/64,S+12)-1);k*=.9+.2*mt+(v117h(px,py,S+30)-.5)*.04;if(ri>.985&&v117f(px/40,py/40,S+13)>.55)k*=.86;if(fine>.996)add=[30,40,70]}
+   else if(st=='A'){const ci=Math.floor(px/CS),cj=Math.floor(py/CS);let d1=1e9,d2=1e9,c1=null;for(let j=cj-1;j<=cj+1;j++)for(let i=ci-1;i<=ci+1;i++){const s=seed[(j+1)*(Math.ceil(W/CS)+3)+(i+1)];if(!s)continue;const dd=Math.hypot(px-s[2],py-s[3]);if(dd<d1){d2=d1;d1=dd;c1=s}else if(dd<d2)d2=dd}
+    const e=(d2-d1)/2,brk=v117f(px/28,py/28,S+11),w=FV==1?Math.max(0,Math.min(1,(brk-.38)/.2)):FV==2?Math.max(0,Math.min(1,(brk-.58)/.15)):1,EW=FV==2?.8:1.1;k*=.95+.1*v117h(c1[0],c1[1],S+3);if(FV){k*=.96+.08*Math.min(1,e/(CS*.35));k*=.94+.12*v117f(px/120,py/120,S+21)}if(e<EW){k*=1-(FV?(z==1?.18:.26)*w:(z==1?.24:.34));if(v117h(px,py,S+4)<(z==1?.03:.012))add=v117h(px,py,S+6)<(z==1?.25:.5)?[60,40,110]:[30,80,100]}if(z>=2&&e<2.4){const vv=v117f(px/110,py/110,S+9),th=z==2?.6:.46;if(vv>th){const w=Math.min(1,(vv-th)*9)*(1-e/2.4);add=[add[0]+70*w,add[1]+18*w,add[2]+130*w]}}else if(e<2.6)k*=FV?1-.06*w:.88}
+   else if(st=='B'){const v=1-Math.abs(2*v117f(px/90,py/90,S+2)-1),v2=1-Math.abs(2*v117f(px/38,py/38,S+7)-1);if(v>.975)add=[14+30*(v-.975)*40,4,26+40*(v-.975)*40];else if(v2>.985)add=[8,2,16];k*=.9+.2*v117n(px/12,py/12,S+3)}
+   else{const rp=Math.sin((px*.55+py)*.11+v117f(px/70,py/70,S+3)*7);k*=.9+.1*rp;if(fine>.993)add=[40,34,60];else if(fine<.004)add=v117h(px,py,S+8)<.5?[20,50,80]:[50,26,80]}
+   d[o]=q(base[0]*k+add[0]);d[o+1]=q(base[1]*k+add[1]);d[o+2]=q(base[2]*k+add[2]);d[o+3]=255}
+  x.putImageData(im,0,0);const t=this.textures.addCanvas(key,cv);t.setFilter(Phaser.Textures.FilterMode.NEAREST);return key}
