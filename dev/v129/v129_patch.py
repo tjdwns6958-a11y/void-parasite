@@ -6,8 +6,8 @@
 import sys, os
 P = sys.argv[1] if len(sys.argv) > 1 else 'index.html'
 A = dict(a.split('=') for a in sys.argv[2:])
-# 기본값 = v129 채택안 (봇 human 기준: 중간 보스 Lv8 약 55% 승 < 최종 보스 Lv12 약 40% 승 — DEVLOG 114절)
-K = dict(SW_HPM='1.4', SW_DMGM='1.45', SW_CDM='.85', SW_EXM='.95', HCR_HPM='.92', HCR_DMGM='.88', GDK_HPM='.97', GDK_DMGM='.88', OBS_HPM='.78', OBS_DMGM='.72')
+# 기본값 = v129 채택안 (봇 human 기준: 중간 보스 Lv9 약 65% 승 > 최종 보스 Lv12 약 40% 승 — DEVLOG 114절)
+K = dict(SW_HPM='1.35', SW_DMGM='1.4', SW_CDM='.85', SW_EXM='1', HCR_HPM='1.0', HCR_DMGM='.95', GDK_HPM='.85', GDK_DMGM='.72', OBS_HPM='.75', OBS_DMGM='.7')
 K.update(A)
 s = open(P, encoding='utf-8').read()
 def rep(old, new, cnt=1):
