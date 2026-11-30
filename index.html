@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>공허 기생충 v143</title>
+<title>공허 기생충 v144</title>
 <style>
 :root{--bg:#120e1a;--fg:#ece6f7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#120e1a;--fg:#ece6f7}}
@@ -22,7 +22,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,"Apple 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.80.1/phaser.min.js"></script>
 <script>
 // ===== 멈춤 대책: 오류 보고 · 루프 보호 · 감시견 (v33) =====
-window.VP_VER='v143';
+window.VP_VER='v144';
 // 전체 화면 (v41)
 window.vpFS={ok(){return !!(document.fullscreenEnabled||document.webkitFullscreenEnabled)},on(){return !!(document.fullscreenElement||document.webkitFullscreenElement)},
  toggle(){try{if(this.on()){const f=document.exitFullscreen||document.webkitExitFullscreen;f&&f.call(document);return true}if(!this.ok())return false;const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;const r=f.call(e,{navigationUI:'hide'});
@@ -884,7 +884,7 @@ class G extends Phaser.Scene{
   this.bd.forEach(o=>{o.setTintFill(0xffffff);this.time.delayedCall(140,()=>o.clearTint())});
   this.pop(LN[k]+' 계통 '+this.lin[k]+'단계 · '+ND[k][this.lin[k]-1][0],p.x,p.y-10)}
  // ----- 계통 능력 -----
- dtx(x,y,t,c){if(x==400&&y<90){if(this.bHint){this.tweens.killTweensOf(this.bHint);this.bHint.destroy()}const tx=this.bHint=this.add.text(400,66,t,ST({fontSize:'13px',color:c,fontStyle:'bold',backgroundColor:'#0c0816cc',padding:{x:10,y:5},align:'center',wordWrap:{width:620}})).setOrigin(.5).setDepth(72).setAlpha(0);this.tweens.add({targets:tx,alpha:1,duration:150});this.tweens.add({targets:tx,alpha:0,delay:2400,duration:400,onComplete:()=>{if(this.bHint===tx)this.bHint=null;tx.destroy()}});return}const tx=this.add.text(x,y,t,ST({fontSize:'12px',color:c,fontStyle:'bold'})).setOrigin(.5).setDepth(70);this.tweens.add({targets:tx,y:y-24,alpha:0,duration:700,onComplete:()=>tx.destroy()})}
+ dtx(x,y,t,c){if(x==400&&y<90){if(this.hint){this.tweens.killTweensOf(this.hint);this.hint.destroy();this.hint=null}if(this.bHint){this.tweens.killTweensOf(this.bHint);this.bHint.destroy()}const tx=this.bHint=this.add.text(400,76,t,ST({fontSize:'13px',color:c,fontStyle:'bold',backgroundColor:'#0c0816cc',padding:{x:10,y:5},align:'center',wordWrap:{width:620}})).setOrigin(.5).setDepth(72).setAlpha(0);this.tweens.add({targets:tx,alpha:1,duration:150});this.tweens.add({targets:tx,alpha:0,delay:2400,duration:400,onComplete:()=>{if(this.bHint===tx)this.bHint=null;tx.destroy()}});return}const tx=this.add.text(x,y,t,ST({fontSize:'12px',color:c,fontStyle:'bold'})).setOrigin(.5).setDepth(70);this.tweens.add({targets:tx,y:y-24,alpha:0,duration:700,onComplete:()=>tx.destroy()})}
  dmgM(m,d,q){if(!m.on)return 0;if(!q)d*=this.dmul(m);m.hp-=d;if(!q&&m.spr){m.spr.setTintFill(0xffffff);this.time.delayedCall(70,()=>{if(m.spr)m.spr.clearTint()})}if(m.hp<=0){this.kill(m);return 1}return 0}
  gulp(m){const x=m.x,y=m.y;this.kill(m);this.hasteT=3;this.dtx(x,y-16,'통째 삼키기!','#ff7a9a');for(let i=0;i<8;i++){const an=i/8*6.283,b=this.add.circle(x+Math.cos(an)*22,y+Math.sin(an)*22,2.5,0xff7a9a).setDepth(12);this.tweens.add({targets:b,x:this.pl.x,y:this.pl.y,alpha:0,duration:260,onComplete:()=>b.destroy()})}if(this.lin.p>=2)this.feed()}
  feed(){if(this.feast<5){this.feast++;this.recalc()}this.en=Math.min(this.emax,this.en+8);this.dtx(this.pl.x,this.pl.y-26,'포식 +8','#ff9ac0')}
@@ -3626,13 +3626,13 @@ class G extends Phaser.Scene{
   if(F.length>60)a.food=F.filter(f=>f.on);if(E.length>30)a.en=E.filter(e=>e.on)}
  // 관찰 기록: 화면 안에서 처음 본 먹이 관계마다 한 번 알려 줌 (생태 관찰 n/N)
  ecoNote(p,q,x,y){if(!ECO[p]||!ECO[q])return;const k=p+'>'+q;this.ecoN=(this.ecoN||0)+1;(this.ecoSeen=this.ecoSeen||{});if(this.ecoSeen[k])return;this.ecoSeen[k]=1;
-  const n=Object.keys(this.ecoSeen).length,txt=ECO[p].n+' → '+ECO[q].n;if(x!=null)this.dtx(x,y-16,txt,'#9fe8c0');if(!this.boss&&!this.mbOn)this.dtx(400,64,'생태 관찰 '+n+'/'+ECON+' — '+txt+(ECO[q].v?' ('+ECO[q].v+')':''),'#9fe8c0')}
+  const n=Object.keys(this.ecoSeen).length,txt=ECO[p].n+' → '+ECO[q].n;const bn=!this.boss&&!this.mbOn;if(x!=null&&!bn)this.dtx(x,y-16,txt,'#9fe8c0');if(bn)this.dtx(400,64,'생태 관찰 '+n+'/'+ECON+' — '+txt+(ECO[q].v?' ('+ECO[q].v+')':''),'#9fe8c0')}
 
  // 다시 들어온 방: 자리를 비운 사이 그 방에서 일어난 일(화면 밖 생태) 한 줄 요약
  ecoRecap(a){const e=a.eh,first=!a.ecoV;a.eh=null;a.ecoV=1;if(!e||first||this.boss||this.mbOn)return;
   const V={'kha>fl':['낫그늘이 청개구리를','번 먹음'],'kha>fs':['낫그늘이 진드기를','번 먹음'],'kha>lmp':['낫그늘이 칠성장어를','번 사냥'],'kha>h':['낫그늘이 사체를','번 먹음'],'rek>fs':['땅울음이 진드기를','번 먹음'],'rek>fl':['땅울음이 청개구리를','번 먹음'],'rek>gna':['땅울음이 유생을','번 사냥'],'rek>lmp':['땅울음이 칠성장어를','번 사냥'],'lmp>fs':['칠성장어가 진드기를','번 먹음'],'lmp>fl':['칠성장어가 청개구리를','번 먹음'],'fl>fs':['청개구리가 진드기를','번 먹음'],'gna>fc':['유생이 결정을','번 갉음'],'fu>h':['균사가 사체를','번 분해'],'fs>fu':['균사 자리에서 진드기가','마리 생겨남'],'vtx>lmp':['소용돌이에서 칠성장어가','마리 나옴'],'rock>gna':['바위틈에서 유생이','마리 깨어남']};
   const parts=Object.entries(e).filter(([k])=>V[k]).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([k,n])=>V[k][0]+' '+n+V[k][1]);if(!parts.length)return;
-  const t=this.add.text(400,96,'자리를 비운 사이 — '+parts.join(' · '),ST({fontSize:'11px',color:'#a8f0c8',backgroundColor:'#0b0814ee',padding:{x:7,y:4}})).setOrigin(.5).setDepth(96).setAlpha(0);this.dec.push(t);
+  const t=this.add.text(400,104,'자리를 비운 사이 — '+parts.join(' · '),ST({fontSize:'11px',color:'#a8f0c8',backgroundColor:'#0b0814ee',padding:{x:7,y:4}})).setOrigin(.5).setDepth(96).setAlpha(0);this.dec.push(t);
   this.tweens.add({targets:t,alpha:1,duration:400,hold:4200,yoyo:true,onComplete:()=>t.destroy()})}
 
  // ===================== v131 광물 성장체(옛 '결정 나무') =====================
@@ -4148,6 +4148,18 @@ window.VPS=VPS;
 })();
 (()=>{const P=G.prototype,bc=P.bsClose;P.bsClose=function(...a){try{localStorage.setItem('vp_seen','1')}catch(e){}return bc.apply(this,a)};
  const cr=P.create;P.create=function(...a){const r=cr.apply(this,a);const c=this.cameras.main,o=c.shake.bind(c);c.shake=(d,i,...q)=>{const k=[1,.45,0][VPS.ST.shk||0];if(!k)return c;return o(d,(i==null?.005:i)*k,...q)};return r}})();
+// ===================== v144 타격 멈춤 · 끝 화면 정리 =====================
+(()=>{const P=G.prototype,W=(name,f)=>{const o=P[name];if(typeof o!='function')return;P[name]=function(...a){return f.call(this,o,a)}};
+ const hpSum=s=>{let h=0;if(s.cur)for(const m of s.cur.en)if(m.on)h+=m.hp||0;return h};
+ // 아주 짧게 멈춤: 맞힘 35ms · 처치 65ms · 맞음 55ms (설정 '화면 흔들림 끔'이면 절반)
+ P.hstop=function(sec){if(this.over||this.paused||this.cine)return;sec*=VPS.ST.shk==2?.5:1;if(!(this.__hs>0)){try{this.physics.world.pause()}catch(e){}}this.__hs=Math.max(this.__hs||0,sec)};
+ W('update',function(o,a){if(this.__hs>0){this.__hs-=(a[1]||16)/1000;if(this.__hs<=0){this.__hs=0;if(!this.paused&&!this.over)try{this.physics.world.resume()}catch(e){}}return}return o.apply(this,a)});
+ W('bite',function(o,a){const h0=hpSum(this),k0=this.kc||0;const r=o.apply(this,a);if((this.kc||0)>k0)this.hstop(.065);else if(hpSum(this)<h0-.01)this.hstop(.035);return r});
+ W('hurt',function(o,a){const e0=this.en;const r=o.apply(this,a);if(this.en<e0-2)this.hstop(.055);return r});
+ // 끝 화면 뒤로 조작 안내·알림이 비치지 않게
+ W('end',function(o,a){for(const k of['hint','bHint'])if(this[k]){try{this.tweens.killTweensOf(this[k]);this[k].destroy()}catch(e){}this[k]=null}this.__hs=0;return o.apply(this,a)});
+ W('ending',function(o,a){for(const k of['hint','bHint'])if(this[k]){try{this.tweens.killTweensOf(this[k]);this[k].destroy()}catch(e){}this[k]=null}this.__hs=0;return o.apply(this,a)});
+})();
 window.__vpBoot=()=>{if(window.GAME)return;window.GAME=new Phaser.Game({type:Phaser.AUTO,parent:'game',width:C.W*VZ,height:C.H*VZ,backgroundColor:'#120e1a',fps:{target:60,limit:60},render:{antialias:false,powerPreference:'default'},
  physics:{default:'arcade',arcade:{debug:false}},
  scale:{mode:Phaser.Scale.FIT,autoCenter:Phaser.Scale.CENTER_BOTH},scene:G})};{const L=Object.values(window.__v116Im||{}).concat(Object.values(window.__v120Im||{}),Object.values(window.__v123Im||{}),Object.values(window.__v124Im||{}),Object.values(window.__v125Im||{}),Object.values(window.__v126Im||{}),Object.values(window.__v127Im||{}),Object.values(window.__v128Im||{}),Object.values(window.__v131Im||{}),Object.values(window.__v135Im||{}),Object.values(window.__v136Im||{}),Object.values(window.__v137Im||{}),Object.values(window.__v139Im||{}));Promise.race([Promise.all(L.map(i=>i.decode?i.decode().catch(()=>0):0)),new Promise(r=>setTimeout(r,1500))]).then(()=>__vpBoot())}
