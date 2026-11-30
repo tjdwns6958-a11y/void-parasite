@@ -1,0 +1,7 @@
+{"win":true,"st":{"spinW":1,"spin":1,"crown":6,"scatter":3,"clamp":3},"dead":false,"time":42.3,"hp":"hcr:30/697","minE":57,"emax":151,"bdmg":29.4,"dmg":{"허기의 턱":44,"허기의 턱 — 내리꽂기":119},"bites":21,"lin":"p3c1v1","errors":[],"vpErr":0,"blk":[0,0,0,0]}
+{"win":true,"st":{"clamp":3,"crown":6,"scatter":3,"spinW":1,"spin":1},"dead":false,"time":37,"hp":"hcr:36/697","minE":121,"emax":151,"bdmg":29.4,"dmg":{"허기의 턱 — 내리꽂기":51,"허기의 턱":24},"bites":19,"lin":"p3c1v1","errors":[],"vpErr":0,"blk":[0,0,0,0]}
+{"win":true,"st":{"jrain":2,"crown":5,"scatter":2,"spinW":1,"spin":1,"clamp":1},"dead":false,"time":36.9,"hp":"hcr:0/697","minE":78,"emax":151,"bdmg":29.4,"dmg":{"허기의 턱":18,"허기의 턱 — 내리꽂기":103},"bites":21,"lin":"p3c1v1","errors":[],"vpErr":0,"blk":[0,0,0,0]}
+{"win":true,"st":{"clamp":2,"crown":6,"scatter":3,"spinW":1,"spin":1,"jrain":1},"dead":false,"time":38,"hp":"hcr:20/697","minE":92,"emax":151,"bdmg":29.4,"dmg":{"허기의 턱":28,"허기의 턱 — 내리꽂기":71},"bites":20,"lin":"p3c1v1","errors":[],"vpErr":0,"blk":[0,0,0,0]}
+{"win":true,"st":{"jrain":2,"crown":2,"scatter":1},"dead":false,"time":22.7,"hp":"hcr:19/697","minE":78,"emax":151,"bdmg":29.4,"dmg":{"허기의 턱 — 내리꽂기":88,"허기의 턱":10},"bites":19,"lin":"p3c1v1","errors":[],"vpErr":0,"blk":[0,0,0,0]}
+{"win":true,"st":{"spinW":1,"spin":1,"crown":5,"clamp":2,"scatter":2,"jrain":1},"dead":false,"time":35.3,"hp":"hcr:20/697","minE":68,"emax":151,"bdmg":29.4,"dmg":{"허기의 턱 — 맞물림":56,"허기의 턱":28,"허기의 턱 — 내리꽂기":69},"bites":20,"lin":"p3c1v1","errors":[],"vpErr":0,"blk":[0,0,0,0]}
+p human 9 WIN 6/6 avgTime 35.4
