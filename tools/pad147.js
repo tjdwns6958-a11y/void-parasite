@@ -4,8 +4,8 @@ await p.addInitScript(()=>{window.__vpZ=1;window.__vpNoSave=1;const pad={connect
 const W=ms=>p.waitForTimeout(ms),S=(f,a)=>p.evaluate(f,a);
 const btn=async(i,ms=120)=>{await S(i=>{__pad.buttons[i].pressed=true},i);await W(ms);await S(i=>{__pad.buttons[i].pressed=false},i);await W(150)};
 const st=()=>S(()=>{const s=GAME.scene.scenes[0];return {ttl:!!s.ttO,bs:!!s.bsO,paused:!!s.paused,pz:!!s.pzo,molt:!!s.molt,over:!!s.over,x:Math.round(s.pl.x),molts:s.molts,dsh:!!(s.dsh||s.dshI>0)}});
-await p.goto('file:///home/claude/play/game147.html');await W(4500);const L=[];L.push(['시작',await st()]);
-await btn(0);await W(500);L.push(['A(제목)',await st()]);await btn(0);await W(500);await btn(0);await W(1200);L.push(['A,A(설명)',await st()]);
+await p.goto('file:///home/claude/play/game151.html');await W(4500);const L=[];L.push(['시작',await st()]);
+await btn(0);await W(500);L.push(['A(제목)→난이도',await S(()=>!!GAME.scene.scenes[0].dfO)]);await btn(0);await W(500);L.push(['A(쉬움)',await st()]);await btn(0);await W(500);await btn(0);await W(1200);L.push(['A,A(설명)',await st()]);
 const x0=(await st()).x;await S(()=>{__pad.axes[0]=1});await W(900);await S(()=>{__pad.axes[0]=0});await W(200);L.push(['스틱 오른쪽',(await st()).x-x0]);
 await S(()=>{window.__bc=0;const s=GAME.scene.scenes[0],o=s.bite.bind(s);s.bite=(...a)=>{__bc++;return o(...a)}});await btn(0);await W(300);L.push(['A 공격 횟수',await S(()=>__bc)]);
 await btn(9);await W(500);L.push(['START',await st()]);await p.screenshot({path:'audit/pad_pause.png'});await btn(9);await W(500);L.push(['START 다시',await st()]);
