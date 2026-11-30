@@ -1,0 +1,16 @@
+const {chromium}=require('playwright');const fs=require('fs');const GF=process.argv[2],OUT=process.argv[3],TAG=process.argv[4],MOCK=TAG=='after';fs.mkdirSync(OUT,{recursive:true});
+const MP=fs.readFileSync(__dirname+'/mockpatch.js','utf8');
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl']});const errs=[];
+const mk=async()=>{const p=await b.newPage({viewport:{width:800,height:360}});p.on('pageerror',e=>errs.push(e.message.slice(0,200)));await p.addInitScript(()=>{window.__vpNoTree=1;window.__vpNoSave=1;window.__vpZ=1;window.__vpNoTitle=1;let a=4242;window.__rs=v=>{a=v};Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}});
+ await p.goto('file://'+GF);await p.waitForFunction(()=>window.GAME&&GAME.scene.getScene('G')&&GAME.scene.getScene('G').pl,null,{timeout:30000});
+ await p.addScriptTag({content:MP});await p.evaluate(m=>{GAME.loop.sleep();window.__T=performance.now();window.STEP=n=>{for(let i=0;i<n;i++){__T+=16.667;GAME.step(__T,16.667)}};__rs(777);if(m)__mockApply();const s=GAME.scene.getScene('G');if(s.hint)s.hint.destroy()},MOCK);return p};const W=(p,n)=>p.evaluate(n=>STEP(n),n);
+const E=(p,f,a)=>p.evaluate(f,a);const shot=(p,n)=>p.screenshot({path:`${OUT}/${n}.png`});
+let p=await mk();await W(p,90);await E(p,()=>GAME.scene.getScene('G').pz());await W(p,36);await shot(p,'01_pause');await p.close();
+p=await mk();await E(p,()=>{const s=GAME.scene.getScene('G');s.inv=0;s.dshI=0;s.wallT=0;s.en=1;s.lastHit={src:'낫그늘의 할퀴기',t:s.time.now};s.hurt(50,'낫그늘의 할퀴기')});await W(p,132);await shot(p,'02_gameover');await p.close();
+p=await mk();await E(p,m=>{const s=GAME.scene.getScene('G');s.inv=1e9;s.enter(s.lv.exit);s.pl.body.reset(400,300)});await W(p,90);await E(p,m=>{const s=GAME.scene.getScene('G');if(m)s.__exitGold();STEP(2)},MOCK);await shot(p,'03_exit');await p.close();
+p=await mk();await E(p,()=>{const s=GAME.scene.getScene('G');s.inv=1e9;__rs(4242);s.nextZone()});await W(p,90);await E(p,()=>{const s=GAME.scene.getScene('G');const r=s.lv.rooms.find(r=>r.tr=='coral');if(r){s.enter(r);s.pl.body.reset(400,330)}});await W(p,240);await shot(p,'04_coral');await p.close();
+p=await mk();await E(p,m=>{const s=GAME.scene.getScene('G');s.inv=1e9;s.plv=9;s.lin={p:1,c:3,v:1};s.recalc();s.mqStart('c');s.mbEnter();if(m)s.__gdkTone()},MOCK);await W(p,150);await shot(p,'05_gdk');await p.close();
+p=await mk();await E(p,()=>{const s=GAME.scene.getScene('G');s.plv=12;s.ending()});await W(p,90);await shot(p,'06_ending');await p.close();
+p=await mk();await E(p,()=>{const s=GAME.scene.getScene('G');s.org=s.mn=s.ve=50;s.moltOpen()});await W(p,54);await shot(p,'07_molt');await p.close();
+p=await mk();await E(p,()=>{const s=GAME.scene.getScene('G');s.inv=1e9;__rs(4242);s.nextZone()});await W(p,60);await shot(p,'08_zonebanner');await p.close();
+console.log(TAG,'errs',JSON.stringify(errs));await b.close()})();
