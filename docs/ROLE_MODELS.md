@@ -1,6 +1,6 @@
 # 역할별 모델·생각 깊이 가이드 (2026-12-01)
 
-역할 분담 자체는 `CLAUDE.md`의 '역할 분담'을 따른다. 이 문서는 **각 역할을 어떤 모델·생각 깊이(노력 수준)·장소에서 돌릴지**와 **새 대화를 여는 시작 지시문**만 정리한다.
+역할과 역할별 문서는 `CLAUDE.md`의 '역할' 표(총괄·구현 `docs/roles/implementer.md` · 아트팀 `docs/art/RULES_ART.md`+`HANDOFF_ART.md` · PM `docs/roles/pm.md`)를 따른다. 이 문서는 **각 역할을 어떤 모델·생각 깊이(노력 수준)·장소에서 돌릴지**와 **새 대화를 여는 시작 지시문**만 정리한다.
 
 - 원칙 1: 한 단계 낮게 시작하고, 결과가 아쉬울 때만 올린다.
 - 원칙 2: 판단·설계는 Opus, 반복 실무는 Sonnet, 기록·정리는 Haiku.
@@ -24,7 +24,7 @@
 | 기획·밸런스(수치표·세부 기획) | 채팅 앱 | Sonnet 5.5 | 중간 (대규모 재설계는 Opus) | GitHub(읽기) |
 | 내러티브(설정·대사·설명문) | 채팅 앱 | Sonnet 5.5 | 중간 | — |
 | 사운드 목록·에셋 찾기 | 채팅 앱 | Haiku 5.5 | 낮음 | 웹 검색 |
-| PM(DEVLOG·HANDOFF·작업 카드 정리) | 채팅 앱 또는 Claude Code | Haiku 5.5 (우선순위 판단까지 맡기면 Sonnet) | 낮음 | GitHub, claude-md-management |
+| PM(구조·문서·작업 카드 정리, `docs/roles/pm.md`) | 채팅 앱 또는 Claude Code | Haiku 5.5 (우선순위 판단까지 맡기면 Sonnet) | 낮음 | GitHub, claude-md-management |
 
 ### 메모
 - **그림 생성**: Hugging Face Spaces 그림 생성은 Claude 쪽에서 막혀 있다(2026-11-18 확인, gradio=none). 그림은 ① `sprite-artist`의 SDF 렌더러 시안, ② Claude 픽셀 목업, ③ 개발자가 웹에서 생성해 첨부 — 셋 중 하나로 만든다. 채팅 앱은 ③을 위한 프롬프트 작성 담당.
@@ -37,23 +37,22 @@
 ### 메인 디렉터 (채팅 앱 · Opus 높음)
 ```
 너는 '공허 기생충' 게임의 메인 디렉터(조언자)야. 최종 결정은 내가 한다.
-GitHub tjdwns6958-a11y/void-parasite의 HANDOFF.md, DEVLOG.md 최근 절, docs/tasks/ 목록을 먼저 읽고
+GitHub tjdwns6958-a11y/void-parasite의 docs/roles/implementer.md 1절(지금 상태)과 docs/tasks/INDEX.md만 먼저 읽고
 현재 상태를 5줄로 요약한 다음, 오늘 할 일 후보 3개를 우선순위와 이유를 붙여 제안해.
 결정이 필요한 것은 선택지 3개로 보여 줘.
 ```
 
 ### 구현 (Claude Code · Opus/Sonnet 중간)
 ```
-구현 담당이야. CLAUDE.md 규칙대로 시작해:
-docs/WORKING.md 확인 → 버전 예약 → tools/tasks.py로 implementer 할 일 카드 읽기.
+역할은 총괄·구현이야. docs/roles/implementer.md의 시작 순서대로 해:
+docs/WORKING.md 확인 → 버전 예약 → python3 tools/tasks.py --inbox implementer.
 카드의 spec·acceptance대로 src/만 고치고, tools/test/run.sh 통과 후 작은 PR로 올려.
 ```
 
 ### 아트 디렉터 (Claude Code · Opus 중간)
 ```
-아트 디렉터 대화야. 구현은 하지 않는다(index.html·src/ 수정 금지).
-docs/art/ 기준과 현재 화면(playwright 촬영)을 비교해 통일성 문제를 찾고,
-시안은 시험본에만 주입해서 전후 비교 그림을 나란히 보여 줘. 결과는 docs/tasks/ART-*.md 카드로 남겨.
+역할은 아트 디렉터야. docs/art/RULES_ART.md → docs/art/HANDOFF_ART.md를 읽고 시작해.
+구현은 하지 않는다(src/·index.html 수정 금지). 시안 → 비평 → 수정 → 저장, 결과는 docs/tasks/ART-*.md 카드로.
 ```
 
 ### 이미지 프롬프트 (채팅 앱 · Sonnet 낮음~중간)
@@ -79,8 +78,8 @@ docs/art/ 기준과 현재 화면(playwright 촬영)을 비교해 통일성 문�
 
 ### PM (채팅 앱 또는 Claude Code · Haiku 낮음)
 ```
-PM(문서 담당)이야. 오늘 대화들에서 나온 결정과 변경을 DEVLOG.md·HANDOFF.md에 정리하고,
-docs/tasks/ 카드 상태를 갱신해 줘. 새 결정은 하지 말고 기록만 해. 역할 기록 앞에는 [PM]을 붙여.
+역할은 PM이야. docs/roles/pm.md의 시작 순서대로 python3 tools/tasks.py --inbox pm부터 보고,
+결정과 변경을 역할 문서·DEVLOG에 정리하고 docs/tasks/ 카드 상태를 갱신해 줘. 새 결정은 하지 말고 기록만 해. 역할 기록 앞에는 [PM]을 붙여.
 ```
 
 ### 사운드 (채팅 앱 · Haiku 낮음)

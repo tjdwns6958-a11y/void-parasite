@@ -7,4 +7,5 @@
 |---|---|---|---|---|
 
 ## 구현하지 않는 대화 (점검·시안·문서만)
-- 아트 디렉터 대화 — `docs/art/` 문서·그림만 고침. 인계서 `docs/art/IMPL_HANDOFF.md`.
+- 아트 디렉터 대화 — `docs/art/`·작업 카드만 고침(`docs/art/RULES_ART.md`).
+- PM 대화 — 문서·도구 정리. `src/`를 건드릴 때만 위 표에 줄을 적는다(`docs/roles/pm.md`).

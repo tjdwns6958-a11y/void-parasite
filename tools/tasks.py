@@ -2,6 +2,7 @@
 """역할별 작업 카드(docs/tasks/*.md) 보기·검사·목록 만들기.
 사용:
   python3 tools/tasks.py                     # 전체 요약
+  python3 tools/tasks.py --inbox implementer                  # 역할의 받은 일(맡은 것 + 내 검토 대기)
   python3 tools/tasks.py --owner implementer --status todo   # 구현 대화가 할 일
   python3 tools/tasks.py --review eco-reviewer               # 생태 검토가 필요한 카드
   python3 tools/tasks.py --check             # 필드·역할·상태·참조 검사
@@ -15,7 +16,7 @@ except ImportError:
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TD = os.path.join(ROOT, 'docs', 'tasks')
-ROLES = {'developer', 'art-director', 'implementer', 'eco-reviewer', 'ux-reviewer'}
+ROLES = {'developer', 'art-director', 'implementer', 'pm', 'eco-reviewer', 'ux-reviewer'}
 STATUS = ['needs-decision', 'todo', 'doing', 'review', 'done', 'dropped']
 REQ = ['id', 'title', 'from_role', 'owner_role', 'review_roles', 'priority', 'status', 'depends_on', 'where', 'evidence', 'spec', 'acceptance', 'feedback']
 ADOPT = {'yes', 'no', 'spec', 'later'}
@@ -70,11 +71,20 @@ def index(T):
     open(os.path.join(TD, 'INDEX.md'), 'w', encoding='utf-8').write('\n'.join(L) + '\n'); print('INDEX.md 갱신', len(T))
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--owner'); ap.add_argument('--status'); ap.add_argument('--review'); ap.add_argument('--from', dest='frm')
+ap.add_argument('--inbox', help='역할의 받은 일: 맡은 카드(끝나지 않은 것) + 내 검토를 기다리는 카드'); ap.add_argument('--owner'); ap.add_argument('--status'); ap.add_argument('--review'); ap.add_argument('--from', dest='frm')
 ap.add_argument('--check', action='store_true'); ap.add_argument('--index', action='store_true'); ap.add_argument('--full', action='store_true')
 a = ap.parse_args(); T = load()
 if a.check: sys.exit(1 if check(T) else 0)
 if a.index: index(T); sys.exit(0)
+if a.inbox:
+    if a.inbox not in ROLES: sys.exit(f'역할 이름: {", ".join(sorted(ROLES))}')
+    S = [d for d in T if (d['owner_role'] == a.inbox and d['status'] not in ('done', 'dropped'))
+         or (d['status'] == 'review' and a.inbox in (d.get('review_roles') or []))]
+    for d in sorted(S, key=lambda d: (d['priority'], d['id'])):
+        print(row(d))
+        if a.full:
+            print(yaml.safe_dump({k: v for k, v in d.items() if not k.startswith('_')}, allow_unicode=True, sort_keys=False, width=200))
+    print(f'{a.inbox} 받은 일 {len(S)}개'); sys.exit(0)
 S = [d for d in T if (not a.owner or d['owner_role'] == a.owner) and (not a.status or d['status'] == a.status)
      and (not a.review or a.review in (d.get('review_roles') or [])) and (not a.frm or d['from_role'] == a.frm)]
 for d in sorted(S, key=lambda d: (d['priority'], d['id'])):
