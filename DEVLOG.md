@@ -1,6 +1,6 @@
 # 개발 노트 (DEVLOG)
 
-새 대화에서 이 프로젝트를 이어 받을 때 읽는 기록. **먼저 `HANDOFF.md`(지금 상태·방법)와 `docs/CODEMAP.md`(코드 지도)를 읽을 것.**
+버전별 작업 기록(쌓기만 함). **새 대화는 이 파일을 통째로 읽지 않는다** — 역할 인수인계서 `docs/roles/<역할>.md`를 읽고, 필요한 절만 `grep -n "^## " DEVLOG.md`로 찾아 본다.
 마지막 갱신: 2026-12-01 · 코드 버전 **v153**(검토 중) · v1~v140 기록(1~125절)은 `archive/DEVLOG_v1-v140.md`.
 
 ---
@@ -277,16 +277,22 @@
 
 ## 140. 코드 정리 — 구조 바꿈 (2026-12-01, PM)
 
-개발 총괄의 요청서(`docs/handoff/CLEANUP_REQUEST.md`)대로 정리. 게임 동작은 바꾸지 않음.
+개발 총괄의 요청서(`archive/handoff/CLEANUP_REQUEST.md`)대로 정리. 게임 동작은 바꾸지 않음.
 - **병합**: 구현 대화 브랜치(v152 검토분: 유생 끼임·칠성장어 배고픔·화면 안 진드기 재생·땅울음 알림·개구리 재생 / v153: 2구역 먹이 관계 8개 추가(22개)·도감 1/2구역 탭)를 main(아트팀 v152(아트) 포자 풀숲 테두리) 위에 합침. 두 쪽이 모두 v152를 썼으므로 합친 결과를 **v153**으로 함.
 - **나누기**: `index.html` → `src/` 49개 파일 + `assets/` PNG 103개, `tools/build.py`로 한 파일 빌드. prettier로 줄 나눔(들여쓰기 2칸).
 - **죽은 코드**: 덮어써진 옛 메서드 정의 43개 · 부르는 곳 없는 메서드 11개 · `foe()`의 `continue` 뒤 옛 낫그늘 AI 402줄 · 만들어지지 않는 옛 보스(em·rw·atl·kzb·rkb·qnb·wdb)의 AI·패턴 34개(2,539줄). 살아 있는 코드가 이름으로 부르는 옛 보스 조각 14개는 `src/scene/bosses/legacy.js`.
 - **검증**: 원본과 빌드 결과를 문법 트리(acorn)로 비교 — 지운 것 말고는 같음. 방 훑기 `vpErr 0 errs []`, 흐름 p/c/v '처음부터'까지, 생태 10분 개체 수가 원본과 같은 범위(원본도 실행마다 조금씩 다름).
 - **시험 도구**: `tools/test/`(경로 인자, 저장소 밖 의존 없음). 옛 `flow.js`는 v143 제목 화면에서 멈췄음 → `__vpNoTitle` 추가.
 - **코드 지도**: `docs/CODEMAP.md`(메서드 454개 모두 한 줄 설명).
-- **2차 요청 반영**(`docs/handoff/CLEANUP_REQUEST_2.md`): 충돌 표시가 남아 있던 `archive/dev/v152/v152_patch.py`를 `v152_art_patch.py`·`v152_eco_patch.py`로 나눔 · 겹친 버전 표기를 v152(아트)/v152(생태)로, 생태 v152·v153 절은 자리만(138-1·138-2) · CLAUDE.md에 '예약 버전 먼저 적기' 강조 · 흐름 시험이 '처음부터' 단추를 최대 5초 기다림 · `build.py --min` 배포본 `dist/index.html`(0.99MB, 문법 트리가 보통 빌드와 같음).
+- **2차 요청 반영**(`archive/handoff/CLEANUP_REQUEST_2.md`): 충돌 표시가 남아 있던 `archive/dev/v152/v152_patch.py`를 `v152_art_patch.py`·`v152_eco_patch.py`로 나눔 · 겹친 버전 표기를 v152(아트)/v152(생태)로, 생태 v152·v153 절은 자리만(138-1·138-2) · CLAUDE.md에 '예약 버전 먼저 적기' 강조 · 흐름 시험이 '처음부터' 단추를 최대 5초 기다림 · `build.py --min` 배포본 `dist/index.html`(0.99MB, 문법 트리가 보통 빌드와 같음).
+
+## 141. [PM] 역할별 인수인계서 (2026-12-01)
+- 인수인계서를 역할별로 나눔: `docs/roles/implementer.md` · `art-director.md` · `pm.md`. 대화를 시작할 때 플러그인과 함께 역할을 묻고, 그 역할의 파일만 읽는다(CLAUDE.md는 공통 규칙만, 약 8KB → 짧게).
+- 역할 사이의 요청은 작업 카드로만. `python3 tools/tasks.py --inbox <역할>`(맡은 일 + 내 검토 대기). 역할 `pm` 추가, 카드 접두어 `IMP-`·`PM-`.
+- `HANDOFF.md`는 역할 안내표만. 처리 끝난 요청서는 `archive/handoff/`.
 
 ## 다음 할 일 (우선순위)
+> 역할별 지금 할 일은 각 `docs/roles/<역할>.md`의 '지금 상태'가 기준이다. 아래는 지난 기록.
 0. [구현] v152·v153 검토 마무리 → v154(그림 시안 채택분 `dev/proposals/`·생태 소리)를 새 구조(`src/` 직접 수정 + `tools/build.py`)로
 0. [구현] 옛 보스 조각(`src/scene/bosses/legacy.js`)과 그것을 부르는 자리 정리(`kill`·`bite` 등의 em/rw 분기) — 동작 영향 없음, 시험 후 지우기
 0. [아트팀] 작업 카드 `python3 tools/tasks.py --owner implementer --status todo` 순서로 구현 · 결정 대기 `--owner developer`
