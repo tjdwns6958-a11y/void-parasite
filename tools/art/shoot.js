@@ -1,6 +1,6 @@
 // 아트 장면 촬영 도구 — 게임 본체는 안 고치고 index.html을 열어 정해진 장면을 찍는다. (시안을 시험본에만 주입할 수도 있음)
 // 사용: node tools/art/shoot.js <scene> <outPng> [mockJs|-] [texJson|-] [seed]
-//   scene: exit | coral | gdk       환경변수 OPT=시안 글자 · PHASER_JS=로컬 phaser.min.js 경로(cdnjs가 막힌 곳) · DBG=1 산호 상태 · BB=1 기둥 상자
+//   scene: exit | coral | gdk | sw(최종 보스 방) | swamp(독 늪) | mine(광맥)       환경변수 OPT=시안 글자 · PHASER_JS=로컬 phaser.min.js 경로(cdnjs가 막힌 곳) · DBG=1 산호 상태 · BB=1 기둥 상자
 //   결과: <outPng>, 그리고 mockJs가 window.__mock2를 정의하면 <outPng>_b.png(두 번째 상태, 예: 출구 60% 머무름)
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -21,6 +21,7 @@ const PHASER = process.env.PHASER_JS ? fs.readFileSync(process.env.PHASER_JS, 'u
     Math.random = function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   }, seed);
   await p.addInitScript(o => { window.__OPT = o; }, process.env.OPT || '');
+  p.on('console', m => { if (/^DUMP/.test(m.text())) console.log(m.text()); });
   await p.goto('file://' + GAME);
   await p.waitForFunction(() => window.GAME && GAME.scene.getScene('G') && GAME.scene.getScene('G').pl, null, { timeout: 40000 });
   if (MOCK && MOCK !== '-') await p.addScriptTag({ content: fs.readFileSync(MOCK, 'utf8') });
@@ -48,6 +49,17 @@ const PHASER = process.env.PHASER_JS ? fs.readFileSync(process.env.PHASER_JS, 'u
     await p.evaluate(() => { const s = GAME.scene.getScene('G'); s.inv = 1e9; s.plv = 9; s.lin = { p: 1, c: 3, v: 1 }; s.recalc(); s.mqStart('c'); s.mbEnter(); });
     await W(420);
     if (MOCK && MOCK !== '-') await p.evaluate(() => { window.__mock && window.__mock(GAME.scene.getScene('G')); STEP(10); });
+  }
+  else if (SCENE === 'sw') {
+    await p.evaluate(() => { const s = GAME.scene.getScene('G'); s.inv = 1e9; s.plv = 9; s.lin = { p: 1, c: 3, v: 1 }; s.recalc(); s.swStart(); });
+    await W(Number(process.env.SWN || 300));
+    if (MOCK && MOCK !== '-') await p.evaluate(() => { window.__mock && window.__mock(GAME.scene.getScene('G')); STEP(30); });
+  } else if (SCENE === 'swamp' || SCENE === 'mine') {
+    await p.evaluate(() => { const s = GAME.scene.getScene('G'); s.inv = 1e9; __rs(4242); s.nextZone(); });
+    await W(90);
+    await p.evaluate(t => { const s = GAME.scene.getScene('G'); const r = s.lv.rooms.find(r => r.tr == t); if (r) { s.enter(r); s.pl.body.reset(400, 330); } else console.log('no room ' + t); }, SCENE);
+    await W(300);
+    if (MOCK && MOCK !== '-') await p.evaluate(() => { window.__mock && window.__mock(GAME.scene.getScene('G')); STEP(30); });
   }
   await p.evaluate(() => { const s = GAME.scene.getScene('G'); s.children.list.filter(o => o.type == 'Text' && o.depth >= 150).forEach(o => o.destroy()); STEP(2); });
   if (process.env.BB) console.log('BB'+JSON.stringify(await p.evaluate(() => GAME.scene.getScene('G').children.list.filter(o => o.texture && /^gdk[EP]/.test(o.texture.key) && o.type == 'Image').map(o => { const b = o.getBounds(); return [Math.round(b.x), Math.round(b.y), Math.round(b.right), Math.round(b.bottom)]; }))));
