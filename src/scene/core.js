@@ -1397,45 +1397,155 @@
       false
     );
   }
-  // 게임 오버 화면
+  // 게임 오버 화면: 쓰러진 몸(채도 뺌·꼬리 꺾임)·균사·공허 입자, 기록 칸, '다음엔' 팁, 다시 시작 / 제목으로
   end(a, b, c, tip) {
     this.clearSave();
     this.over = true;
     this.pl.setVelocity(0, 0);
     this.pl.anims.stop();
     this.hudVis(false);
-    this.add.rectangle(400, 180, 800, 360, 0x120e1a, 0.97).setDepth(200);
-    this.add
-      .text(400, 120, a, ST({ fontSize: '32px', fontStyle: 'bold' }))
-      .setOrigin(0.5)
-      .setDepth(201);
-    this.add
-      .text(400, 170, b, ST({ fontSize: '15px', color: '#a99fc2' }))
-      .setOrigin(0.5)
-      .setDepth(201);
-    this.add
-      .text(
-        400,
-        240,
-        c,
-        ST({
-          fontSize: '18px',
-          color: '#12091f',
-          fontStyle: 'bold',
-          backgroundColor: '#a65cff',
-          padding: { x: 28, y: 12 }
-        })
-      )
-      .setOrigin(0.5)
-      .setDepth(201)
-      .setInteractive()
-      .on('pointerdown', () => this.scene.restart());
-    if (tip)
+    const D = 200,
+      cx = 400,
+      cy = 92;
+    this.add.rectangle(400, 180, 800, 360, 0x07040e, 0.97).setDepth(D);
+    const g = this.add.graphics().setDepth(D + 0.5);
+    // 쓰러진 몸: 지금 몸의 그림(진화 모양 그대로)을 회색으로, 꼬리 두 마디는 꺾이고 마디 사이가 벌어짐
+    const sk = (this.sg || []).map(o => o.texture.key),
+      hk = this.hd ? this.hd.texture.key : 'wh',
+      SEG = [
+        [-14, 0, 0],
+        [-29, 1, -4],
+        [-45, 3, -15],
+        [-61, 8, -25]
+      ];
+    sk.slice(0, 4).forEach((k, i) =>
       this.add
-        .text(400, 300, tip, ST({ fontSize: '12px', color: '#a39bbd' }))
+        .image(cx + 26 + SEG[i][0] * 1.4, cy + SEG[i][1] * 1.4, k)
+        .setScale(1.4)
+        .setAngle(SEG[i][2])
+        .setTint(0x7a7088)
+        .setDepth(D + 1)
+    );
+    this.add
+      .image(cx + 26, cy + 1, hk)
+      .setScale(1.4)
+      .setAngle(9)
+      .setTint(0x7a7088)
+      .setDepth(D + 1.1);
+    // 균사 실 3가닥: 2px 픽셀 계단으로 몸에서 아래로 번짐
+    g.fillStyle(0xd8d0e0, 0.55);
+    for (const [x0, y0, n, dx] of [
+      [cx - 50, cy + 8, 9, -1],
+      [cx - 18, cy + 9, 7, 1],
+      [cx + 16, cy + 9, 10, 1]
+    ]) {
+      let x = x0,
+        y = y0;
+      for (let k = 0; k < n; k++) {
+        g.fillRect(Math.round(x), Math.round(y), 2, 2);
+        y += 2;
+        if (k % 3 == 1) x += dx * 2;
+      }
+    }
+    // 공허 입자 8개: 몸에서 피어올라 사라짐(반복)
+    for (let i = 0; i < 8; i++) {
+      const d = this.add
+        .rectangle(cx - 60 + Math.random() * 100, cy - 4 + Math.random() * 10, 2, 2, 0xb08cff, 0.8)
+        .setDepth(D + 1.2);
+      this.tweens.add({
+        targets: d,
+        y: d.y - 22 - Math.random() * 18,
+        alpha: 0,
+        delay: Math.random() * 900,
+        duration: 1600 + Math.random() * 900,
+        repeat: -1
+      });
+    }
+    this.add
+      .text(400, 34, a, ST({ fontSize: '24px', fontStyle: 'bold', color: '#f0e6ff' }))
+      .setOrigin(0.5)
+      .setDepth(D + 2);
+    this.add
+      .text(400, 128, '균사가 몸을 분해하기 시작한다', ST({ fontSize: '12px', color: '#a99fc2' }))
+      .setOrigin(0.5)
+      .setDepth(D + 2);
+    // 기록 칸: '생존 0:12 · Lv.3 …'을 이름표 / 값으로 나눔
+    const it = b
+        .split('·')
+        .map(t => t.trim())
+        .filter(Boolean)
+        .map(t => {
+          let m = t.match(/^(\d+)(구역)$/);
+          if (m) return ['구역', m[1]];
+          m = t.match(/^(.*?)\s*(\d.*)$/);
+          if (m) return [m[1].replace(/\.$/, '') || t, m[2]];
+          return ['난이도', t];
+        }),
+      gap = 8,
+      W = Math.min(110, (720 - gap * (it.length - 1)) / it.length),
+      x0 = 400 - (it.length * W + (it.length - 1) * gap) / 2;
+    it.forEach(([lb, v], i) => {
+      const x = x0 + i * (W + gap);
+      g.fillStyle(0x1d1633, 1).fillRoundedRect(x, 146, W, 48, 8);
+      g.lineStyle(1, 0x4a3f6a, 1).strokeRoundedRect(x, 146, W, 48, 8);
+      this.add
+        .text(x + W / 2, 159, lb, ST({ fontSize: '12px', color: '#c3b8dc' }))
         .setOrigin(0.5)
-        .setDepth(201);
+        .setDepth(D + 2);
+      this.add
+        .text(x + W / 2, 180, v, ST({ fontSize: '16px', fontStyle: 'bold', color: '#ece6f7' }))
+        .setOrigin(0.5)
+        .setDepth(D + 2);
+    });
+    if (tip) {
+      const tt = this.add
+        .text(178, 228, tip, ST({ fontSize: '12px', color: '#d8d0ec', wordWrap: { width: 500, useAdvancedWrap: true } }))
+        .setOrigin(0, 0.5)
+        .setDepth(D + 2);
+      const h = Math.max(40, tt.height + 16);
+      g.fillStyle(0x16102a, 1).fillRoundedRect(110, 228 - h / 2, 580, h, 8);
+      this.add
+        .text(126, 228, '다음엔', ST({ fontSize: '12px', fontStyle: 'bold', color: '#ffd27a' }))
+        .setOrigin(0, 0.5)
+        .setDepth(D + 2);
+    }
+    const bt = (x, lb, pri, fn) => {
+      const o = this.add
+        .text(
+          x,
+          300,
+          lb,
+          ST({
+            fontSize: '17px',
+            fontStyle: 'bold',
+            color: pri ? '#12091f' : '#ece6f7',
+            backgroundColor: pri ? '#a65cff' : '#2a2342',
+            padding: { x: 26, y: 12 }
+          })
+        )
+        .setOrigin(0.5)
+        .setDepth(D + 2)
+        .setInteractive({ useHandCursor: true })
+        .on('pointerdown', fn);
+      this.tapPad(o);
+      return o;
+    };
+    // 두 단추 사이 간격 32px
+    const b1 = bt(0, c, 1, () => this.scene.restart()),
+      b2 = bt(0, '제목으로', 0, () => {
+        window.__vpTitled = 0;
+        this.scene.restart();
+      });
+    b1.x = 400 - 16 - b1.width / 2;
+    b2.x = 400 + 16 + b2.width / 2;
+    // 2차 단추(제목으로)는 테두리로 구분
+    this.add
+      .graphics()
+      .setDepth(D + 2.1)
+      .lineStyle(2, 0x7a5ab4, 1)
+      .strokeRect(b2.x - b2.width / 2, b2.y - b2.height / 2, b2.width, b2.height);
   }
+
   // Phaser 매 프레임 진입점: upd()를 오류 보호 안에서 부름
   update(t, ms) {
     try {

@@ -1370,6 +1370,54 @@
     o.input.customHitArea = true;
     return o;
   }
+  // 확인 창(되돌릴 수 없는 동작 전에): 막·판·질문·설명·[예][아니오]. 닫으면 o를 모두 지움. 키보드는 부른 쪽이 처리
+  askBox(dep, q, sub, yes, no, onYes, onNo, yesPri) {
+    const o = [],
+      A = x => (o.push(x), x),
+      close = () => o.forEach(x => x.scene && x.destroy());
+    A(this.add.rectangle(400, 180, 800, 360, 0x05030a, 0.6).setDepth(dep).setInteractive());
+    const g = A(this.add.graphics().setDepth(dep + 0.1));
+    g.fillStyle(0x16102a, 1).fillRoundedRect(220, 104, 360, 152, 12);
+    g.lineStyle(2, 0x7a5ab4, 1).strokeRoundedRect(220, 104, 360, 152, 12);
+    A(this.add.text(400, 132, q, ST({ fontSize: '16px', fontStyle: 'bold' })).setOrigin(0.5).setDepth(dep + 1));
+    A(
+      this.add
+        .text(400, 162, sub, ST({ fontSize: '12px', color: '#c9c0de', align: 'center', wordWrap: { width: 320 } }))
+        .setOrigin(0.5)
+        .setDepth(dep + 1)
+    );
+    const bt = (x, lb, pri, fn) =>
+      this.tapPad(
+        A(
+          this.add
+            .text(
+              x,
+              222,
+              lb,
+              ST({
+                fontSize: '14px',
+                fontStyle: 'bold',
+                color: pri ? '#12091f' : '#ece6f7',
+                backgroundColor: pri ? '#a65cff' : '#3a2f57',
+                padding: { x: 18, y: 9 },
+                fixedWidth: 130,
+                align: 'center'
+              })
+            )
+            .setOrigin(0.5)
+            .setDepth(dep + 1)
+            .setInteractive({ useHandCursor: true })
+            .on('pointerdown', () => {
+              VPS.sfx('ui');
+              close();
+              fn && fn();
+            })
+        )
+      );
+    bt(325, no, !yesPri, onNo);
+    bt(475, yes, !!yesPri, onYes);
+    return { o, close };
+  }
   // 설정 창
   setOpen() {
     if (this.setO) return;
@@ -1929,7 +1977,7 @@
       );
       const b1 = this.add
         .text(
-          240,
+          310,
           140,
           '계속하기',
           ST({
@@ -1944,37 +1992,50 @@
         .setDepth(301)
         .setInteractive()
         .on('pointerdown', () => this.pz());
+      // 처음부터: 아래로 떼어 작게, 누르면 확인 창(한 번 잘못 눌러서 판이 사라지지 않게)
       const b2 = this.add
         .text(
           400,
-          140,
+          292,
           '처음부터',
           ST({
-            fontSize: '17px',
-            color: '#ece6f7',
-            fontStyle: 'bold',
-            backgroundColor: '#3a2f57',
-            padding: { x: 22, y: 11 }
+            fontSize: '13px',
+            color: '#c9c0de',
+            backgroundColor: '#241c38',
+            padding: { x: 16, y: 7 }
           })
         )
         .setOrigin(0.5)
         .setDepth(301)
         .setInteractive()
         .on('pointerdown', () => {
-          this.paused = false;
-          this.time.paused = false;
-          this.scene.restart();
+          const bx = this.askBox(
+            320,
+            '처음부터 다시 할까?',
+            '지금 판의 진행은 사라진다',
+            '처음부터',
+            '계속하기',
+            () => {
+              this.paused = false;
+              this.time.paused = false;
+              this.scene.restart();
+            },
+            null,
+            0
+          );
+          o.push(...bx.o);
         });
+      this.tapPad(b2);
       const b3 = this.add
         .text(
-          560,
+          480,
           140,
           '게임 설명 ?',
           ST({
             fontSize: '17px',
-            color: '#12091f',
+            color: '#ece6f7',
             fontStyle: 'bold',
-            backgroundColor: '#7be0a8',
+            backgroundColor: '#3a2f57',
             padding: { x: 22, y: 11 }
           })
         )
