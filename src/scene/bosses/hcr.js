@@ -672,7 +672,7 @@
     if (!(m.hnT > this.time.now)) {
       m.hnT = this.time.now + 120;
       const t = this.add
-        .text(x, y - 8, '-' + Math.round(d), ST({ fontSize: '10px', fontStyle: 'bold', color: '#ffc8d6' }))
+        .text(x, y - 8, '-' + Math.round(d), ST({ fontSize: '12px', fontStyle: 'bold', color: '#ffc8d6' }))
         .setOrigin(0.5)
         .setDepth(70);
       this.tweens.add({ targets: t, y: y - 24, alpha: 0, duration: 500, onComplete: () => t.destroy() });

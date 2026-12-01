@@ -907,6 +907,8 @@
     if (!ECO[p] || !ECO[q]) return;
     const k = p + '>' + q;
     this.ecoN = (this.ecoN || 0) + 1;
+    // 구역 소개 배너가 떠 있는 동안은 기록하지 않음(같은 관계가 곧 다시 일어날 때 장면과 함께 알림)
+    if (this.znT > this.time.now) return;
     this.ecoSeen = this.ecoSeen || {};
     if (this.ecoSeen[k]) return;
     this.ecoSeen[k] = 1;
@@ -968,7 +970,7 @@
         400,
         104,
         '자리를 비운 사이 — ' + parts.join(' · '),
-        ST({ fontSize: '11px', color: '#a8f0c8', backgroundColor: '#0b0814ee', padding: { x: 7, y: 4 } })
+        ST({ fontSize: '12px', color: '#a8f0c8', backgroundColor: '#0b0814ee', padding: { x: 7, y: 4 } })
       )
       .setOrigin(0.5)
       .setDepth(96)

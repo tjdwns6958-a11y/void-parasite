@@ -6,7 +6,7 @@ owner_role: implementer
 review_roles:
 - ux-reviewer
 priority: P0
-status: todo
+status: done
 depends_on: []
 where:
 - pz() index.html:671 (b4, codeOpen)
@@ -17,5 +17,10 @@ spec:
 acceptance:
 - 일반 실행 일시정지 화면에 "코드" 글자가 없다
 - __vpDev=1이면 보인다
-feedback: []
+feedback:
+- role: ux-reviewer
+  note: '통과: 일반 일시정지에 "코드" 없음, __vpDev=1이면 보임'
+  adopted: 'yes'
 ---
+
+구현: v154 (브랜치 ccr-b45501a2-ispgx0) — pz() b4를 window.__vpDev일 때만. 전후 그림 docs/v154/

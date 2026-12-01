@@ -26,17 +26,16 @@
       this.plv++;
       this.recalc();
       this.en = Math.min(this.emax, this.en + 30);
+      // 화면 위·옆 끝에서도 잘리지 않게: 시작 높이 56 이상, 가로는 화면 안쪽 8px 안
       const p = this.pl,
+        y0 = Math.max(p.y - 40, 56),
         t = this.add
-          .text(
-            p.x,
-            p.y - 40,
-            '레벨 업! Lv.' + this.plv,
-            ST({ fontSize: '16px', color: '#ffe066', fontStyle: 'bold' })
-          )
+          .text(p.x, y0, '레벨 업! Lv.' + this.plv, ST({ fontSize: '16px', color: '#ffe066', fontStyle: 'bold' }))
           .setOrigin(0.5)
           .setDepth(70);
-      this.tweens.add({ targets: t, y: p.y - 80, alpha: 0, duration: 1500, onComplete: () => t.destroy() });
+      const dy = this.flPlace(t);
+      this.flBusy(1500, t.x, y0);
+      this.tweens.add({ targets: t, y: y0 - 40 + dy, alpha: 0, duration: 1500, onComplete: () => t.destroy() });
       const r = this.add
         .circle(p.x, p.y, 30, 0xffe066, 0)
         .setStrokeStyle(2, 0xffe066, 0.9)
@@ -174,7 +173,7 @@
     M.pv.push(A(this.add.image(0, 0, 'wh').setDepth(403)));
     M.pvT = A(
       this.add
-        .text(392, 30, '', ST({ fontSize: '10px', color: '#a99fc2' }))
+        .text(392, 30, '', ST({ fontSize: '12px', color: '#a99fc2' }))
         .setOrigin(1, 0.5)
         .setDepth(402)
     );
@@ -220,11 +219,11 @@
           col = lk ? '#a99fc2' : sel ? '#ffe066' : '#ece6f7';
         } else {
           head = '잠김 · ' + (t + 1) + '단계 · ' + nm;
-          col = '#6b6280';
+          col = '#958cb2';
         }
         tx.setText(t == L[k] ? head + '\n' + ds : head)
           .setColor(col)
-          .setFontSize(11)
+          .setFontSize(12)
           .setLineSpacing(2)
           .setY(yy);
         if (t == L[k] && !lk) {
@@ -564,7 +563,7 @@
     const T = (x, y, s, o, ox, oy) =>
       D(
         this.add
-          .text(x, y, s, ST(Object.assign({ fontSize: '10px' }, o)))
+          .text(x, y, s, ST(Object.assign({ fontSize: '12px' }, o)))
           .setOrigin(ox ?? 0.5, oy ?? 0.5)
           .setDepth(dep + 0.1)
       );
@@ -633,7 +632,7 @@
         if (own || ok) {
           g.fillStyle(own ? LCN[k] : 0x7be0a8, 1).fillCircle(x + W / 2 - 1, y - H / 2 + 1, 6);
           T(x + W / 2 - 1, y - H / 2 + 1, own ? '✓' : '!', {
-            fontSize: '9px',
+            fontSize: '12px',
             fontStyle: 'bold',
             color: '#12091f'
           });
@@ -644,18 +643,18 @@
             y,
             ND[k][j][0],
             {
-              fontSize: '9px',
+              fontSize: '12px',
               fontStyle: own ? 'bold' : 'normal',
-              color: own ? LCS[k] : nx ? '#c9c0de' : '#8a7fa8'
+              color: own ? LCS[k] : nx ? '#c9c0de' : '#a39bbd'
             },
             0,
             0.5
           );
         else
           T(x, y + H / 2 + 7, ND[k][j][0], {
-            fontSize: '9px',
+            fontSize: '12px',
             fontStyle: own ? 'bold' : 'normal',
-            color: own ? LCS[k] : nx ? '#c9c0de' : '#8a7fa8'
+            color: own ? LCS[k] : nx ? '#c9c0de' : '#a39bbd'
           });
       }
     }
@@ -666,7 +665,7 @@
       g.lineStyle(1, LCN[k], 0.7).strokeRoundedRect(x - 36, y - 10, 72, 20, 10);
       this.lqIcon(g, k, x - 23, y, 5, LCN[k], 1);
       T(x + 6, y, q.t >= 3 ? '완성' : Math.min(q.a, q.c) + ' / ' + q.c, {
-        fontSize: '10px',
+        fontSize: '12px',
         fontStyle: 'bold',
         color: q.st == 'ready' ? '#7be0a8' : '#ece6f7'
       });
@@ -693,17 +692,17 @@
                 ? '적이 없을 때 탈피!'
                 : this.nodeLock(k)
               : '앞 단계 먼저';
-      T(192, 323, h, { fontSize: '11px', fontStyle: 'bold', color: LCS[k] }, 0, 0.5);
+      T(192, 323, h, { fontSize: '12px', fontStyle: 'bold', color: LCS[k] }, 0, 0.5);
       T(608, 323, st, { color: '#a99fc2' }, 1, 0.5);
       T(
         192,
         343,
         sk ? MBQ[k].sd : ND[k][j][1],
-        { fontSize: '9px', color: '#ece6f7', wordWrap: { width: 416 } },
+        { fontSize: '12px', color: '#ece6f7', wordWrap: { width: 416 } },
         0,
         0.5
       );
-    } else T(400, 336, '칸을 누르면 설명', { fontSize: '9px', color: '#8a7fa8' });
+    } else T(400, 336, '칸을 누르면 설명', { fontSize: '12px', color: '#a39bbd' });
   }
   // 진화 나무 터치 처리
   treeTap(x, y) {

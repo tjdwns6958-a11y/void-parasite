@@ -21,7 +21,8 @@
         O.push(o);
         return o;
       };
-    A(this.add.rectangle(400, 180, 800, 360, 0x07040e, pt ? 0.32 : 0.9).setDepth(200));
+    this.hudVis(false);
+    A(this.add.rectangle(400, 180, 800, 360, 0x07040e, pt ? 0.32 : 0.97).setDepth(200));
     A(
       this.add
         .text(
@@ -81,7 +82,7 @@
       );
       A(
         this.add
-          .text(x, 222, sub, ST({ fontSize: '11px', color: '#8f86a8' }))
+          .text(x, 222, sub, ST({ fontSize: '12px', color: '#a39bbd' }))
           .setOrigin(0.5)
           .setDepth(201)
       );
@@ -137,7 +138,7 @@
     );
     A(
       this.add
-        .text(40, 84, body || '', ST({ fontSize: '11px', color: '#a99fc2', wordWrap: { width: 520 } }))
+        .text(40, 84, body || '', ST({ fontSize: '12px', color: '#a99fc2', wordWrap: { width: 520 } }))
         .setDepth(D + 2)
     );
     // 최종 모습
@@ -171,7 +172,7 @@
     this.tweens.add({ targets: ring, alpha: { from: 0.3, to: 0.9 }, duration: 900, yoyo: true, repeat: -1 });
     A(
       this.add
-        .text(135, 286, '최종 모습 · Lv.' + this.plv, ST({ fontSize: '11px', color: '#c8bfe0' }))
+        .text(135, 286, '최종 모습 · Lv.' + this.plv, ST({ fontSize: '12px', color: '#c8bfe0' }))
         .setOrigin(0.5)
         .setDepth(D + 2)
     );
@@ -182,7 +183,7 @@
       dx = M.length > 1 ? Math.min(112, 440 / (M.length - 1)) : 0;
     if (!M.length)
       A(
-        this.add.text(256, 140, '탈피하지 않았다', ST({ fontSize: '12px', color: '#8f86a8' })).setDepth(D + 2)
+        this.add.text(256, 140, '탈피하지 않았다', ST({ fontSize: '12px', color: '#a39bbd' })).setDepth(D + 2)
       );
     M.forEach(([k, nm, t], i) => {
       const x = x0 + i * dx;
@@ -202,14 +203,14 @@
         ),
         n = A(
           this.add
-            .text(x, 168, nm, ST({ fontSize: '11px' }))
+            .text(x, 168, nm, ST({ fontSize: '12px' }))
             .setOrigin(0.5, 0)
             .setDepth(D + 2)
             .setAlpha(0)
         ),
         tt = A(
           this.add
-            .text(x, 184, mmss(t), ST({ fontSize: '10px', color: '#a99fc2' }))
+            .text(x, 184, mmss(t), ST({ fontSize: '12px', color: '#a99fc2' }))
             .setOrigin(0.5, 0)
             .setDepth(D + 2)
             .setAlpha(0)
@@ -232,7 +233,7 @@
       );
       A(
         this.add
-          .text(x + 234, 244, b, ST({ fontSize: '11px' }))
+          .text(x + 234, 244, b, ST({ fontSize: '12px' }))
           .setOrigin(1, 0)
           .setDepth(D + 2)
       );
@@ -332,7 +333,7 @@
                 ' · Lv.' +
                 h.lv +
                 (h.sw ? ' · 무리 ' + h.sw : ''),
-              ST({ fontSize: '10px', color: i == 0 ? '#ffffff' : '#c8bfe0', lineSpacing: 0 })
+              ST({ fontSize: '12px', color: i == 0 ? '#ffffff' : '#c8bfe0', lineSpacing: 0 })
             )
             .setDepth(D + 6)
         );

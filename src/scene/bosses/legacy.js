@@ -62,7 +62,7 @@
     g.fillStyle(m.st == 'tired' ? 0xffe066 : 0xb070ff).fillRect(302, 22, 196 * r, 6);
     if (!this.rwNm)
       this.rwNm = this.add
-        .text(400, 14, '공허를 걷는 자', ST({ fontSize: '10px', fontStyle: 'bold', color: '#e0c8ff' }))
+        .text(400, 14, '공허를 걷는 자', ST({ fontSize: '12px', fontStyle: 'bold', color: '#e0c8ff' }))
         .setOrigin(0.5)
         .setDepth(61);
     for (let i = 0; i < 5; i++)
@@ -401,7 +401,7 @@
     g.fillStyle(0xffffff, 0.6).fillRect(302 + 98, 20, 1, 10);
     if (!this.rwNm)
       this.rwNm = this.add
-        .text(400, 14, '', ST({ fontSize: '10px', fontStyle: 'bold', color: '#ffd0f8' }))
+        .text(400, 14, '', ST({ fontSize: '12px', fontStyle: 'bold', color: '#ffd0f8' }))
         .setOrigin(0.5)
         .setDepth(61);
     this.rwNm.setText(m.ph == 2 ? '가면이 벗겨진 여제' : '라벤더 아래의 여제');
