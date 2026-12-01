@@ -5,8 +5,6 @@
 | DEC-01 | P0 | needs-decision | developer | - | - | 공개 게임을 v152로 다시 배포할지 |
 | DEC-02 | P0 | needs-decision | developer | - | - | eco-reviewer 기준표에 2개 추가할지 |
 | DEC-03 | P0 | needs-decision | developer | - | - | 대표 그림(R16) 만드는 방식 |
-| PM-01 | P0 | todo | pm | - | - | 문서 정리 1단계: CLAUDE.md 약 2.8KB · implementer 필수/참고 분리 · 낡은 내용·중복 정리 |
-| PM-02 | P0 | todo | pm | - | - | 대화 마무리 규칙을 CLAUDE.md에(3줄) |
 | ART-R16 | P1 | todo | implementer | eco-reviewer,ux-reviewer | DEC-03 | 제목 화면 대표 그림(키 아트) |
 | PM-03 | P1 | todo | pm | - | - | tools/astdiff.py: 메서드 이름별 본문이 그대로인지 비교(옮기기만 한 PR 검증용) |
 | PM-04 | P1 | todo | implementer | - | - | 실행되지 않는 옛 보스 코드 지우기(legacy.js 696줄 + 분기) |
@@ -29,6 +27,8 @@
 | ART-R04 | P0 | done | implementer | ux-reviewer,eco-reviewer | - | 구역 소개 배너를 가운데 → 위쪽 띠로 |
 | ART-R05 | P0 | done | implementer | ux-reviewer | - | 최소 글자 12px · 대비 4.5:1 |
 | ART-R06 | P0 | done | implementer | ux-reviewer | - | 터치 영역 높이 40px 이상 · 안전 영역 |
+| PM-01 | P0 | done | pm | - | - | 문서 정리 1단계: CLAUDE.md 약 2.8KB · implementer 필수/참고 분리 · 낡은 내용·중복 정리 |
+| PM-02 | P0 | done | pm | - | - | 대화 마무리 규칙을 CLAUDE.md에(3줄) |
 | ART-R07 | P1 | done | implementer | ux-reviewer,eco-reviewer | ART-R02 | 게임 오버 화면 새로 |
 | ART-R08 | P1 | done | implementer | ux-reviewer,eco-reviewer | - | 탈피(진화) 창: 단계 사다리 + 몸 미리보기 |
 | ART-R09 | P1 | done | implementer | eco-reviewer,ux-reviewer | ART-R02 | 엔딩 선택 화면 연출 |
