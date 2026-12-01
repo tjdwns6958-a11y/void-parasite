@@ -57,6 +57,19 @@ def tops(rel):
     return out
 
 
+def hooked(od):
+    """훅 파일 첫 줄 '[훅] …: a, b, c'에서 메서드 이름 → 그것을 감싸는 훅 파일 이름 목록."""
+    hk = {}
+    for rel, inside in od:
+        if not rel.startswith('hooks/'): continue
+        first = rd(rel).split('\n', 1)[0]
+        if '[훅]' not in first or ':' not in first: continue
+        for n in first.rsplit(':', 1)[1].split(','):
+            n = n.strip()
+            if n: hk.setdefault(n, []).append(os.path.basename(rel)[:-3])
+    return hk
+
+
 def ai_states(rel, name):
     t = rd(rel)
     m = re.search(r'^  ' + name + r'\(.*?\n  \}\n', t, re.S | re.M)
@@ -83,7 +96,7 @@ MONSTERS = [  # 키, 이름, AI 메서드, 파일
 HEAD = """# 코드 지도 (CODEMAP)
 
 > 이 파일은 `python3 tools/codemap.py`가 만든다. 손으로 고치지 말고 소스 주석을 고친 뒤 다시 돌린다.
-> 메서드 설명 = 소스에서 메서드 바로 위 `// 한 줄 설명`.
+> 메서드 설명 = 소스에서 메서드 바로 위 `// 한 줄 설명`. `[훅: 파일]` = `src/hooks/`의 그 파일이 이 메서드를 감싼다(동작이 메서드 본문 밖에서 더해짐).
 
 ## 구조 한눈에
 
@@ -148,7 +161,17 @@ localStorage 키(이름을 바꾸면 플레이어 기록이 사라진다): {keys
 
 def main():
     od = order()
-    md = [HEAD]
+    hk = hooked(od)
+    idx = ['## 파일 색인 (한 줄씩 · 메서드 목록은 아래 \'파일별 목록\')\n\n', '- `src/boot.js` — 멈춤 대책·오류 보고·전체 화면·렌더 배율\n']
+    for rel, inside in od:
+        first = rd(rel).split('\n', 1)[0].lstrip('/ ').strip()
+        if inside:
+            ms = methods(rel)
+            first = f'G 메서드 {len(ms)}개: '  + ' '.join(n for n, *_ in ms[:6]) + (' …' if len(ms) > 6 else '')
+        elif rel.startswith('hooks/') and '[훅]' in first:
+            first = '훅 — 감싸는 메서드: ' + first.rsplit(':', 1)[1].strip()
+        idx.append(f'- `src/{rel}` — {first}\n')
+    md = [HEAD.replace('## 구조 한눈에', ''.join(idx) + '\n## 구조 한눈에', 1)]
     for k, nm, ai, f in MONSTERS:
         md.append(f'| `{k}` | {nm} | `{ai}` (`src/{f}`) | {" ".join(ai_states(f, ai)) or "—"} |\n')
     nrel = len(re.findall(r"\['\w+',\s*'\w+'\]", rd('eco/data.js')))
@@ -164,7 +187,8 @@ def main():
             md.append(f'\n### `src/{rel}` — G 메서드 {len(ms)}개\n\n')
             for n, args, c, ln in ms:
                 if not c: missing.append(f'src/{rel}:{ln} {n}')
-                md.append(f'- `{n}({args})` — {c or "(설명 없음)"}\n')
+                h = f' [훅: {", ".join(hk[n])}]' if n in hk else ''
+                md.append(f'- `{n}({args})` — {c or "(설명 없음)"}{h}\n')
         else:
             md.append(f'\n### `src/{rel}`\n\n{first}\n')
             ts = tops(rel)

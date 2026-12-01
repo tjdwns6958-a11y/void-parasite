@@ -3,6 +3,9 @@
 서브에이전트(`.claude/agents/`)를 쓸 때 따른다. 목적: **본 대화의 맥락을 가볍게 유지**하면서, 에이전트 비용(한 번 부를 때마다 처음부터 다시 읽음)을 낭비하지 않는 것.
 참고 숫자: 2026-12-01 문서·코드 비평 에이전트는 한 번에 각각 약 9.6만 토큰을 썼다. 에이전트는 공짜가 아니다.
 
+## 0. 목록 (코드는 고치지 않음)
+`eco-reviewer` 생태·몰입 · `qa-runner` 회귀 시험 · `sprite-artist` 그림 시안 · `palette-auditor` 색·밝기 · `pixel-craft-reviewer` 픽셀 기본기 · `readability-reviewer` 폰 가독성 · `doc-economy-reviewer` 문서 경제성 · `code-structure-reviewer` 코드 구조 · `doc-fidelity-reviewer` 문서 내용 보존(정리 PR 머지 전 반드시).
+
 ## 1. 언제 쓰나 / 쓰지 않나
 | 쓴다 | 쓰지 않는다(본 대화에서 직접) |
 |---|---|

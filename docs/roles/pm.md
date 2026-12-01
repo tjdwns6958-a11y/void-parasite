@@ -15,6 +15,7 @@
 
 ## 하는 일
 - **구조·도구**: `tools/build.py` · `tools/test/` · `tools/codemap.py` · `tools/dupcheck.py` · `tools/tasks.py` 유지. 쓰지 않는 파일은 지우지 말고 `archive/`로.
+- **역할 문서를 바꾸면** `CLAUDE.md` 역할표 · `HANDOFF.md` · `docs/ROLE_MODELS.md` 시작 지시문을 함께 맞춘다.
 - **문서**: `CLAUDE.md`(모든 대화가 자동으로 읽으니 짧게) · `docs/roles/*.md` · `docs/CODEMAP.md`(`python3 tools/codemap.py`로 다시 만듦) · `docs/tasks/README.md` · `README.md`. DEVLOG가 길어지면 오래된 절을 `archive/DEVLOG_*.md`로 옮기고 요약표만 남긴다.
 - **일 흐름**: 역할 사이의 요청은 모두 작업 카드(`docs/tasks/`). 다른 곳(이슈·브랜치 안 문서)에 온 요청은 카드로 옮겨 적는다. 버전 번호 겹침·WORKING.md 줄 남음 같은 꼬임을 정리한다.
 - **정리할 때 에이전트 순서는 `docs/AGENT_USE.md` 4절**: 진단(`doc-economy-reviewer`·`code-structure-reviewer`) → 계획 → 정리 → **머지 전 `doc-fidelity-reviewer`로 내용 보존 검증**(빠지거나 약해진 규칙·처음 읽기 시험).
