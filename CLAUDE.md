@@ -20,7 +20,7 @@
 - 플러그인은 대화가 시작될 때 `.claude/settings.json`에서 `true`인 것만 불러와진다. 대화 도중에는 켜고 끌 수 없다.
 - 꺼져 있는(`false`) 플러그인을 고르면, 이번 대화에서는 쓸 수 없다고 알리고 `true`로 바꿔 커밋·머지해서 다음 대화부터 켜지게 할지 묻는다.
 - 켜져 있는 플러그인을 다음 대화부터 아예 끄려면 해당 항목을 `false`로 바꾼다. 사용자가 원하면 그렇게 고친다.
-- 2026-12-01 기준(파일 정리·업무 효율화 단계, 개발자 결정): claude-md-management, code-simplifier, commit-commands, playwright가 켜져 있고 Design, frontend-design, feature-dev는 꺼져 있다. playwright는 메인 디렉터의 플레이 시험용으로 같은 날 다시 켰다.
+- 2026-12-01 저녁 기준(기능 개발 단계 — 남은 P1 UI 카드, 개발자 지시로 총괄이 고름): Design, playwright, feature-dev, claude-md-management, commit-commands가 켜져 있고 frontend-design, code-simplifier는 꺼져 있다. Design은 카드의 `ux-reviewer` 검토를 맡고, frontend-design은 아트 디렉터 카드에 디자인이 이미 정해져 있어 껐다.
 - 메인 디렉터(총괄) 추천 조합: 정리 단계는 playwright·claude-md-management·code-simplifier·commit-commands, 기능 개발 단계는 code-simplifier 대신 feature-dev.
 - **새 대화는 클라우드 환경 `void-parasite`로 연다(반드시).** 클라우드 세션은 `settings.json`의 `enabledPlugins`를 읽기만 하고 플러그인을 설치하지 않는다. 기본 환경(Default)에서는 `true`여도 불러와지지 않는다(2026-12-01 확인: 마켓플레이스는 받지만 설치 목록 `~/.claude/plugins/installed_plugins.json`이 비어 있고, 플러그인을 불러오는 단계가 마켓플레이스를 받기 전에 끝난다).
   - `void-parasite` 환경의 시작 스크립트가 Claude가 켜지기 전에 `settings.json`에서 `true`인 플러그인만 골라 `claude plugin install <이름> --scope user`로 설치한다. 그래서 켜고 끌 때는 `settings.json`만 고치면 된다.

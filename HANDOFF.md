@@ -78,7 +78,7 @@ archive/                  옛 패치(dev/vNNN)·일회성 스크립트·DEVLOG v
 
 ## 6. 새 대화 시작용 문장
 
-새 대화는 클라우드 환경 **`void-parasite`**로 연다(기본 환경에서는 플러그인이 불러와지지 않음). 남은 P1 카드는 기능 개발 단계라 **feature-dev를 켜는 것을 추천**(`.claude/settings.json`에서 `feature-dev@claude-plugins-official: true`, 대신 code-simplifier는 `false` — 다음 대화부터 적용).
+새 대화는 클라우드 환경 **`void-parasite`**로 연다(기본 환경에서는 플러그인이 불러와지지 않음). 플러그인은 기능 개발 단계에 맞춰 **Design · playwright · feature-dev · claude-md-management · commit-commands**를 켜 두었다(frontend-design·code-simplifier는 끔). 첫 응답에서 스킬 목록에 실제로 불러와졌는지 확인할 것. Design이 불러와지면 화면 검토(`ux-reviewer`)는 검토 에이전트 대신 Design 플러그인으로 한다.
 
 ```
 공허 기생충 게임 작업을 이어서 하자. 너는 게임 총괄이야. GitHub tjdwns6958-a11y/void-parasite 저장소의
