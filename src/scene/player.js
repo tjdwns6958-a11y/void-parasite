@@ -674,6 +674,7 @@
   // ----- 계통 능력 -----
   dtx(x, y, t, c) {
     if (x == 400 && y < 90) {
+      if (this.time.now < (this.znB || 0)) return;
       if (this.hint) {
         this.tweens.killTweensOf(this.hint);
         this.hint.destroy();

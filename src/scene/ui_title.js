@@ -1880,7 +1880,8 @@
       this.tweens.pauseAll();
       this.time.paused = true;
       const o = [];
-      o.push(this.add.rectangle(400, 180, 800, 360, 0x0d0818, 0.78).setDepth(300).setInteractive());
+      this.hudVis(false);
+      o.push(this.add.rectangle(400, 180, 800, 360, 0x0d0818, 0.97).setDepth(300).setInteractive());
       o.push(
         this.add
           .text(400, 62, '일시정지', ST({ fontSize: '26px', fontStyle: 'bold' }))
@@ -2051,6 +2052,7 @@
       this.time.paused = false;
       (this.pzo || []).forEach(x => x.destroy());
       this.pzo = null;
+      this.hudVis(true);
       this.hpO = null;
       this.cdO = null;
     }

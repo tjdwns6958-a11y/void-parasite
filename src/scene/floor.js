@@ -1091,6 +1091,25 @@
     }
   }
   // 처음 보는 먹이·지형에 짧은 안내 글자(0.25초마다 확인, 한 번씩만)
+  // 먹이·사체·결정·등짐 첫 안내: 한 번에 하나(새 안내가 오면 앞의 것을 지움) · 4.5초 간격 · 방에 들어온 뒤 3초는 쉼 · 12px + 어두운 판 · 화면 안쪽 8px 안으로 (v155, ART-R03)
+  wTip(x, y, txt, col) {
+    const now = this.time.now;
+    if (now < (this.tipNext || 0)) return 0;
+    this.tipNext = now + 4500;
+    if (this.wTipO && this.wTipO.scene) {
+      this.tweens.killTweensOf(this.wTipO);
+      this.wTipO.destroy();
+    }
+    const t = (this.wTipO = this.add
+      .text(x, y, txt, ST({ fontSize: '12px', color: col || '#e8e0ff', backgroundColor: '#0b0814b3', padding: { x: 7, y: 4 } }))
+      .setOrigin(0.5, 1)
+      .setDepth(95)
+      .setAlpha(0));
+    t.setX(Phaser.Math.Clamp(x, t.width / 2 + 8, 800 - t.width / 2 - 8)).setY(Math.max(y, t.height + 8));
+    this.dec.push(t);
+    this.tweens.add({ targets: t, alpha: 1, duration: 250, hold: 3200, yoyo: true, onComplete: () => t.destroy() });
+    return 1;
+  }
   v134U(dt) {
     if (this.boss || this.mbOn || this.over || this.cine || !this.cur) return;
     this.v134c = (this.v134c || 0) - dt;
@@ -1100,26 +1119,7 @@
       p = this.pl,
       touch = this.sys.game.device.input.touch;
     const tip = (f, k, txt) => {
-      T[k] = 1;
-      const t = this.add
-        .text(
-          f.spr.x,
-          f.spr.y - 22,
-          txt,
-          ST({ fontSize: '10px', color: '#e8e0ff', backgroundColor: '#0b0814dd', padding: { x: 6, y: 3 } })
-        )
-        .setOrigin(0.5, 1)
-        .setDepth(95)
-        .setAlpha(0);
-      this.dec.push(t);
-      this.tweens.add({
-        targets: t,
-        alpha: 1,
-        duration: 250,
-        hold: 3200,
-        yoyo: true,
-        onComplete: () => t.destroy()
-      });
+      if (this.wTip(f.spr.x, f.spr.y - 22, txt)) T[k] = 1;
     };
     for (const f of this.cur.food) {
       if (!f.on || !f.spr) continue;
@@ -1162,27 +1162,8 @@
     for (const f of this.cur.food) {
       if (!f.on || !f.spr || f.t != 's' || !f.cr || T[f.cr]) continue;
       if (Math.hypot(f.spr.x - p.x, f.spr.y - p.y) > 80) continue;
-      T[f.cr] = 1;
       const [n, e] = N[f.cr];
-      const t = this.add
-        .text(
-          f.spr.x,
-          f.spr.y - 20,
-          '등에 ' + n + ((n.charCodeAt(n.length - 1) - 0xac00) % 28 > 0 ? '을' : '를') + ' 진 진드기 — ' + e,
-          ST({ fontSize: '10px', color: '#bfeaff', backgroundColor: '#0b0814dd', padding: { x: 6, y: 3 } })
-        )
-        .setOrigin(0.5, 1)
-        .setDepth(95)
-        .setAlpha(0);
-      this.dec.push(t);
-      this.tweens.add({
-        targets: t,
-        alpha: 1,
-        duration: 250,
-        hold: 3200,
-        yoyo: true,
-        onComplete: () => t.destroy()
-      });
+      if (this.wTip(f.spr.x, f.spr.y - 20, '등에 ' + n + ((n.charCodeAt(n.length - 1) - 0xac00) % 28 > 0 ? '을' : '를') + ' 진 진드기 — ' + e, '#bfeaff')) T[f.cr] = 1;
       return;
     }
   }

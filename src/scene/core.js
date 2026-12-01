@@ -883,31 +883,29 @@
     this.saveG();
     const ov = this.add.rectangle(400, 180, 800, 360, 0x05030a, 1).setDepth(150);
     this.tweens.add({ targets: ov, alpha: 0, duration: 1000, onComplete: () => ov.destroy() });
-    const t1 = this.add
-        .text(
-          400,
-          138,
-          this.zi + '구역 — 심연 산호초',
-          ST({ fontSize: '24px', fontStyle: 'bold', color: '#e8d0ff' })
-        )
+    this.znB = this.time.now + 2600;
+    const bd = this.add.rectangle(400, 152, 800, 54, 0x000000, 0.6).setDepth(151),
+      t1 = this.add
+        .text(400, 138, this.zi + '구역 — 심연 산호초', ST({ fontSize: '18px', fontStyle: 'bold', color: '#e8d0ff' }))
         .setOrigin(0.5)
-        .setDepth(151),
+        .setDepth(151.2),
       t2 = this.add
         .text(
           400,
-          174,
+          163,
           '공허 산호 숲과 심연의 감시탑 · 몬스터가 한층 강하다 · 체력 +30' +
-            (this.zi == 2 ? '\n변이 한계가 3번 → 5번으로 늘었다' : ''),
-          ST({ fontSize: '13px', color: '#b8aed2' })
+            (this.zi == 2 ? ' · 변이 한계 3번 → 5번' : ''),
+          ST({ fontSize: '12px', color: '#c8bfe0', align: 'center' })
         )
         .setOrigin(0.5)
-        .setDepth(151);
+        .setDepth(151.2);
     this.tweens.add({
-      targets: [t1, t2],
+      targets: [bd, t1, t2],
       alpha: 0,
-      delay: 2800,
-      duration: 700,
+      delay: 1900,
+      duration: 600,
       onComplete: () => {
+        bd.destroy();
         t1.destroy();
         t2.destroy();
       }
@@ -1393,7 +1391,8 @@
     this.over = true;
     this.pl.setVelocity(0, 0);
     this.pl.anims.stop();
-    this.add.rectangle(400, 180, 800, 360, 0x120e1a, 0.82).setDepth(200);
+    this.hudVis(false);
+    this.add.rectangle(400, 180, 800, 360, 0x120e1a, 0.97).setDepth(200);
     this.add
       .text(400, 120, a, ST({ fontSize: '32px', fontStyle: 'bold' }))
       .setOrigin(0.5)

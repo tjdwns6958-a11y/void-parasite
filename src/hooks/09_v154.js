@@ -36,3 +36,13 @@
     return o.apply(this, a);
   });
 })();
+// [훅] v155: 방에 들어오면 3초 동안은 첫 안내(wTip)를 띄우지 않음 — 방 이름·사는 것 줄과 겹치지 않게
+(() => {
+  const P = G.prototype,
+    o = P.enter;
+  P.enter = function (...a) {
+    const r = o.apply(this, a);
+    if (this.time) this.tipNext = Math.max(this.tipNext || 0, this.time.now + 3000);
+    return r;
+  };
+})();

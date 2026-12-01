@@ -911,17 +911,14 @@
     this.ecoSeen = this.ecoSeen || {};
     if (this.ecoSeen[k]) return;
     this.ecoSeen[k] = 1;
-    const n = Object.keys(this.ecoSeen).length,
-      txt = ECO[p].n + ' → ' + ECO[q].n;
-    const bn = !this.boss && !this.mbOn;
+    const txt = ECO[p].n + ' → ' + ECO[q].n;
+    // v155(ART-R20): 가운데 알림은 도감에 처음 남는 관계일 때만(판을 넘어 한 번). 이미 아는 관계는 그 자리에 작은 글씨만
+    const bn = !this.boss && !this.mbOn && this.__ecoNew;
     if (x != null && !bn) this.dtx(x, y - 16, txt, '#9fe8c0');
-    if (bn)
-      this.dtx(
-        400,
-        64,
-        '생태 관찰 ' + n + '/' + ECON + ' — ' + txt + (ECO[q].v ? ' (' + ECO[q].v + ')' : ''),
-        '#9fe8c0'
-      );
+    if (bn) {
+      const n = ECOW.filter(([a, b]) => VPDEX.d.eco[a + '>' + b]).length;
+      this.dtx(400, 64, '새 생태 관찰 — ' + txt + (ECO[q].v ? ' (' + ECO[q].v + ')' : '') + '  ·  도감 ' + n + '/' + ECON, '#9fe8c0');
+    }
   }
 
   // 다시 들어온 방: 자리를 비운 사이 그 방에서 일어난 일(화면 밖 생태) 한 줄 요약

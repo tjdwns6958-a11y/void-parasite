@@ -9,6 +9,7 @@
       };
     };
   W('ecoNote', function (o, a) {
+    this.__ecoNew = !!(ECO[a[0]] && ECO[a[1]] && !VPDEX.d.eco[a[0] + '>' + a[1]]); // 도감에 처음 남는 관계인지(가운데 알림은 이때만)
     if (ECO[a[0]] && ECO[a[1]]) VPDEX.eco(a[0], a[1]);
     return o.apply(this, a);
   });

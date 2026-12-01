@@ -21,7 +21,8 @@
         O.push(o);
         return o;
       };
-    A(this.add.rectangle(400, 180, 800, 360, 0x07040e, pt ? 0.32 : 0.9).setDepth(200));
+    if (!pt) this.hudVis(false);
+    A(this.add.rectangle(400, 180, 800, 360, 0x07040e, pt ? 0.32 : 0.97).setDepth(200));
     A(
       this.add
         .text(
