@@ -22,7 +22,11 @@
 - 켜져 있는 플러그인을 다음 대화부터 아예 끄려면 해당 항목을 `false`로 바꾼다. 사용자가 원하면 그렇게 고친다.
 - 2026-12-01 기준(파일 정리·업무 효율화 단계, 개발자 결정): claude-md-management, code-simplifier, commit-commands, playwright가 켜져 있고 Design, frontend-design, feature-dev는 꺼져 있다. playwright는 메인 디렉터의 플레이 시험용으로 같은 날 다시 켰다.
 - 메인 디렉터(총괄) 추천 조합: 정리 단계는 playwright·claude-md-management·code-simplifier·commit-commands, 기능 개발 단계는 code-simplifier 대신 feature-dev.
-- 켜짐으로 설정해도 대화에 실제로 불러와지지 않을 수 있다(2026-12-01 대화에서 확인). 첫 응답에서 스킬 목록에 플러그인 스킬이 있는지 확인하고, 없으면 그 사실을 알린다.
+- **새 대화는 클라우드 환경 `void-parasite`로 연다(반드시).** 클라우드 세션은 `settings.json`의 `enabledPlugins`를 읽기만 하고 플러그인을 설치하지 않는다. 기본 환경(Default)에서는 `true`여도 불러와지지 않는다(2026-12-01 확인: 마켓플레이스는 받지만 설치 목록 `~/.claude/plugins/installed_plugins.json`이 비어 있고, 플러그인을 불러오는 단계가 마켓플레이스를 받기 전에 끝난다).
+  - `void-parasite` 환경의 시작 스크립트가 Claude가 켜지기 전에 `settings.json`에서 `true`인 플러그인만 골라 `claude plugin install <이름> --scope user`로 설치한다. 그래서 켜고 끌 때는 `settings.json`만 고치면 된다.
+  - 이 환경의 네트워크는 GitHub 관련 주소, `cdnjs.cloudflare.com`, 패키지 저장소, MCP 서버만 허용한다. 다른 주소가 막히면 그 주소만 추가한다.
+  - 스크립트나 허용 주소는 claude.ai의 Settings → Environments에서 고친다.
+- 첫 응답에서 스킬 목록에 플러그인 스킬이 실제로 있는지 확인한다. 없으면 그 사실을 알리고, 환경이 `void-parasite`인지 확인한다.
 - playwright가 불러와지지 않았을 때: 화면 촬영은 컨테이너에 설치된 Playwright 라이브러리(`require('playwright')`, `tools/`·`docs/art/release/capture_ba.js`)로 한다. Design이 꺼져 있는 동안 화면·UX 검토는 검토 에이전트가 대신 맡는다.
 - 설정 목록이 바뀌면 위 목록도 함께 고친다.
 
