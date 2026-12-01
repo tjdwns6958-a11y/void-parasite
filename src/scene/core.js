@@ -30,6 +30,7 @@
       v136Tex(this);
       v137Tex(this);
       v139Tex(this);
+      artTex(this);
       v117Worm(this, ['wh', 'ws1', 'ws2', 'ws3', 'ws4']);
       for (let d = 0; d < 4; d++) {
         this.anims.create({
@@ -638,11 +639,12 @@
     });
     if (a === this.lv.exit) {
       const pt = this.add.image(400, 180, 'portal').setDepth(3),
-        gw = this.add.image(400, 180, 'wglow').setDepth(2.9).setTint(0xe0457b).setAlpha(0.5),
+        gw = this.add.image(400, 180, 'wglow').setDepth(2.9).setTint(0xe0a84a).setAlpha(0.32),
         lt = this.add
-          .text(400, 222, '중앙에 1초 머물기', ST({ fontSize: '12px', color: '#ff9ac0', fontStyle: 'bold' }))
+          .text(400, 222, '중앙에 1초 머물기', ST({ fontSize: '13px', color: '#ffd27a', fontStyle: 'bold' }))
           .setOrigin(0.5)
           .setDepth(45);
+      this.artExit(pt);
       this.dec.push(pt, gw, lt);
       this.tweens.add({
         targets: pt,
@@ -654,7 +656,7 @@
       });
       this.tweens.add({
         targets: gw,
-        alpha: { from: 0.25, to: 0.6 },
+        alpha: { from: 0.15, to: 0.38 },
         scale: { from: 0.8, to: 1.1 },
         duration: 900,
         yoyo: true,
@@ -1987,11 +1989,15 @@
     }
     if (this.cur === L.exit && Math.hypot(p.x - 400, p.y - 180) < 30) {
       this.exT = (this.exT || 0) + dt;
+      this.artExitProg(this.exT);
       if (this.exT >= 1) {
         if (this.zi < 2) return this.nextZone();
         return this.bossStart();
       }
-    } else this.exT = 0;
+    } else {
+      this.exT = 0;
+      this.artExitProg(0);
+    }
     if (!this.boss && !this.exR && this.time.now - this.zt0 > (this.zi > 1 ? 240000 : 300000)) {
       this.exR = 1;
       this.pop('출구의 기척이 느껴진다 — 지도를 확인할 것', 400, 140);

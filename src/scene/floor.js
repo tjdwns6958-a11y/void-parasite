@@ -136,11 +136,14 @@
       y = (o.r + 0.5) * T;
     o.b = this.walls.create(x, y, 'blk').setVisible(false);
     const im = (o.im = this.add
-      .image(x, (o.r + 1) * T + 3, 'cor')
+      .image(x, (o.r + 1) * T + 3, this.artCorKey(o))
       .setOrigin(0.5, 1)
       .setDepth(8.5 + o.r * 0.01)
       .setFlipX((o.c + o.r) % 2 == 1));
     this.dec.push(im);
+    // [아트팀] 막힌 칸이 눈에 띄도록 밑동 그림자를 깐다
+    if (!o.tmp && this.textures.exists('cvC1')) o.sh = this.add.image(x, y + 10, 'corS').setDepth(0.76).setAlpha(0.9);
+    if (o.sh) this.dec.push(o.sh);
     if (o.tmp) im.setTint(0xff90c8);
     else if (o.hp < 3) im.setTint(o.hp == 2 ? 0xd8b0f0 : 0xa880c8);
     if (grow) {
@@ -202,6 +205,10 @@
         duration: q ? 500 : 220,
         onComplete: () => im.destroy()
       });
+    }
+    if (o.sh) {
+      o.sh.destroy();
+      o.sh = null;
     }
     if (!o.tmp) this.dec.push(this.add.image(x, y + 10, 'corS').setDepth(0.75));
     if (!q) {

@@ -74,14 +74,14 @@
         [615, 140],
         [255, 248],
         [545, 248]
-      ].map(([x, y]) => ({
+      ].map(([x, y], i) => ({
         x,
         y,
         hp: 2,
         on: 1,
         rt: 0,
         o: this.add
-          .image(x, y + 14, 'gdkP')
+          .image(x, y + 14, this.artPillarKey(i))
           .setOrigin(0.5, 0.86)
           .setDepth(8.4)
       }));
@@ -1606,7 +1606,7 @@
       }
       const s0 = 0.8 * Math.min(1.2, sz),
         o = this.add
-          .image(x, y + 14, 'gdkP')
+          .image(x, y + 14, this.artPillarKey(0))
           .setOrigin(0.5, 0.86)
           .setDepth(8.4)
           .setTintFill(0xffffff)

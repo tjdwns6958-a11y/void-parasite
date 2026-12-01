@@ -27,7 +27,8 @@ window.__vpBoot = () => {
     Object.values(window.__v135Im || {}),
     Object.values(window.__v136Im || {}),
     Object.values(window.__v137Im || {}),
-    Object.values(window.__v139Im || {})
+    Object.values(window.__v139Im || {}),
+    Object.values(window.__artIm || {})
   );
   Promise.race([
     Promise.all(L.map(i => (i.decode ? i.decode().catch(() => 0) : 0))),

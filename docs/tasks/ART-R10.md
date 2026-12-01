@@ -7,7 +7,7 @@ review_roles:
 - eco-reviewer
 - ux-reviewer
 priority: P1
-status: todo
+status: review
 depends_on: []
 where:
 - 출구 portal/wglow index.html:582
