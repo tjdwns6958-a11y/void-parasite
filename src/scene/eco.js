@@ -32,6 +32,7 @@
       });
     }
   }
+  // 낫그늘이 먹이를 먹음(배고픔 회복)
   ecoDevour0(m, f) {
     f.on = 0;
     f.spr.destroy();
@@ -252,6 +253,7 @@
     for (const a of this.lv.rooms) if (a !== this.cur) this.ecoSimRoom(a, 3);
     this.ecoLive(this.cur);
   }
+  // 가까운 먹이(종류 지정) 찾기
   ecoNear(x, y, ts, r) {
     let b = null,
       bd = r;
@@ -265,6 +267,7 @@
       }
     return b;
   }
+  // 가까운 진드기 찾기
   ecoMite(f, r) {
     let b = null,
       bd = r;
@@ -278,6 +281,7 @@
       }
     return b;
   }
+  // 개체의 생태 키(kha·fl·fs·fc·h·몬스터 k)
   ecoKey(f) {
     return f.k
       ? f.k
@@ -359,6 +363,7 @@
           ? this.skin(q, 'kha')
           : q.tex || 'fl1';
   }
+  // 죽은 개체가 사체(h)로 남을지 정하고 남기기
   ecoRemain(a, q, onS) {
     const kq = !q.k && q.t == null && q.hp != null;
     if (!(q.t == 'l' || q.k == 'lmp' || q.k == 'gna' || kq) || Math.random() >= (kq ? 1 : 0.35)) return;
@@ -392,6 +397,7 @@
     }
     a.food.push(f);
   }
+  // 사냥 성공: 먹이/몬스터를 먹고 기록
   devour(m, f) {
     if (f && f.k) {
       this.ecoKill(f);
@@ -410,6 +416,7 @@
       this.ecoRemain(this.cur, f, 1);
     }
   }
+  // 땅울음이 먹이를 먹음
   rekEat(m, q) {
     const k = this.ecoKey(q);
     if (q.k == 'lmp') {
@@ -445,6 +452,7 @@
       this.tweens.add({ targets: b, y: b.y - 16, alpha: 0, duration: 900, onComplete: () => b.destroy() });
     }
   }
+  // 사체가 썩어 사라짐(균사 성장)
   ecoRot(f) {
     f.on = 0;
     const hs = f.spr;
@@ -616,6 +624,7 @@
       }
     }
   }
+  // 새 개체가 태어나는 연출
   ecoBorn(x, y, t) {
     for (let i = 0; i < 6; i++) {
       const b = this.add
@@ -628,6 +637,7 @@
       this.dtx(x, y - 16, t, '#9fe8c0');
     }
   }
+  // 방의 처음 개체 수 기억
   ecoBase(a) {
     if (a.s0 == null) {
       a.s0 = a.food.filter(f => f.on && f.t == 's').length;
@@ -1080,6 +1090,7 @@
       }
     return b;
   }
+  // 작은 광물 그리기
   minSmall(x, y, g, i, r) {
     const k = 'tree' + ((g * 3 + i * 7) % 4),
       sc = 0.9 + ((g * 5 + i * 3) % 5) * 0.05,
@@ -1109,6 +1120,7 @@
     this.minVein(x, y - 2, 3 + ((g + i) % 3), 26, g * 17 + i);
     (this.minPts || (this.minPts = [])).push([x, y - 16]);
   }
+  // 큰 광물(2×2) 그리기
   minBig(x, y, g) {
     const im = this.add
       .image(x, y + 3, g % 2 ? 'wtree2' : 'wtree')
@@ -1235,6 +1247,7 @@
     }
     // (ty==0: 기존처럼 minVein의 사방 균열만)
   }
+  // 광맥 줄무늬 그리기
   minVein(x, y, n, len, sd) {
     let a = (sd * 9301 + 49297) % 233280;
     const R = () => (a = (a * 9301 + 49297) % 233280) / 233280,
@@ -1340,6 +1353,7 @@
                     ? 'res'
                     : 'mush';
   }
+  // 진드기 그림자·등짐(광물 조각) 줍기·떨어뜨리기
   v136U(dt) {
     if (!this.cur || this.boss || this.mbOn) return;
     const now = this.time.now,
@@ -1405,6 +1419,7 @@
         .setScale(0.8);
     }
   }
+  // 진드기가 조각을 주웠을 때 연출
   v136Got(f, nm) {
     const b = this.add
       .circle(f.spr.x, f.spr.y - 4, 5, 0xbfeaff, 0)

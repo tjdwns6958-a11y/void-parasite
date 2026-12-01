@@ -554,6 +554,7 @@
     this.tel[this.tel.length - 1].t += 0.25;
     this.tel[this.tel.length - 1].t0 += 0.25;
   }
+  // 허기의 왕관: 엇갈려 베기
   hcCross(m, A, B, en) {
     const p = this.pl,
       L = 125,
@@ -689,6 +690,7 @@
     });
     this.dtx(m.x, m.y - 50, '턱 비 — 멈추지 말 것!', '#ff5a7a');
   }
+  // 허기의 왕관: 턱 비 진행
   hcRainU(m, dt, D, en) {
     const p = this.pl;
     m.rt -= dt;
@@ -738,6 +740,7 @@
   hcMarkable() {
     return this.cur.food.some(f => f.on && f.spr && (f.t == 's' || f.t == 'l') && !f.hm);
   }
+  // 허기의 왕관: 먹이에 표식
   hcMarkGo(m) {
     const F = this.cur.food
       .filter(f => f.on && f.spr && (f.t == 's' || f.t == 'l') && !f.hm)
@@ -768,6 +771,7 @@
     if (F.length && !arguments[1])
       this.dtx(m.x, m.y - 50, '허기 표식 — 표식 유충을 먼저 먹을 것!', '#ff9ac0');
   }
+  // 허기의 왕관: 표식 진행
   hcMarkU(m, dt, g) {
     const now = this.time.now,
       gr = m.gr || 0,
@@ -837,6 +841,7 @@
     A.wt = 0.15;
     B.wt = 0.75;
   }
+  // 허기의 왕관: 턱 비 한 번 내려찍기
   hcRainStrike(m, j, en) {
     const p = this.pl,
       x = Phaser.Math.Clamp(p.x, 60, 740),

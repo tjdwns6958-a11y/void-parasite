@@ -2,6 +2,7 @@
   constructor() {
     super('G');
   }
+  // 장면 시작: 지난 판의 객체 정리, 구역 생성, 텍스처·입력·HUD 준비, 저장 이어하기
   create() {
     for (const k in this) {
       const v = this[k];
@@ -343,6 +344,7 @@
     );
     this.enter(this.lv.start);
   }
+  // 방 들어가기: 현재 방 교체, 장애물·먹이·몬스터·장식 다시 그리기
   enter(a) {
     this.cur = a;
     a.seen = 1;
@@ -663,6 +665,7 @@
     this.mqRift(a);
     if (a.vt) this.vtxMk(a);
   }
+  // 좌표의 지형 종류(0 바닥 · 2 포자 풀숲 · 3 웅덩이)
   zone(x, y) {
     if ((this.cur.pl || []).some(q => q.lb.some(l => inL(l, x, y)))) return 3;
     const c = (x / C.T) | 0,
@@ -677,6 +680,7 @@
       }
     return 2;
   }
+  // 반경 안에서 가장 가까운 위협(플레이어 또는 다른 몬스터)
   threat(x, y, r, self, nr) {
     let b = null,
       bd = r;
@@ -702,6 +706,7 @@
       }
     return b;
   }
+  // 두 점 사이 시야가 트였는지(풀숲·장애물에 가리면 false)
   los(x1, y1, x2, y2) {
     if (this.zone(x2, y2 + 4) == 2) return false;
     const n = Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 16);
@@ -709,6 +714,7 @@
       if (this.blk(x1 + ((x2 - x1) * i) / n, y1 + ((y2 - y1) * i) / n, 22)) return false;
     return true;
   }
+  // 좌표가 장애물(바위·광물·산호)에 막혔는지
   blk(x, y, m, nc) {
     return (
       this.cur.obs.some(o => {
@@ -726,6 +732,7 @@
         : false)
     );
   }
+  // 장애물을 피해 객체를 옮김(막히면 축별로 미끄러짐)
   mv(o, mx, my, m, nc) {
     const x = Phaser.Math.Clamp(o.x + mx, 60, 740),
       y = Phaser.Math.Clamp(o.y + my, 60, 300);
@@ -741,6 +748,7 @@
     } else if (!this.blk(x, o.y, m, nc)) o.x = x;
     else if (!this.blk(o.x, y, m, nc)) o.y = y;
   }
+  // 가려는 방향이 막혔으면 비켜 갈 방향을 고름
   pickDir(o, a, look, m = 30) {
     const az = o.avz && this.zone(o.x, o.y) != 3,
       ok = b => {
@@ -776,6 +784,7 @@
       }
     return a + Math.PI;
   }
+  // 방향을 골라 속도만큼 이동, 끼면 비켜 가기 값(stk)을 바꿈
   steer(o, a, v, dt, m = 30) {
     const b = this.pickDir(o, a + (o.stk || 0), Math.max(30, v * 0.35), m),
       x0 = o.x,
@@ -787,6 +796,7 @@
     o.sa = b;
     return b;
   }
+  // 가까운 엄폐물(바위·광물) 찾기
   nearCover(o, th, w) {
     let b = null,
       bs = 0;
@@ -804,6 +814,7 @@
     }
     return b;
   }
+  // 가까운 웅덩이 찾기
   nearPool(o, th) {
     let b = null,
       bs = 0;
@@ -900,6 +911,7 @@
       }
     });
   }
+  // 몬스터 스프라이트·레벨 글자 만들기
   mkSpr(e) {
     this.lvl(e);
     e.lvT = this.add
@@ -974,6 +986,7 @@
       e.spr = this.add.image(e.x, e.y, this.skin(e, 'kha')).setDepth(9);
     }
   }
+  // HUD 전체 보이기/숨기기(연출 중)
   hudVis(v) {
     [
       this.gfx,
@@ -999,6 +1012,7 @@
       });
     if (this.mtx && !v) this.mtx.setVisible(false);
   }
+  // 연출 시작: 조작 멈추고 HUD 숨김, 끝나면 콜백
   cineStart(dur, fn, end) {
     this.cine = { t: 0, dur, fn, end, skip: 1 };
     this.pl.setVelocity(0, 0);
@@ -1011,6 +1025,7 @@
       this.hint = null;
     }
   }
+  // 연출 진행(스페이스·엔터로 건너뛰기)
   cineU(dt) {
     const c = this.cine;
     this.pl.setVelocity(0, 0);
@@ -1025,6 +1040,7 @@
       c.end();
     }
   }
+  // 갑각 3단계 부활: 껍질을 벗고 체력 일부로 다시 일어남
   revive() {
     this.rvU = 1;
     const p = this.pl,
@@ -1159,11 +1175,13 @@
       localStorage.setItem('vp_save', JSON.stringify(d));
     } catch (e) {}
   }
+  // 저장 지우기(localStorage 'vp_save')
   clearSave() {
     try {
       localStorage.removeItem('vp_save');
     } catch (e) {}
   }
+  // 저장 불러오기(형식이 맞을 때만)
   loadSave() {
     try {
       const d = JSON.parse(localStorage.getItem('vp_save') || 'null');
@@ -1172,6 +1190,7 @@
       return null;
     }
   }
+  // 저장이 있으면 "이어하기/새로 하기" 창
   resumeAsk(sv) {
     this.paused = true;
     this.physics.pause();
@@ -1252,6 +1271,7 @@
     };
     this.input.keyboard.on('keydown', this.rsK);
   }
+  // 이어하기 창 닫기
   rsClose() {
     if (!this.rsO) return;
     if (this.rsK) this.input.keyboard.off('keydown', this.rsK);
@@ -1260,6 +1280,7 @@
     this.paused = false;
     this.physics.resume();
   }
+  // 저장값으로 진행 상태 되살리기
   resume(sv) {
     for (const k of [
       'plv',
@@ -1302,6 +1323,7 @@
     }
     this.pop('이어하기 — Lv.' + this.plv, 400, 150);
   }
+  // 다른 구역으로 갈 때 안 쓰는 방 텍스처 지우기
   freeTex(lv, z) {
     try {
       const keep = new Set();
@@ -1323,6 +1345,7 @@
       }
     } catch (e) {}
   }
+  // WebGL 문맥을 잃으면 안내 띄우고 되살아나면 다시 그림
   glWatch() {
     const cv = this.sys.game.canvas;
     if (!cv || this.glW) return;
@@ -1362,6 +1385,7 @@
       false
     );
   }
+  // 게임 오버 화면
   end(a, b, c, tip) {
     this.clearSave();
     this.over = true;
@@ -1399,6 +1423,7 @@
         .setOrigin(0.5)
         .setDepth(201);
   }
+  // Phaser 매 프레임 진입점: upd()를 오류 보호 안에서 부름
   update(t, ms) {
     try {
       this.upd(t, ms);
@@ -1407,6 +1432,7 @@
       vpErr(e, 'update');
     }
   }
+  // 매 프레임 본체: 입력·이동·전투·몬스터·생태·HUD 갱신
   upd(t, ms) {
     if (this.over || this.paused) return;
     if (this.slowMo > 0) this.slowMo -= ms / 1000;
@@ -1971,6 +1997,7 @@
         : o(d, i, ...r);
     c.__vs = 1;
   }
+  // 먹이 텍스처 키(모양 변형 중 하나를 골라 고정)
   fTex(f) {
     if (f.tex) return f.tex;
     if (f.t == 's' && this.textures.exists('f_s3')) {
@@ -1981,6 +2008,7 @@
       return (f.tex = 'fl' + (1 + Math.floor(Math.random() * 3)));
     return 'f_' + f.t;
   }
+  // 몬스터 그림 변형 고르기(개체마다 고정)
   skin(o, b) {
     const N = { kha: 3, gna: 2, gnac: 2, rek: 2, mound: 2 }[b];
     if (!N) return b;

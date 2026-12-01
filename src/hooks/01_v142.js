@@ -1,4 +1,4 @@
-// [훅] G.prototype 메서드를 감싸거나(원래 함수를 부르고 앞뒤에 덧붙임) 새로 붙인다: bite, pprjU, slamF, orbShoot, kill, mbDie, hurt, dshFx, consume, feed, gulp, gainXp, moltDone, revive, fire, eshot, rkUp, enter, mbEnter, swStart, emStart, end, ending, v141U
+// [훅] G.prototype 메서드를 감싸거나(원래 함수를 부르고 앞뒤에 덧붙임) 새로 붙인다: bite, pprjU, slamF, orbShoot, kill, mbDie, hurt, dshFx, consume, feed, gulp, gainXp, moltDone, revive, fire, eshot, enter, mbEnter, swStart, end, ending, v141U
 // ===================== v142 소리 연결: 원래 함수는 그대로, 앞뒤 상태를 비교해 소리만 냄 =====================
 (() => {
   const P = G.prototype,
@@ -99,10 +99,6 @@
     VPS.sfx('shoot', { v: 0.6 });
     return o.apply(this, a);
   });
-  W('rkUp', function (o, a) {
-    S('rumble');
-    return o.apply(this, a);
-  });
   // 방·보스·끝
   W('enter', function (o, a) {
     const r = o.apply(this, a);
@@ -114,10 +110,6 @@
     return o.apply(this, a);
   });
   W('swStart', function (o, a) {
-    S('boss');
-    return o.apply(this, a);
-  });
-  W('emStart', function (o, a) {
     S('boss');
     return o.apply(this, a);
   });

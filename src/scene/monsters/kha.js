@@ -1,38 +1,5 @@
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
-  foe(dt, p) {
-    const now = this.time.now;
-    for (const m of this.cur.en)
-      if (m.on) {
-        if (m.k) {
-          try {
-            this[m.k + 'AI'](m, dt, p);
-          } catch (e) {
-            vpErr(e, m.k + 'AI ' + (m.st || ''));
-          }
-          continue;
-        }
-        try {
-          this.khaAI2(m, dt, p);
-        } catch (e) {
-          vpErr(e, 'khaAI2 ' + (m.st || ''));
-        }
-        continue;
-      }
-    const L = this.cur.en.filter(m => m.on && m.spr && m.k != 'vdl' && !(m.k == 'rek' && m.st != 'up'));
-    for (let i = 0; i < L.length; i++)
-      for (let j = i + 1; j < L.length; j++) {
-        const A = L[i],
-          B = L[j],
-          ex = B.x - A.x,
-          ey = B.y - A.y,
-          ed = Math.hypot(ex, ey);
-        if (ed > 0 && ed < 26) {
-          const q = (26 - ed) * 0.25;
-          this.mv(A, (-ex / ed) * q, (-ey / ed) * q, 28);
-          this.mv(B, (ex / ed) * q, (ey / ed) * q, 28);
-        }
-      }
-  }
+
 
   // ===================== v139 낫그늘 걸음 · 진드기 등짐 알림 =====================
   // 낫그늘: 실제로 움직인 거리만큼 걸음이 나아감 → 다리 그림 2장 번갈아 + 들썩 + 좌우로 조금 · 바닥 그림자
@@ -100,6 +67,7 @@
     }
     return best;
   }
+  // 낫그늘 숨기/드러내기(색·깊이)
   khaHide(m, on) {
     const s = m.spr;
     if (!s) return;
@@ -115,6 +83,7 @@
       }
     }
   }
+  // 낫그늘 AI(v140 전갈식): 숨기·매복·집게·독침·먹이 사냥·쫓기·위협·후퇴 (상태 m.st)
   khaAI2(m, dt, p) {
     const E = C.E,
       s = m.spr,
@@ -758,3 +727,4 @@
       .setScale(sx, sy)
       .setPosition(m.x + (m.ox || 0), m.y + (m.oy || 0) + (m.bob || 0));
   }
+

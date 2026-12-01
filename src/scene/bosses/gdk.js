@@ -50,10 +50,12 @@
       }
     }
   }
+  // 정동 집게왕: 플레이어 밀려남
   gdkKb(vx, vy, t) {
     if (this.dshI > 0) return;
     this.gkb = { vx, vy, t };
   }
+  // 정동 집게왕 AI(돌진·내려치기·등반·알·거품, m.st)
   gdkAI(m, dt, p) {
     this.vShk();
     const now = this.time.now,
@@ -575,6 +577,7 @@
     else S.setTint(now % 300 < 150 ? 0xfff0c0 : 0xffffff);
     this.gdkClimbFx(m, S, g, now);
   }
+  // 정동 집게왕: 돌진
   gdkCharge(m, en, rep, t) {
     const p = this.pl,
       vx = p.body.velocity.x,
@@ -601,6 +604,7 @@
       ch: 1
     });
   }
+  // 정동 집게왕: 내려치기
   gdkSlam(m, D, en) {
     const p = this.pl,
       a = Math.atan2(p.y - m.y, p.x - m.x);
@@ -651,6 +655,7 @@
       });
     }
   }
+  // 정동 집게왕: 파편 먹이 떨어뜨림
   gdkShard(x, y) {
     const a = this.cur;
     if (a.food.filter(f => f.on).length >= 7) return;
@@ -660,6 +665,7 @@
     f.spr = this.add.image(x, y, 'f_c').setDepth(5);
     a.food.push(f);
   }
+  // 정동 집게왕: 먼지
   gdkDust(x, y, n) {
     for (let i = 0; i < n; i++) {
       const a = Math.random() * 6.283,
@@ -684,6 +690,7 @@
     this.tel = this.tel.filter(q => q.m !== m);
     this.dtx(m.x, m.y - 70, '벽을 기어오른다', '#c8b0ff');
   }
+  // 정동 집게왕: 벽 등반·천장·낙하
   gdkClimbU(m, dt, p, D) {
     const now = this.time.now;
     switch (m.st) {
@@ -796,6 +803,7 @@
     }
     return 0;
   }
+  // 정동 집게왕: 등반 그림 보정
   gdkClimbFx(m, S, g, now) {
     S.y -= m.cyo || 0;
     S.setAlpha(m.st == 'cl' || m.st == 'ceil' || m.st == 'dropW' ? (m.ca ?? 1) : 1);
@@ -835,6 +843,7 @@
       x.fillRect(6, 7, 1, 2);
     });
   }
+  // 정동 집게왕: 알 낳기 시작
   gdkEgg(m) {
     this.gdkEggTex();
     m.st = 'egg';
@@ -842,6 +851,7 @@
     m.lay = 0;
     this.dtx(m.x, m.y - 70, '수정 알을 낳는다', '#bff0ff');
   }
+  // 정동 집게왕: 알·새끼 게 갱신
   gdkKidsU(m, dt, p, D) {
     const now = this.time.now;
     for (const e of m.eggs) {
@@ -964,6 +974,7 @@
       }
     }
   }
+  // 정동 집게왕: 달라붙은 새끼 떨어내기
   gdkShake(m, n) {
     const p = this.pl;
     for (let i = 0; i < n && m.lt.length; i++) {
@@ -982,6 +993,7 @@
     }
     m.latch = m.lt.length;
   }
+  // 정동 집게왕: 알 깨짐(보상)
   gdkEggBreak(m, e) {
     e.dead = 1;
     e.o.destroy();
@@ -1002,12 +1014,14 @@
       });
     }
   }
+  // 정동 집게왕: 새끼 게 죽음
   gdkKidKill(k) {
     k.dead = 1;
     const o = k.o;
     o.setTintFill(0xffffff);
     this.tweens.add({ targets: o, alpha: 0, scale: 0.3, duration: 200, onComplete: () => o.destroy() });
   }
+  // 정동 집게왕 방 물기 판정
   gdkBite(m, fx, fy) {
     const p = this.pl,
       R = C.BITE.range + 12;
@@ -1067,6 +1081,7 @@
       x.fillRect(8, 8, 1, 1);
     });
   }
+  // 정동 집게왕: 거품 준비
   gdkBubble(m) {
     this.gdkBubTex();
     m.st = 'bubW';
@@ -1074,6 +1089,7 @@
     m.bv = 0;
     this.dtx(m.x, m.y - 70, '거품을 뿜는다', '#bff0ff');
   }
+  // 정동 집게왕: 거품 발사
   gdkBubFire(m) {
     const p = this.pl,
       n = m.ph == 2 ? 11 : 9,
@@ -1108,6 +1124,7 @@
       this.tweens.add({ targets: b, y: b.y + 14, alpha: 0, duration: 300, onComplete: () => b.destroy() });
     }
   }
+  // 정동 집게왕: 거품 터짐
   gdkBubPop(b, big) {
     b.dead = 1;
     const o = b.o;
@@ -1131,6 +1148,7 @@
       });
     }
   }
+  // 정동 집게왕: 거품 이동·명중
   gdkBubU(m, dt, p, D) {
     if (!m.bub || !m.bub.length) return;
     const now = this.time.now;
@@ -1172,6 +1190,7 @@
     }
     m.bub = m.bub.filter(b => !b.dead);
   }
+  // 정동 집게왕: 거품 물어 터뜨리기
   gdkBubBite(m, fx, fy) {
     if (!m.bub) return 0;
     const p = this.pl,
@@ -1190,6 +1209,7 @@
     m.bub = m.bub.filter(b => !b.dead);
     return hit;
   }
+  // 정동 집게왕: 새끼 게 맞음
   gdkKidHit(k) {
     k.hp = (k.hp || 1) - 1;
     if (k.hp <= 0) {
@@ -1246,6 +1266,7 @@
       x.fillRect(6, 2, 1, 1);
     });
   }
+  // 정동 집게왕: 알 맞음
   gdkEggHit(m, e) {
     e.hp = (e.hp || 1) - 1;
     if (e.hp <= 0) {
@@ -1666,6 +1687,7 @@
       sh(8, 12, 4, 11, '#e0c8ff', '#8a5ad0');
     });
   }
+  // 정동 집게왕: 수정 싹 심기
   gdkPlantGo(m, D) {
     const p = this.pl,
       ux = p.x - m.x,
@@ -1696,6 +1718,7 @@
       m.bd.push(b);
     }
   }
+  // 정동 집게왕: 싹 터짐 연출
   gdkBudFx(b) {
     const x = b.x,
       y = b.y;
@@ -1735,6 +1758,7 @@
         });
       }
   }
+  // 정동 집게왕: 수정 싹 자라기·터짐
   gdkBudU(m, dt, D) {
     if (!m.bd || !m.bd.length) return;
     const p = this.pl,
@@ -1905,6 +1929,7 @@
       on: () => this.gdkSweepFx(m, a)
     });
   }
+  // 정동 집게왕: 쓸기 연출
   gdkSweepFx(m, a) {
     const sd = Math.random() < 0.5 ? 1 : -1,
       D = Phaser.Math.RadToDeg,
@@ -1968,6 +1993,7 @@
     });
     this.gdkBiteFx(m, a, T);
   }
+  // 정동 집게왕: 집게 물기 연출
   gdkBiteFx(m, a, T) {
     const mx = m.x + Math.cos(a) * 34,
       my = m.y - 44 + Math.sin(a) * 22,
@@ -2049,6 +2075,7 @@
       onComplete: () => g.destroy()
     });
   }
+  // 정동 집게왕: 집게 물기 명중
   gdkBiteHit(m, a) {
     const mx = m.x + Math.cos(a) * 44,
       my = m.y - 40 + Math.sin(a) * 26;

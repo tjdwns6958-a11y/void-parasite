@@ -15,10 +15,12 @@
       }
     }
   }
+  // 앵무조개 눈·팔 위치
   obsNOff(m) {
     const f = m.fl;
     return { ex: m.x + 41.8 * f, ey: m.y - 20.5, ax: m.x + 31 * f, ay: m.y + 4.7 };
   }
+  // 공허 앵무조개(2페이즈) AI
   obsN2(m, dt, p) {
     const now = this.time.now,
       D = v => Math.round(v * m.df * OBS_DMGM),
@@ -469,6 +471,7 @@
         break;
     }
   }
+  // 앵무조개 눈빛 판정
   obsNBeam(m, o, a) {
     let L = 20;
     for (; L < 720; L += 8) {
@@ -508,6 +511,7 @@
       x.fillRect(6, 3, 1, 1);
     });
   }
+  // 관찰자 눈 3단계 그림
   obsEyeSet(m) {
     if (m.ph == 2 || !m.spr) return;
     const st = m.hp > m.mh * 0.867 ? 0 : m.hp > m.mh * 0.733 ? 1 : 2,
@@ -560,6 +564,7 @@
       });
     });
   }
+  // 관찰자 → 앵무조개 변신 연출
   obsRevU(m, dt, p) {
     const now = this.time.now,
       t = 3.2 - m.tm,
@@ -964,6 +969,7 @@
         break;
     }
   }
+  // 관찰자 광선 판정
   obsBeam(m, a) {
     let L = 20;
     for (; L < 720; L += 8) {
@@ -974,6 +980,7 @@
     }
     return L;
   }
+  // 관찰자 가장자리 눈 감기
   obsClose(m, q) {
     q.open = 0;
     this.tweens.add({ targets: q.oe, scaleY: 0.1, duration: 150, onComplete: () => q.oe.setVisible(false) });
@@ -1006,6 +1013,7 @@
       g.fillStyle(0x5a3a8a, 1).fillCircle(pts[i][0] + Math.cos(a) * o, pts[i][1] + Math.sin(a) * o, r * 0.4);
     }
   }
+  // 앵무조개 채찍 촉수
   obsWhip(m, q, o, g, dt, now) {
     q.wt = (q.wt || 0) + dt;
     const L = Math.hypot(q.tx - o.ax, q.ty - o.ay),
@@ -1128,6 +1136,7 @@
     };
     this.dtx(m.x, m.y - 70, '남은 촉수가 위에서 내려찍는다!', '#ff9ac0');
   }
+  // 남은 촉수 정리
   obsLingerEnd(m) {
     if (!m.lg) return;
     const o = this.obsNOff(m);
@@ -1146,6 +1155,7 @@
         }
     m.lg = null;
   }
+  // 남은 촉수 갱신
   obsLingerU(m, dt, o, g, D, p) {
     const L = m.lg;
     if (!L) return;
@@ -1241,6 +1251,7 @@
     }
     if (L.list.every(t => t.dead)) m.lg = null;
   }
+  // 촉수 끊기
   obsLingerCut(m, t) {
     t.dead = 1;
     this.dtx(t.x, t.y - 14, '촉수를 끊었다', '#ffe066');

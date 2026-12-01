@@ -188,6 +188,7 @@
         py = s.y;
       });
   }
+  // 칠성장어 물기 연출·피해
   lmpBite(m) {
     const x = this.pl.x,
       y = this.pl.y,

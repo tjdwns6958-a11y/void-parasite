@@ -12,9 +12,11 @@
     e.hp = e.mh;
     e.df = 1 + 0.08 * (e.lv - 1);
   }
+  // 다음 레벨까지 필요한 경험치
   xpn() {
     return 20 + 12 * (this.plv - 1);
   }
+  // 경험치 얻기, 레벨 업
   gainXp(v) {
     if (this.plv >= 18) return;
     this.xp += v;
@@ -43,19 +45,7 @@
     }
     if (this.plv >= 18) this.xp = 0;
   }
-  kland(m) {
-    const D = C.E.leapV * C.E.leapT;
-    let lx = m.x,
-      ly = m.y;
-    for (let s = 8; s <= D; s += 8) {
-      const nx = Phaser.Math.Clamp(m.x + m.ux * s, 60, 740),
-        ny = Phaser.Math.Clamp(m.y + m.uy * s, 60, 300);
-      if (this.blk(nx, ny, 30)) break;
-      lx = nx;
-      ly = ny;
-    }
-    if (m.mk) m.mk.setPosition(lx, ly + 6);
-  }
+  // 레벨·계통으로 능력치 다시 계산(속도·체력·물기)
   recalc() {
     const L = this.lin || { p: 0, c: 0, v: 0 },
       v = this.plv - 1;
@@ -66,15 +56,19 @@
     this.bdmg = (C.BITE.dmg + 1.5 * v) * (L.p >= 1 ? 1.25 : 1) * (L.c >= 3 ? 1.1 : 1);
     this.bsc = 1 + 0.04 * (this.feast || 0) + (L.p >= 3 ? 0.08 : 0) + (L.c >= 3 ? 0.06 : 0);
   }
+  // 계통 다음 단계 비용
   lcost(k) {
     return Math.ceil(LCOST[k][this.lin[k]] * (1 + 0.3 * this.molts));
   }
+  // 구역별 탈피 한계(1구역 3번)
   lmax() {
     return (this.zi || 1) >= 2 ? LMAX : 3;
   }
+  // 계통별 쓸 수 있는 재료
   lavail(k) {
     return k == 'p' ? this.org - this.spO : k == 'c' ? this.mn - this.spM : this.ve - this.spV;
   }
+  // 진화 노드가 잠긴 이유(빈 문자열이면 열림)
   nodeLock(k) {
     const t = this.lin[k];
     if (t >= 3) return '완성';
@@ -84,15 +78,19 @@
       return LRS[k] + ' ' + Math.max(0, this.lavail(k)) + ' / ' + this.lcost(k);
     return '';
   }
+  // 진화 노드를 고를 수 있는지
   nodeOk(k) {
     return this.nodeLock(k) === '';
   }
+  // 탈피할 수 있는 계통이 있는지
   canMolt() {
     return LK.some(k => this.nodeOk(k));
   }
+  // 탈피 가능 표시용 점수
   moltPts() {
     return this.canMolt() ? 3 : 0;
   }
+  // 지금 탈피해도 안전한지(적·보스 없음)
   moltSafe() {
     if (this.boss || this.mbOn || this.over || this.cine || !this.cur) return false;
     if (this.cur.tr == 'haven') return true;
@@ -105,6 +103,7 @@
         (Math.hypot(m.x - p.x, m.y - p.y) < 240 || m.st == 'chase' || m.st == 'fight' || m.st == 'track')
     );
   }
+  // 탈피(진화) 창 열기
   moltOpen() {
     if (this.molt || this.tr) return;
     if (!this.canMolt()) {
@@ -180,6 +179,7 @@
     );
     this.moltRefresh();
   }
+  // 탈피 창 내용 다시 그리기
   moltRefresh() {
     const M = this.molt,
       g = M.g,
@@ -242,6 +242,7 @@
     M.pvT.setText(M.sel ? '진화 후 모습' : '지금 모습');
     M.bs = 1 + 0.04 * (this.feast || 0) + (pl.p >= 3 ? 0.08 : 0) + (pl.c >= 3 ? 0.06 : 0);
   }
+  // 탈피 창 조작(키보드)·미리보기 몸
   moltU(t) {
     const M = this.molt,
       k = this.k,
@@ -258,6 +259,7 @@
     if (J(k.ENTER)) this.moltDone();
     else if (J(k.ESC)) this.moltClose();
   }
+  // 탈피 창 터치 처리
   moltTap(x, y) {
     const M = this.molt;
     if (!M) return;
@@ -276,11 +278,13 @@
       this.moltRefresh();
     }
   }
+  // 탈피 창 닫기
   moltClose() {
     if (!this.molt) return;
     this.molt.o.forEach(o => o.destroy());
     this.molt = null;
   }
+  // 탈피 확정: 재료 쓰고 계통 단계 올림
   moltDone() {
     const M = this.molt;
     if (!M) return;
@@ -327,6 +331,7 @@
     });
     this.pop(LN[k] + ' 계통 ' + this.lin[k] + '단계 · ' + ND[k][this.lin[k] - 1][0], p.x, p.y - 10);
   }
+  // 공허 둔화: 이동 전 위치 기억
   linPre() {
     for (const m of this.cur.en)
       if (m.on && m.slw > 0) {
@@ -334,6 +339,7 @@
         m.y0 = m.y;
       }
   }
+  // 공허 둔화: 이동량 절반으로 되돌림
   linPost(dt) {
     for (const m of this.cur.en) {
       if (!m.on) continue;
@@ -397,6 +403,7 @@
         .setDepth(dep + 0.01)
     );
   }
+  // 그림용 계통 단계 묶음
   artLv(k, j) {
     const L = { p: 0, c: 0, v: 0 };
     L[k] = j + 1;
@@ -525,6 +532,7 @@
       }
     }
   }
+  // 진화 나무 노드 위치
   treePos(k, j) {
     const cx = 400,
       cy = 204;
@@ -534,9 +542,11 @@
         ? [cx + 84 * (j + 1), cy + 27 * (j + 1)]
         : [cx - 84 * (j + 1), cy + 27 * (j + 1)];
   }
+  // 진화 나무 설명 카드 위치
   treeCard(k) {
     return { p: [492, 40], c: [662, 140], v: [20, 140] }[k];
   }
+  // 진화 나무 그리기
   treeDraw() {
     const O = this.treeO,
       g = O.g;
@@ -694,6 +704,7 @@
       );
     } else T(400, 336, '칸을 누르면 설명', { fontSize: '9px', color: '#8a7fa8' });
   }
+  // 진화 나무 터치 처리
   treeTap(x, y) {
     const O = this.treeO;
     if (!O) return;
@@ -726,6 +737,7 @@
     }
     this.treeClose();
   }
+  // 진화 나무 닫기
   treeClose() {
     const O = this.treeO;
     if (!O) return;
@@ -778,6 +790,7 @@
   moStart(k) {
     this.mo = { k, t: 0, dur: k == 'bite' ? 0.24 : 0.34 };
   }
+  // 플레이어 머리 움직임 보정(먹는 동안 먹이 쪽으로)
   moApply(dt) {
     const g = this.moG || (this.moG = this.add.graphics().setDepth(10.6));
     g.clear();
@@ -850,3 +863,4 @@
     }
     if (L) mv(hd, fx * L, fy * L);
   }
+

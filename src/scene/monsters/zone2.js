@@ -6,6 +6,7 @@
       .setRotation(a);
     this.eprj.push(Object.assign({ o: im, x, y, a, t: 1.7 }, o));
   }
+  // 적 투사체 이동·명중
   eprjU(dt, p) {
     if (!this.eprj.length) return;
     for (const q of this.eprj) {
@@ -107,6 +108,7 @@
     s.setPosition(m.x, m.y + (hid ? -3 : 0) + Math.sin(now / 300 + m.x) * 1);
     if (!m.wu && !m.bn) s.setRotation(Math.sin(now / 500 + m.y) * 0.15);
   }
+  // 산호충 시야(숨은 곳 보정)
   spnLos(m, p, hid) {
     const a = Math.atan2(p.y - m.y, p.x - m.x),
       o = hid ? 34 : 0;
@@ -271,6 +273,7 @@
       m.st == 'cast' ? 1 + Math.sin(now / 50) * 0.04 : 1
     );
   }
+  // 산호 감옥 만들기(2구역)
   cage(m, cx, cy) {
     const a = this.cur,
       T = C.T,
@@ -422,6 +425,7 @@
     }
     s.setPosition(m.x, m.y).setRotation(m.fa);
   }
+  // 감시자 광선 판정
   laser(m, q) {
     const a = m.fa,
       ox = m.x + Math.cos(a) * 32,
@@ -477,6 +481,7 @@
         });
     return B;
   }
+  // 광선·회전 벽 갱신
   beamU(dt) {
     const a = this.cur,
       p = this.pl,
@@ -541,240 +546,6 @@
         .setOrigin(0.5)
         .setDepth(61);
     this.litTx.setVisible(!!lit).setPosition(p.x, p.y - 26);
-  }
-  // ----- 각성한 감시자 -----
-  wdbAI(m, dt, p) {
-    if (m.st == 'intro') return;
-    const s = m.spr,
-      now = this.time.now,
-      dx = p.x - m.x,
-      dy = p.y - m.y,
-      d = Math.hypot(dx, dy) || 1,
-      ta = Math.atan2(dy, dx),
-      D = v => Math.round(v * m.df),
-      en = m.hp < m.mh * 0.35;
-    if (!m.g) m.g = this.add.graphics().setDepth(39);
-    const g = m.g;
-    g.clear();
-    m.cd -= dt;
-    m.tm -= dt;
-    const turn = (goal, r) => {
-        m.fa += Phaser.Math.Clamp(Phaser.Math.Angle.Wrap(goal - m.fa), -r * dt, r * dt);
-      },
-      back = Math.abs(Phaser.Math.Angle.Wrap(ta - m.fa)) > 1.9,
-      lx = m.x + Math.cos(m.fa) * 50,
-      ly = m.y + Math.sin(m.fa) * 50;
-    const bm = a => {
-      let L = 10;
-      for (; L < 700; L += 8) {
-        const x = lx + Math.cos(a) * L,
-          y = ly + Math.sin(a) * L;
-        if (this.blk(x, y, 18) || x < 24 || x > 776 || y < 24 || y > 336) break;
-      }
-      return L;
-    };
-    const onB = (a, L) => {
-      const px = p.x - lx,
-        py = p.y - ly,
-        t = px * Math.cos(a) + py * Math.sin(a),
-        n = Math.abs(-px * Math.sin(a) + py * Math.cos(a));
-      return t > 0 && t < L && n < 12;
-    };
-    switch (m.st) {
-      case 'track':
-        turn(ta, back && d < 140 ? 1.0 : en ? 0.95 : 0.7);
-        if (d > 230) this.mv(m, Math.cos(m.fa) * 32 * dt, Math.sin(m.fa) * 32 * dt, 40);
-        m.bk = back && d < 130 ? (m.bk || 0) + dt : 0;
-        m.hgT = d < 100 ? (m.hgT || 0) + dt : Math.max(0, (m.hgT || 0) - dt);
-        if (m.hgT > 1 && m.cd <= 0) {
-          m.hgT = 0;
-          m.cd = 1.2;
-          this.telAdd({
-            k: 'c',
-            x: m.x,
-            y: m.y,
-            r: 110,
-            sy: 0.75,
-            t: 0.65,
-            dmg: D(16),
-            src: '감시자의 갑주 가시',
-            m,
-            hit: () => {
-              p.setVelocity((dx / d) * 380, (dy / d) * 380);
-            }
-          });
-        } else if (m.bk > 0.4 && m.cd <= 0) {
-          m.bk = 0;
-          m.cd = 1.2;
-          const ba = m.fa + Math.PI;
-          this.telAdd({
-            k: 's',
-            x: m.x,
-            y: m.y,
-            r: 112,
-            a: ba,
-            h: 1.25,
-            t: 0.6,
-            dmg: D(20),
-            src: '감시자의 꼬리',
-            m,
-            hit: () => {
-              p.setVelocity((dx / d) * 440, (dy / d) * 440);
-            }
-          });
-        } else if (m.cd <= 0) {
-          const r = Math.random();
-          if (r < 0.42) {
-            m.st = 'sweepW';
-            m.tm = 1;
-            m.sd = Phaser.Math.Angle.Wrap(ta - m.fa) > 0 ? 1 : -1;
-          } else if (r < 0.72) {
-            m.st = 'focusW';
-            m.tm = 0.85;
-          } else if (!(m.flc > now)) {
-            m.st = 'flare';
-            m.tm = 2;
-            m.flc = now + 12000;
-            this.dtx(m.x, m.y - 50, '눈부신 섬광 — 기둥 그림자로!', '#ffe066');
-          } else {
-            m.st = 'sweepW';
-            m.tm = 1;
-            m.sd = 1;
-          }
-        }
-        break;
-      case 'sweepW':
-        {
-          const n = en ? 5 : 3;
-          for (let i = 0; i < n; i++) {
-            const a = m.fa + (i - (n - 1) / 2) * 0.42,
-              L = bm(a);
-            g.lineStyle(1.5, 0xff5a5a, 0.5 + 0.4 * Math.sin(now / 50)).lineBetween(
-              lx,
-              ly,
-              lx + Math.cos(a) * L,
-              ly + Math.sin(a) * L
-            );
-          }
-          if (m.tm <= 0) {
-            m.st = 'sweep';
-            m.tm = 2.6;
-            m.bt = 0;
-          }
-        }
-        break;
-      case 'sweep':
-        {
-          m.fa += m.sd * 0.55 * dt;
-          const n = en ? 5 : 3;
-          let hit = 0;
-          m.bt -= dt;
-          for (let i = 0; i < n; i++) {
-            const a = m.fa + (i - (n - 1) / 2) * 0.42,
-              L = bm(a),
-              ex = lx + Math.cos(a) * L,
-              ey = ly + Math.sin(a) * L;
-            g.lineStyle(14, 0xff8a40, 0.35)
-              .lineBetween(lx, ly, ex, ey)
-              .lineStyle(5, 0xfff0d0, 0.95)
-              .lineBetween(lx, ly, ex, ey);
-            g.fillStyle(0xffd0a0, 0.6).fillCircle(ex, ey, 6);
-            if (onB(a, L)) hit = 1;
-          }
-          if (hit && m.bt <= 0) {
-            m.bt = 0.3;
-            this.inv = 0;
-            this.hurt(D(8), '각성한 감시자의 광선', m);
-          }
-          if (m.tm <= 0) {
-            m.st = 'cool';
-            m.tm = 2;
-            m.cd = 0.6;
-            this.dtx(m.x, m.y - 44, '과열 — 지금 물 것!', '#ffb070');
-          }
-        }
-        break;
-      case 'cool':
-        turn(ta, 0.3);
-        s.setTint(Math.floor(now / 150) % 2 ? 0xffb080 : 0xffffff);
-        if (m.tm <= 0) {
-          s.clearTint();
-          m.st = 'track';
-        }
-        break;
-      case 'focusW':
-        {
-          turn(ta, 0.35);
-          const L = bm(m.fa);
-          g.lineStyle(2, 0xff5a5a, Math.floor(now / 70) % 2 ? 0.9 : 0.3).lineBetween(
-            lx,
-            ly,
-            lx + Math.cos(m.fa) * L,
-            ly + Math.sin(m.fa) * L
-          );
-          s.setTint(Math.floor(now / 80) % 2 ? 0xff8a8a : 0xffffff);
-          if (m.tm <= 0) {
-            s.clearTint();
-            const L2 = bm(m.fa),
-              gg = this.add.graphics().setDepth(41);
-            gg.lineStyle(22, 0xff5a5a, 0.5)
-              .lineBetween(lx, ly, lx + Math.cos(m.fa) * L2, ly + Math.sin(m.fa) * L2)
-              .lineStyle(7, 0xfff0f0, 1)
-              .lineBetween(lx, ly, lx + Math.cos(m.fa) * L2, ly + Math.sin(m.fa) * L2);
-            this.tweens.add({ targets: gg, alpha: 0, duration: 380, onComplete: () => gg.destroy() });
-            this.cameras.main.shake(160, 0.007);
-            if (onB(m.fa, L2)) {
-              this.inv = 0;
-              this.hurt(D(26), '각성한 감시자의 집중 광선', m);
-            }
-            m.st = 'track';
-            m.cd = 1;
-          }
-        }
-        break;
-      case 'flare':
-        {
-          const k = 1 - m.tm / 2;
-          g.fillStyle(0xfff4d0, 0.05 + 0.18 * k + (k > 0.7 ? 0.08 * Math.sin(now / 40) : 0)).fillRect(
-            20,
-            20,
-            760,
-            320
-          );
-          for (const [c, r] of this.cur.obs.map(o => [o[0], o[1]])) {
-            const px = (c + 0.5) * C.T,
-              py = (r + 0.5) * C.T,
-              a = Math.atan2(py - m.y, px - m.x),
-              nx = -Math.sin(a),
-              ny = Math.cos(a),
-              w = 22,
-              L = 700;
-            g.fillStyle(0x05030a, 0.55).fillPoints(
-              [
-                { x: px + nx * w, y: py + ny * w },
-                { x: px + Math.cos(a) * L + nx * w * 4, y: py + Math.sin(a) * L + ny * w * 4 },
-                { x: px + Math.cos(a) * L - nx * w * 4, y: py + Math.sin(a) * L - ny * w * 4 },
-                { x: px - nx * w, y: py - ny * w }
-              ],
-              true
-            );
-          }
-          if (m.tm <= 0) {
-            const f = this.add.rectangle(400, 180, 800, 360, 0xffffff, 0.8).setDepth(140);
-            this.tweens.add({ targets: f, alpha: 0, duration: 450, onComplete: () => f.destroy() });
-            if (this.mbLos(m.x, m.y, p.x, p.y)) {
-              this.inv = 0;
-              this.hurt(D(26), '눈부신 섬광', m);
-            }
-            m.st = 'cool';
-            m.tm = 1.4;
-            m.cd = 0.6;
-            this.dtx(m.x, m.y - 44, '눈이 부셨다 — 지금 물 것!', '#ffb070');
-          }
-        }
-        break;
-    }
-    s.setPosition(m.x, m.y).setRotation(m.fa);
   }
   // ===================== v153 2구역 생태: 산호충·감시자·산호 여왕·빛 포자·개구리 =====================
   v153Flash(x, y, c) {
@@ -1086,3 +857,4 @@
       }
     });
   }
+

@@ -21,6 +21,7 @@ scene/dex.js
 scene/ending.js
 scene/eco.js
 scene/floor.js
+scene/monsters/common.js
 scene/monsters/kha.js
 scene/monsters/rek.js
 scene/monsters/gna.js
@@ -28,14 +29,11 @@ scene/monsters/lmp.js
 scene/monsters/vdl.js
 scene/monsters/zone2.js
 scene/bosses/mid_common.js
-scene/bosses/mid_small.js
 scene/bosses/hcr.js
 scene/bosses/gdk.js
 scene/bosses/obs.js
-scene/bosses/atl.js
-scene/bosses/rw.js
-scene/bosses/em.js
 scene/bosses/sw.js
+scene/bosses/legacy.js
 !end
 sys/sound.js
 hooks/01_v142.js

@@ -9,6 +9,7 @@
     this.swTex0();
     v120Tex(this);
   }
+  // 최종 보스 텍스처(여왕·유충) 만들기
   swTex0() {
     tex(this, 'swQ', 20, 14, 2, x => {
       const R = [4.4, 4, 3.5, 3, 2.4];
@@ -81,6 +82,7 @@
       x.putImageData(im, 0, 0);
     });
   }
+  // 손바닥 손가락 끝 모양
   swCaps(cl) {
     const C = [],
       F = [
@@ -98,6 +100,7 @@
     C.push([0, 0.5, 0, 0.82, 0.19]);
     return C;
   }
+  // 손바닥 안인지(손 좌표계)
   swInPalm(u, v, cl) {
     if (u * u + (v - 0.12) ** 2 < 0.1764) return true;
     for (const c of this.swCaps(cl)) {
@@ -110,6 +113,7 @@
     }
     return false;
   }
+  // 손바닥 안 무작위 점
   swPalmPts(cl, n) {
     const o = [];
     let g = 0;
@@ -120,6 +124,7 @@
     }
     return o;
   }
+  // 좌표가 손바닥에 닿는지
   swHitPalm(x, y, H) {
     const dx = x - H.x,
       dy = y - H.y,
@@ -127,11 +132,13 @@
       sa = Math.sin(H.a);
     return this.swInPalm((dx * ca + dy * sa) / H.s, (-dx * sa + dy * ca) / H.s, H.cl || 0);
   }
+  // 손 좌표 → 화면 좌표
   swPalmW(H, u, v) {
     const ca = Math.cos(H.a),
       sa = Math.sin(H.a);
     return [H.x + (u * ca - v * sa) * H.s, H.y + (u * sa + v * ca) * H.s];
   }
+  // 손바닥 그리기
   swPalmDraw(g, H, col, al) {
     const W = (u, v) => this.swPalmW(H, u, v),
       c0 = W(0, 0.12);
@@ -155,6 +162,7 @@
       q.ty = w[1] + (oy || 0);
     }
   }
+  // 최종 보스 「한 몸의 무리」 시작: 방 정리·입장 연출
   swStart() {
     this.lv.rooms.forEach(r => {
       r.food.forEach(f => {
@@ -367,6 +375,7 @@
       }
     );
   }
+  // 최종 보스 체력바
   swBar(g, m) {
     const r = Math.max(0, m.hp / m.mh);
     g.fillStyle(0x0d0818, 0.8).fillRoundedRect(296, 6, 208, 30, 6);
@@ -380,6 +389,7 @@
         .setDepth(61);
     this.swNm.setText((m.ph == 2 ? '무리를 입은 여왕' : '한 몸의 무리') + (m.ex ? '  ·  지금 물 것!' : ''));
   }
+  // 무리(유충 점들) 그리기
   swDraw(m) {
     const g = m.pg;
     g.clear();
@@ -413,6 +423,7 @@
         }
     }
   }
+  // 유충들을 목표 자리로
   swMove(m, dt, k) {
     const sn = m.st == 'sk' && m.sk && m.sk.snap;
     for (const q of m.P) {
@@ -422,6 +433,7 @@
       q.y += (q.ty - q.y) * f;
     }
   }
+  // 살아 있는 유충 수
   swAlive(m) {
     let n = 0;
     for (const q of m.P) if (q.on) n++;
@@ -434,6 +446,7 @@
     if (cd) m.hc = now + cd * 1000;
     this.hurt(Math.round(v * m.df), src, m);
   }
+  // 흩어질 때 유충이 먹이로 떨어짐
   swFood(m, x, y, n) {
     for (let i = 0; i < n; i++) {
       let q = null;
@@ -452,6 +465,7 @@
       this.cur.food.push(f);
     }
   }
+  // 무리가 흩어져 여왕이 드러남
   swExpose(m, t, food) {
     if (m.MC && --m.mcLeft <= 0) this.swMcMerge(m);
     for (const q of m.P) q.cc = undefined;
@@ -469,6 +483,7 @@
     m.exN = (m.exN || 0) + 1;
     if (m.exN <= 3) this.dtx(400, 64, '지금 여왕을 무시오', '#ffe066');
   }
+  // 다음 패턴 고르기
   swPick(m) {
     const P2 = m.ph == 2;
     m.seq++;
@@ -480,6 +495,7 @@
     }
     return (m.last = m.bag.shift());
   }
+  // 최종 보스 AI: 패턴 진행(sw_이름0 준비 → sw_이름 진행)
   swAI(m, dt, p) {
     const s = m.spr,
       now = this.time.now;
@@ -579,6 +595,7 @@
       m.hzF = (x, y) => Math.hypot(x - m.x, y - m.y) < 44;
     } else this.swBody(m, dt, p, 1);
   }
+  // 무리 몸 모양(쫓기/모이기)
   swBody(m, dt, p, chase) {
     const now = this.time.now / 1000;
     if (chase) {
@@ -620,6 +637,7 @@
       };
     }
   }
+  // 흩어진 상태
   swScatter(m, dt) {
     const now = this.time.now / 1000;
     if (m.ph == 2) {
@@ -668,6 +686,7 @@
     });
     K.ex = m.ph == 2 ? 0.9 : 1.1;
   }
+  // 패턴: 주먹
   sw_fist(m, dt, p, K) {
     const n = m.P.length;
     if (K.t < K.wu) {
@@ -707,6 +726,7 @@
     m.hzF = (x, y) =>
       this.telIn({ k: 'l', x: m.x, y: m.y, x2: K.x0 + K.ux * K.L, y2: K.y0 + K.uy * K.L, w: 48 }, x, y);
   }
+  // 패턴 준비: 파도
   sw_wave0(m, p, K) {
     K.hor = Math.random() < 0.65;
     K.dir = K.hor ? (p.x < 400 ? -1 : 1) : p.y < 180 ? -1 : 1;
@@ -718,6 +738,7 @@
     K.v = m.ph == 2 ? 300 : 250;
     K.ex = 1;
   }
+  // 패턴: 파도(틈으로 피하기)
   sw_wave(m, dt, p, K) {
     const g = m.tg,
       H = K.hor,
@@ -782,6 +803,7 @@
         ? Math.abs(y - K.gap) > K.gw - 6 && (K.dir > 0 ? x > pos - 30 : x < pos + 30)
         : Math.abs(x - K.gap) > K.gw - 6 && (K.dir > 0 ? y > pos - 30 : y < pos + 30);
   }
+  // 패턴 준비: 고리
   sw_ring0(m, p, K) {
     K.cx = p.x;
     K.cy = p.y;
@@ -794,6 +816,7 @@
     K.dmgv = 12;
     K.src = '무리의 고리';
   }
+  // 패턴: 좁혀 오는 고리
   sw_ring(m, dt, p, K) {
     const g = m.tg,
       k = Math.max(0, (K.t - K.wu) / K.dur),
@@ -827,16 +850,19 @@
       );
     };
   }
+  // 각도가 고리 틈 안인지
   swInGap(a, G) {
     for (const [c, w] of G) if (Math.abs(Phaser.Math.Angle.Wrap(a - c)) < w) return true;
     return false;
   }
+  // 좌표가 고리 위인지
   swOnRing(x, y, cx, cy, R, G, sy, th) {
     const dx = x - cx,
       dy = (y - cy) / sy,
       d = Math.hypot(dx, dy);
     return Math.abs(d - R) < th && !this.swInGap(Math.atan2(dy, dx), G);
   }
+  // 고리 그리기
   swRingDraw(g, cx, cy, R, G, al, pu, sy) {
     sy = sy || 0.8;
     const N = 72;
@@ -877,6 +903,7 @@
     K.food = 4;
     this.dtx(400, 64, '은하 팔을 피하시오', '#ffe066');
   }
+  // 패턴: 은하(별똥)
   sw_galaxy(m, dt, p, K) {
     const g = m.tg,
       now = this.time.now / 1000;
@@ -983,6 +1010,7 @@
     m.gone = 1;
     this.dtx(400, 64, '유충 비를 피하시오', '#ffe066');
   }
+  // 패턴: 유충 비
   sw_rain(m, dt, p, K) {
     const g = m.tg,
       n = m.P.length,
@@ -1133,6 +1161,7 @@
     this.swPressNew(m, p, K);
     if ((m.prN = (m.prN || 0) + 1) <= 2) this.dtx(400, 64, '손바닥을 피하시오', '#ffe066');
   }
+  // 누르기 손 새로
   swPressNew(m, p, K) {
     K.H = {
       x: Phaser.Math.Clamp(p.x + (this.jx || 0) * 30, 110, 690),
@@ -1144,6 +1173,7 @@
     K.t0 = K.t;
     K.hit = 0;
   }
+  // 패턴: 손바닥 누르기
   sw_press(m, dt, p, K) {
     const g = m.tg,
       t = K.t - K.t0,
@@ -1203,12 +1233,14 @@
     this.swGrabNew(m, p, K);
     if ((m.grN = (m.grN || 0) + 1) <= 2) this.dtx(400, 64, '발밑 물결을 피하시오', '#ffe066');
   }
+  // 잡기 손 새로
   swGrabNew(m, p, K) {
     K.c = { x: p.x, y: p.y };
     K.t0 = K.t;
     K.hit = 0;
     K.wu = K.i ? 0.8 : 1.0;
   }
+  // 패턴: 잡기
   sw_grab(m, dt, p, K) {
     const g = m.tg,
       t = K.t - K.t0,
@@ -1285,6 +1317,7 @@
     K.R = 50;
     if ((m.paN = (m.paN || 0) + 1) <= 2) this.dtx(400, 64, '손바닥들을 피하시오', '#ffe066');
   }
+  // 패턴: 두 손바닥
   sw_palms(m, dt, p, K) {
     const g = m.tg,
       t = K.t,
@@ -1450,6 +1483,7 @@
     K.food = 2;
     this.dtx(400, 64, '금빛 테두리 여왕을 무시오', '#ffe066');
   }
+  // 패턴: 세포 분열
   sw_mitosis(m, dt, p, K) {
     const g = m.tg,
       t = K.t,
@@ -1591,6 +1625,7 @@
     K.b0 = Math.atan2(p.y - 180, p.x - 400) + 1.6;
     this.dtx(400, 64, '행성 고리를 피하시오', '#ffe066');
   }
+  // 패턴: 행성 궤도
   sw_orbit(m, dt, p, K) {
     const g = m.tg,
       t = K.t,
@@ -1723,6 +1758,7 @@
     K.gc = null;
     this.dtx(400, 64, '바위 섬 위로 피하시오', '#ffe066');
   }
+  // 패턴: 밀물
   sw_tide(m, dt, p, K) {
     const g = m.tg,
       t = K.t,
@@ -1822,6 +1858,7 @@
     m.tt = [t1, t2];
     this.tweens.add({ targets: [t1, t2], alpha: 1, duration: 400 });
   }
+  // 2페이즈로 넘어가는 연출
   swTransU(m, dt) {
     m.tm += dt;
     const t = m.tm,
@@ -1956,6 +1993,7 @@
     K.src = '세 겹 고리';
     if ((m.r3N = (m.r3N || 0) + 1) <= 2) this.dtx(400, 64, '고리의 금빛 틈으로 피하시오', '#ffe066');
   }
+  // 패턴: 세 겹 고리
   sw_ring3(m, dt, p, K) {
     const g = m.tg,
       pu = 0.5 + 0.5 * Math.sin(this.time.now / 70),
@@ -2028,6 +2066,7 @@
     m.mcLeft = 2;
     if (m.MC && (m.mcN = (m.mcN || 0) + 1) <= 2) this.dtx(400, 84, '금빛 테두리 여왕을 무시오', '#9fe8b0');
   }
+  // 분열한 작은 무리 쫓아오기
   swMcU(m, dt, p) {
     const now = this.time.now / 1000;
     for (const c of m.MC) {
@@ -2059,6 +2098,7 @@
       if (Math.hypot(p.x - c.x, p.y - c.y) < c.rad * 0.8 + 5) this.swHurt(m, 7, '분열한 무리', 0.8);
     }
   }
+  // 분열한 무리 다시 합치기
   swMcMerge(m) {
     if (!m.MC) return;
     for (const c of m.MC)
@@ -2069,6 +2109,7 @@
       }
     m.MC = null;
   }
+  // 분열한 무리 물기
   swMcBite(m, fx, fy) {
     const p = this.pl;
     for (const c of m.MC.slice()) {
@@ -2110,6 +2151,7 @@
     K.wu = 1.0;
     if ((m.rrN = (m.rrN || 0) + 1) <= 2) this.dtx(400, 64, '도는 고리의 틈으로 피하시오', '#ffe066');
   }
+  // 패턴: 회전하는 고리
   sw_ringr(m, dt, p, K) {
     const g = m.tg,
       pu = 0.5 + 0.5 * Math.sin(this.time.now / 70),
@@ -2207,6 +2249,7 @@
     K.wu = 0.42;
     if ((m.rcN = (m.rcN || 0) + 1) <= 2) this.dtx(400, 64, '쫓아오는 고리를 피하시오', '#ffe066');
   }
+  // 패턴: 쫓아오는 고리
   sw_ringc(m, dt, p, K) {
     const g = m.tg,
       pu = 0.5 + 0.5 * Math.sin(this.time.now / 60),
@@ -2299,6 +2342,7 @@
     K.dir = Math.random() < 0.5 ? 1 : -1;
     this.dtx(400, 64, '별똥과 금빛 유도탄을 피하시오', '#ffe066');
   }
+  // 패턴: 금빛 별 유도탄
   sw_gstar(m, dt, p, K) {
     const g = m.tg,
       now = this.time.now / 1000,
@@ -2525,10 +2569,12 @@
     this.swHandLanes(K);
     if ((m.hdN = (m.hdN || 0) + 1) <= 2) this.dtx(400, 64, '손가락을 피하시오', '#ffe066');
   }
+  // 손 쓸기 줄 위치
   swHandLanes(K) {
     const o = (Math.random() - 0.5) * 30 + (K.sw % 2 ? 31 : 0);
     K.L = [0, 1, 2, 3, 4].map(i => 50 + i * 64 + o);
   }
+  // 패턴: 따라 걷는 손
   sw_hand(m, dt, p, K) {
     if (K.st != 'sweep') return this.swHandWalk(m, dt, p, K);
     const g = m.tg,
@@ -2612,6 +2658,7 @@
       this.swHandStart(m, p, K);
     }
   }
+  // 손 패턴 시작
   swHandStart(m, p, K) {
     K.st = 'walk';
     const mir = Math.random() < 0.5 ? 1 : -1;
@@ -2629,12 +2676,14 @@
     this.swHandStep(m, p, K);
     if ((m.hwN = (m.hwN || 0) + 1) <= 2) this.dtx(400, 64, '금색 손끝마디를 무시오', '#ffe066');
   }
+  // 손가락 끝 위치
   swHandTipsAt(K, H) {
     return K.F.map(f => ({
       x: H.x + Math.cos(H.a + f.da) * (26 + 62 * f.l),
       y: H.y + Math.sin(H.a + f.da) * (26 + 62 * f.l) * 0.85
     }));
   }
+  // 손 한 걸음
   swHandStep(m, p, K) {
     const H = K.H,
       P2 = m.ph == 2,
@@ -2657,6 +2706,7 @@
     K.nt = this.swHandTipsAt(K, K.H1);
     K.stp++;
   }
+  // 손 걷기 진행
   swHandWalk(m, dt, p, K) {
     const g = m.tg,
       n = m.P.length,
@@ -2774,6 +2824,7 @@
     if (K.st != 'walk' || K.ft / K.T < 0.48 || !K.tp) return null;
     return K.F.map((f, i) => (f.on ? K.tp[i] : null)).filter(Boolean);
   }
+  // 손가락 끝 물기
   swHandBite(m, fx, fy) {
     const K = m.sk;
     if (!this.swHandTips()) return 0;
@@ -2831,6 +2882,7 @@
     m.paN = n0;
     if ((m.hoN = (m.hoN || 0) + 1) <= 2) this.dtx(400, 64, '소용돌이를 피하시오', '#ffe066');
   }
+  // 패턴: 블랙홀
   sw_hole(m, dt, p, K) {
     const t = K.t,
       FORM = 0.55,

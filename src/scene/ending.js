@@ -109,6 +109,7 @@
     if (top.length > 1) return '뒤섞인 ' + (mx >= 2 ? '포식자' : '기생충');
     return EP[top[0]][mx - 1];
   }
+  // 진화 기록 카드(별명·탈피 순서·보스 기록·지난 기록)
   recCard(title, body) {
     const R = this.rec || { m: [] },
       tm = Math.round((this.time.now - this.t0) / 1000),

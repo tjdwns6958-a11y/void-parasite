@@ -16,6 +16,7 @@
     O.A.push(this.add.rectangle(400, 180, 800, 360, 0x0b0716, 0.97).setDepth(330).setInteractive());
     this.bsDraw();
   }
+  // 시작 설명서 닫기(처음 본 뒤 vp_seen 저장은 훅)
   bsClose() {
     const O = this.bsO;
     if (!O) return;
@@ -29,6 +30,7 @@
       this.time.paused = false;
     }
   }
+  // 설명서 쪽 넘기기
   bsGo(d) {
     const O = this.bsO;
     if (!O) return;
@@ -40,9 +42,11 @@
     O.pg = Math.max(0, n);
     this.bsDraw();
   }
+  // 설명서 터치 시작 위치 기억
   bsTap(x, y) {
     if (this.bsO) this.bsO.dn = { x, y };
   }
+  // 설명서 밀기(스와이프) 처리
   bsUp(P) {
     const O = this.bsO;
     if (!O || !O.dn) return;
@@ -69,6 +73,7 @@
     }
     if (x > 730 && Math.abs(y - 178) < 70) this.bsGo(1);
   }
+  // 설명서 쪽 그리기
   bsDraw() {
     const O = this.bsO;
     O.D.forEach(o => o.destroy());
@@ -442,6 +447,7 @@
     );
     refresh();
   }
+  // 코드(보스 바로 플레이) 창 닫기
   codeClose() {
     const H = this.cdO;
     if (!H) return;
@@ -449,6 +455,7 @@
     this.pzo = (this.pzo || []).filter(x => !H.includes(x));
     this.cdO = null;
   }
+  // 코드 플레이 시작(장면 다시 시작)
   codeGo(b) {
     const L = this.cdL;
     window.__vpCodeQ = { b, p: L.p, c: L.c, v: L.v, lv: L.lv };
@@ -456,6 +463,7 @@
     this.time.paused = false;
     this.scene.restart();
   }
+  // 코드 플레이: 계통·레벨 맞추고 보스 방으로
   codeRun(q) {
     this.codeR = 1;
     if (this.hint) {
@@ -487,6 +495,7 @@
       .setAlpha(0.7);
     this.events.once('shutdown', () => t.destroy());
   }
+  // 도움말 창 닫기
   helpClose() {
     const H = this.hpO;
     if (!H) return;
@@ -721,6 +730,7 @@
       }
     );
   }
+  // 전체 화면 버튼
   fsBtn(x, y, dp) {
     const lb = () => (vpFS.on() ? '전체 화면 끄기' : '⛶ 전체 화면');
     const b = this.add
@@ -753,6 +763,7 @@
     });
     return b;
   }
+  // 전체 화면을 못 쓸 때 안내
   fsMsg(b) {
     if (b.msg && b.msg.scene) return;
     const t = this.add
@@ -801,9 +812,11 @@
     }
     return { k, t, st, tx, r, a, c, next: t < 3 ? ND[k][t][0] : '', mat: LRS[k], nm: LN[k] };
   }
+  // 퀘스트 알약 색
   lqCol(q) {
     return q.st == 'ready' ? 0x7be0a8 : q.st == 'done' ? 0xffe066 : q.st == 'cap' ? 0x6b6280 : LCN[q.k];
   }
+  // 계통 아이콘 그리기
   lqIcon(g, k, x, y, s, col, al) {
     g.fillStyle(col, al);
     if (k == 'p') {
@@ -840,6 +853,7 @@
     }
     return f || Q.find(q => q.st == 'need') || Q.find(q => q.st != 'done') || Q[0];
   }
+  // 퀘스트 상태 설명 문장
   lqMsg(q) {
     return q.st == 'ready'
       ? '적이 없는 곳에서 탈피하자!'
@@ -853,6 +867,7 @@
             ? '모든 단계를 마쳤다'
             : q.mat + (q.k == 'v' ? '를' : '을') + ' 모으자';
   }
+  // 퀘스트 제목
   lqTitle(q) {
     return q.st == 'done' ? '[' + q.nm + '] 완성' : '[' + q.nm + '] ' + (q.t + 1) + '단계 · ' + q.next;
   }
@@ -875,6 +890,7 @@
     t.__u = 1;
     return t;
   }
+  // 퀘스트 창 펼치기/접기
   lqToggle() {
     this.lqO = !this.lqO;
     this.lqOt = this.time.now;
@@ -890,6 +906,7 @@
     this.lqToggle();
     return true;
   }
+  // 퀘스트 알약 글자
   lqPill(q) {
     return q.st == 'ready'
       ? '탈피 준비!'
@@ -901,6 +918,7 @@
             ? '변이 한계'
             : q.nm + ' 잠김';
   }
+  // 계통 퀘스트 창(HUD) 그리기
   lqDraw() {
     const g = this.gQ || (this.gQ = this.add.graphics().setDepth(50));
     g.clear();
@@ -1328,6 +1346,7 @@
     };
     this.input.keyboard.on('keydown', this.ttK);
   }
+  // 제목 화면 닫기
   ttlClose() {
     if (!this.ttO) return;
     this.ttO.forEach(o => {
@@ -1634,6 +1653,7 @@
     };
     this.input.keyboard.on('keydown', this.setK);
   }
+  // 설정 창 닫기
   setClose() {
     if (!this.setO) return;
     this.setO.forEach(o => {
@@ -1751,6 +1771,7 @@
     });
   }
 
+  // 설정 버튼
   setBtn(x, y, dp) {
     const b = this.add
       .text(
@@ -1845,4 +1866,192 @@
     card(305, '쉬움', '처음이라면 추천\n받는 피해 60%', '#7be0a8', 1);
     card(495, '보통', '몬스터와 보스를\n제대로 상대하고 싶다면', '#a65cff', 0);
     this.dfPick = pick;
+  }
+  // 일시정지 켜기/끄기(창)
+  pz() {
+    if (this.over || this.molt || this.tr || this.treeO || this.cine || this.bsO) return;
+    this.paused = !this.paused;
+    if (this.paused) {
+      if (this.hint) {
+        this.hint.destroy();
+        this.hint = null;
+      }
+      this.physics.pause();
+      this.tweens.pauseAll();
+      this.time.paused = true;
+      const o = [];
+      o.push(this.add.rectangle(400, 180, 800, 360, 0x0d0818, 0.78).setDepth(300).setInteractive());
+      o.push(
+        this.add
+          .text(400, 62, '일시정지', ST({ fontSize: '26px', fontStyle: 'bold' }))
+          .setOrigin(0.5)
+          .setDepth(301)
+      );
+      const tm = Math.round((this.time.now - this.t0) / 1000);
+      o.push(
+        this.add
+          .text(
+            400,
+            94,
+            this.zi +
+              '구역  ·  생존 ' +
+              Math.floor(tm / 60) +
+              ':' +
+              String(tm % 60).padStart(2, '0') +
+              '  ·  Lv.' +
+              this.plv +
+              '  ·  탈피 ' +
+              this.molts +
+              '회  ·  방 ' +
+              this.lv.rooms.filter(r => r.seen).length +
+              ' / 16',
+            ST({ fontSize: '13px', color: '#a99fc2' })
+          )
+          .setOrigin(0.5)
+          .setDepth(301)
+      );
+      const b1 = this.add
+        .text(
+          240,
+          140,
+          '계속하기',
+          ST({
+            fontSize: '17px',
+            color: '#12091f',
+            fontStyle: 'bold',
+            backgroundColor: '#a65cff',
+            padding: { x: 22, y: 11 }
+          })
+        )
+        .setOrigin(0.5)
+        .setDepth(301)
+        .setInteractive()
+        .on('pointerdown', () => this.pz());
+      const b2 = this.add
+        .text(
+          400,
+          140,
+          '처음부터',
+          ST({
+            fontSize: '17px',
+            color: '#ece6f7',
+            fontStyle: 'bold',
+            backgroundColor: '#3a2f57',
+            padding: { x: 22, y: 11 }
+          })
+        )
+        .setOrigin(0.5)
+        .setDepth(301)
+        .setInteractive()
+        .on('pointerdown', () => {
+          this.paused = false;
+          this.time.paused = false;
+          this.scene.restart();
+        });
+      const b3 = this.add
+        .text(
+          560,
+          140,
+          '게임 설명 ?',
+          ST({
+            fontSize: '17px',
+            color: '#12091f',
+            fontStyle: 'bold',
+            backgroundColor: '#7be0a8',
+            padding: { x: 22, y: 11 }
+          })
+        )
+        .setOrigin(0.5)
+        .setDepth(301)
+        .setInteractive()
+        .on('pointerdown', () => this.helpOpen());
+      const b4 = this.add
+        .text(
+          18,
+          14,
+          '⌨ 코드',
+          ST({
+            fontSize: '13px',
+            fontStyle: 'bold',
+            color: '#ffe9a8',
+            backgroundColor: '#2a2342',
+            padding: { x: 10, y: 6 }
+          })
+        )
+        .setOrigin(0, 0)
+        .setDepth(301)
+        .setInteractive()
+        .on('pointerdown', () => this.codeOpen());
+      o.push(b1, b2, b3, b4, this.fsBtn(782, 14, 301), this.setBtn(782, 52, 301));
+      {
+        const g = this.add.graphics().setDepth(301);
+        o.push(g);
+        const row = (y, items) => {
+          let x = 400 - items.reduce((a, it) => a + it[2], 0) / 2;
+          for (const [c, lb, w, sz] of items) {
+            g.fillStyle(c, 1).fillRect(x, y - (sz || 12) / 2, sz || 12, sz || 12);
+            o.push(
+              this.add
+                .text(x + (sz || 12) + 5, y, lb, ST({ fontSize: '11px', color: '#c9c0de' }))
+                .setOrigin(0, 0.5)
+                .setDepth(301)
+            );
+            x += w;
+          }
+        };
+        o.push(
+          this.add
+            .text(400, 190, '지도 보는 법', ST({ fontSize: '12px', color: '#8f86a8', fontStyle: 'bold' }))
+            .setOrigin(0.5)
+            .setDepth(301)
+        );
+        row(214, [
+          [0xece6f7, '지금 있는 방', 100],
+          [0xa65cff, '가 본 방', 82],
+          [0x3a2f57, '안 가 본 방', 94],
+          [0xe0457b, '출구', 58]
+        ]);
+        row(238, [
+          [TR.haven[1], '둥지', 54, 7],
+          [TR.brood[1], '번식지', 64, 7],
+          [TR.mine[1], '광맥', 54, 7],
+          [TR.swamp[1], '독 늪', 58, 7],
+          [TR.flow[1], '소용돌이', 74, 7],
+          ...(this.zi > 1
+            ? [
+                [TR.coral[1], '산호 숲', 70, 7],
+                [TR.watch[1], '감시탑', 62, 7]
+              ]
+            : [[TR.lair[1], '포식자 둥지', 90, 7]]),
+          [TR.dark[1], '암흑', 52, 7]
+        ]);
+        row(262, [
+          [0x8a7ab0, '동굴 통로', 84, 6],
+          [0xa07850, '땅울음 굴', 96, 6],
+          [0xc070ff, '공허 균열', 86, 6]
+        ]);
+      }
+      o.push(
+        this.add
+          .text(
+            400,
+            322,
+            this.sys.game.device.input.touch
+              ? '조이스틱: 이동 (반만 밀면 살금살금)  ·  위 버튼 = 공격, 아래 버튼 누르고 있기 = 섭취'
+              : '방향키: 이동  ·  Shift: 살금살금  ·  Q: 공격  ·  W: 섭취  ·  E: 특수 스킬  ·  R: 대시  ·  F: 탈피  ·  P·Esc: 일시정지',
+            ST({ fontSize: '12px', color: '#8f86a8' })
+          )
+          .setOrigin(0.5)
+          .setDepth(301)
+      );
+      this.pzo = o;
+    } else {
+      this.physics.resume();
+      this.tweens.resumeAll();
+      this.time.paused = false;
+      (this.pzo || []).forEach(x => x.destroy());
+      this.pzo = null;
+      this.hpO = null;
+      this.cdO = null;
+    }
   }

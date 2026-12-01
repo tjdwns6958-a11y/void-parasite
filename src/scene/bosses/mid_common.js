@@ -371,11 +371,13 @@
       }
     });
   }
+  // 풀숲 가까이인지
   mbBushNear(x, y, R) {
     return (this.cur.zn || []).some(
       z => z[2] == 2 && Math.hypot((z[0] + 0.5) * C.T - x, (z[1] + 0.5) * C.T - y) < R
     );
   }
+  // 보스용 시야 확인(촘촘하게)
   mbLos(x1, y1, x2, y2) {
     const n = Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 8);
     for (let i = 1; i < n; i++)
@@ -425,6 +427,7 @@
     });
     this.cameras.main.flash(300, 200, 140, 255);
   }
+  // 특수 퀘스트 균열 표시
   mqRift(a) {
     const Q = this.mq;
     if (!Q || Q.st != 'open' || a !== Q.room) return;
@@ -686,6 +689,7 @@
       }
     );
   }
+  // 중간 보스 방에서 원래 방으로 돌아가기
   mbReturn() {
     const R = this.mbRet,
       p = this.pl;
@@ -726,6 +730,7 @@
     const ov = this.add.rectangle(400, 180, 800, 360, 0xffffff, 0.8).setDepth(150);
     this.tweens.add({ targets: ov, alpha: 0, duration: 700, onComplete: () => ov.destroy() });
   }
+  // 중간 보스 체력바
   mbBar(g, m) {
     const i = m.bi || 0,
       y = 6 + i * 24,
@@ -756,6 +761,7 @@
         .setDepth(61);
     m.nmT.setVisible(!this.cine).setPosition(400, y + 7);
   }
+  // 중간 보스 피해 배율(갑주·공중 등)
   mbMul(m, bt) {
     if (m.k == 'gdk' && m.air) {
       const nw = this.time.now;
@@ -836,6 +842,7 @@
     }
     return 1;
   }
+  // 중간 보스 쓰러짐: 보상·귀환문
   mbDie(m) {
     if (!m.on) return;
     m.on = 0;
@@ -919,6 +926,7 @@
         if (!this.over) this.mbWin();
       });
   }
+  // 중간 보스 승리 처리(기록·스킬)
   mbWin() {
     const k = this.mbOn;
     if (!k || this.mbRO) return;
@@ -971,6 +979,7 @@
     this.tel.push(o);
     return o;
   }
+  // 예고 영역 안인지(원·선)
   telIn(q, x, y) {
     if (q.k == 'c') return ((x - q.x) / q.r) ** 2 + ((y - q.y) / (q.r * (q.sy || 1))) ** 2 < 1;
     if (q.k == 'l') {
@@ -991,6 +1000,7 @@
     }
     return false;
   }
+  // 고리 예고 점 목록
   ringPts(q, f) {
     const A = [],
       B = [];
@@ -1001,6 +1011,7 @@
     }
     return A.concat(B);
   }
+  // 공격 예고 그리기·발동
   telU(dt) {
     const g = this.telG;
     if (!g) return;
@@ -1070,6 +1081,7 @@
     }
     this.tel = this.tel.filter(q => !q.done);
   }
+  // 중간 보스 탄 이동·명중
   mbbU(dt, p) {
     if (!this.mbb || !this.mbb.length) return;
     const qn = this.cur.en.find(e => e.on && e.k == 'qnb');
@@ -1113,6 +1125,7 @@
     }
     this.mbb = this.mbb.filter(q => q.t > 0);
   }
+  // 중간 보스 탄 쏘기
   mbShot(x, y, a, v, dmg, src, m, tx) {
     const o = this.add
       .image(x, y, tx || 'qsp')
@@ -1123,6 +1136,7 @@
     this.mbb.push(q);
     return q;
   }
+  // (옛 v29) 카직스가 쓰러지면 렉사이 등장 — kzb가 없어 실행 안 됨
   mbRek() {
     const p = this.pl,
       x = p.x < 400 ? 680 : 120,
@@ -1168,6 +1182,7 @@
       .setDepth(64);
     this.tweens.add({ targets: t, alpha: 0, delay: 2600, duration: 500, onComplete: () => t.destroy() });
   }
+  // 중간 보스 방 매 프레임(예고·탄·스킬)
   mbU(dt, p) {
     this.telU(dt);
     this.mbbU(dt, p);
@@ -1503,6 +1518,7 @@
       P(x, 7, 4, '#000000');
     });
   }
+  // 중간 보스 방에서 물기 판정
   mbBite(fx, fy) {
     const p = this.pl,
       R = C.BITE.range + 12;

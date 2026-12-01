@@ -34,193 +34,7 @@
     }
     this.inBp = inB;
   }
-  pz() {
-    if (this.over || this.molt || this.tr || this.treeO || this.cine || this.bsO) return;
-    this.paused = !this.paused;
-    if (this.paused) {
-      if (this.hint) {
-        this.hint.destroy();
-        this.hint = null;
-      }
-      this.physics.pause();
-      this.tweens.pauseAll();
-      this.time.paused = true;
-      const o = [];
-      o.push(this.add.rectangle(400, 180, 800, 360, 0x0d0818, 0.78).setDepth(300).setInteractive());
-      o.push(
-        this.add
-          .text(400, 62, '일시정지', ST({ fontSize: '26px', fontStyle: 'bold' }))
-          .setOrigin(0.5)
-          .setDepth(301)
-      );
-      const tm = Math.round((this.time.now - this.t0) / 1000);
-      o.push(
-        this.add
-          .text(
-            400,
-            94,
-            this.zi +
-              '구역  ·  생존 ' +
-              Math.floor(tm / 60) +
-              ':' +
-              String(tm % 60).padStart(2, '0') +
-              '  ·  Lv.' +
-              this.plv +
-              '  ·  탈피 ' +
-              this.molts +
-              '회  ·  방 ' +
-              this.lv.rooms.filter(r => r.seen).length +
-              ' / 16',
-            ST({ fontSize: '13px', color: '#a99fc2' })
-          )
-          .setOrigin(0.5)
-          .setDepth(301)
-      );
-      const b1 = this.add
-        .text(
-          240,
-          140,
-          '계속하기',
-          ST({
-            fontSize: '17px',
-            color: '#12091f',
-            fontStyle: 'bold',
-            backgroundColor: '#a65cff',
-            padding: { x: 22, y: 11 }
-          })
-        )
-        .setOrigin(0.5)
-        .setDepth(301)
-        .setInteractive()
-        .on('pointerdown', () => this.pz());
-      const b2 = this.add
-        .text(
-          400,
-          140,
-          '처음부터',
-          ST({
-            fontSize: '17px',
-            color: '#ece6f7',
-            fontStyle: 'bold',
-            backgroundColor: '#3a2f57',
-            padding: { x: 22, y: 11 }
-          })
-        )
-        .setOrigin(0.5)
-        .setDepth(301)
-        .setInteractive()
-        .on('pointerdown', () => {
-          this.paused = false;
-          this.time.paused = false;
-          this.scene.restart();
-        });
-      const b3 = this.add
-        .text(
-          560,
-          140,
-          '게임 설명 ?',
-          ST({
-            fontSize: '17px',
-            color: '#12091f',
-            fontStyle: 'bold',
-            backgroundColor: '#7be0a8',
-            padding: { x: 22, y: 11 }
-          })
-        )
-        .setOrigin(0.5)
-        .setDepth(301)
-        .setInteractive()
-        .on('pointerdown', () => this.helpOpen());
-      const b4 = this.add
-        .text(
-          18,
-          14,
-          '⌨ 코드',
-          ST({
-            fontSize: '13px',
-            fontStyle: 'bold',
-            color: '#ffe9a8',
-            backgroundColor: '#2a2342',
-            padding: { x: 10, y: 6 }
-          })
-        )
-        .setOrigin(0, 0)
-        .setDepth(301)
-        .setInteractive()
-        .on('pointerdown', () => this.codeOpen());
-      o.push(b1, b2, b3, b4, this.fsBtn(782, 14, 301), this.setBtn(782, 52, 301));
-      {
-        const g = this.add.graphics().setDepth(301);
-        o.push(g);
-        const row = (y, items) => {
-          let x = 400 - items.reduce((a, it) => a + it[2], 0) / 2;
-          for (const [c, lb, w, sz] of items) {
-            g.fillStyle(c, 1).fillRect(x, y - (sz || 12) / 2, sz || 12, sz || 12);
-            o.push(
-              this.add
-                .text(x + (sz || 12) + 5, y, lb, ST({ fontSize: '11px', color: '#c9c0de' }))
-                .setOrigin(0, 0.5)
-                .setDepth(301)
-            );
-            x += w;
-          }
-        };
-        o.push(
-          this.add
-            .text(400, 190, '지도 보는 법', ST({ fontSize: '12px', color: '#8f86a8', fontStyle: 'bold' }))
-            .setOrigin(0.5)
-            .setDepth(301)
-        );
-        row(214, [
-          [0xece6f7, '지금 있는 방', 100],
-          [0xa65cff, '가 본 방', 82],
-          [0x3a2f57, '안 가 본 방', 94],
-          [0xe0457b, '출구', 58]
-        ]);
-        row(238, [
-          [TR.haven[1], '둥지', 54, 7],
-          [TR.brood[1], '번식지', 64, 7],
-          [TR.mine[1], '광맥', 54, 7],
-          [TR.swamp[1], '독 늪', 58, 7],
-          [TR.flow[1], '소용돌이', 74, 7],
-          ...(this.zi > 1
-            ? [
-                [TR.coral[1], '산호 숲', 70, 7],
-                [TR.watch[1], '감시탑', 62, 7]
-              ]
-            : [[TR.lair[1], '포식자 둥지', 90, 7]]),
-          [TR.dark[1], '암흑', 52, 7]
-        ]);
-        row(262, [
-          [0x8a7ab0, '동굴 통로', 84, 6],
-          [0xa07850, '땅울음 굴', 96, 6],
-          [0xc070ff, '공허 균열', 86, 6]
-        ]);
-      }
-      o.push(
-        this.add
-          .text(
-            400,
-            322,
-            this.sys.game.device.input.touch
-              ? '조이스틱: 이동 (반만 밀면 살금살금)  ·  위 버튼 = 공격, 아래 버튼 누르고 있기 = 섭취'
-              : '방향키: 이동  ·  Shift: 살금살금  ·  Q: 공격  ·  W: 섭취  ·  E: 특수 스킬  ·  R: 대시  ·  F: 탈피  ·  P·Esc: 일시정지',
-            ST({ fontSize: '12px', color: '#8f86a8' })
-          )
-          .setOrigin(0.5)
-          .setDepth(301)
-      );
-      this.pzo = o;
-    } else {
-      this.physics.resume();
-      this.tweens.resumeAll();
-      this.time.paused = false;
-      (this.pzo || []).forEach(x => x.destroy());
-      this.pzo = null;
-      this.hpO = null;
-      this.cdO = null;
-    }
-  }
+  // 방 사이 이동(굴·균열·소용돌이) 연출
   tunnel(dt) {
     const T = this.tr,
       p = this.pl,
@@ -280,6 +94,7 @@
     }
     this.hud();
   }
+  // 흙 알갱이 튀는 연출
   dirt(x, y, c = 0x6a5a7a) {
     const b = this.add.circle(x + (Math.random() - 0.5) * 20, y, 2 + Math.random() * 2, c, 0.9).setDepth(12);
     this.tweens.add({
@@ -291,6 +106,7 @@
       onComplete: () => b.destroy()
     });
   }
+  // 출구 문 깜박임
   gateU(t, p) {
     if (!this.gts || !this.gts.length) return;
     const ph = (t / 1000) % 4.8;
@@ -339,6 +155,7 @@
       ease: 'Sine.inOut'
     });
   }
+  // 산호에 피해
   corHit(o, n) {
     if (!o.on) return;
     o.hp -= n;
@@ -362,6 +179,7 @@
     }
     if (o.hp <= 0) this.corBrk(o);
   }
+  // 산호 부서짐(시간 지나 다시 자람)
   corBrk(o, q) {
     o.on = 0;
     o.hp = 0;
@@ -418,6 +236,7 @@
         this.dtx(m.x, m.y - 20, '끌려 나왔다!', '#ffd0a0');
       }
   }
+  // 산호 다시 자라기·임시 산호 정리
   corU() {
     const a = this.cur,
       now = this.time.now,
@@ -462,9 +281,11 @@
     const ph = (((t % 1500) + 1500) % 1500) / 1000;
     return Math.exp(-(((ph - 0.1) / 0.07) ** 2)) + 0.6 * Math.exp(-(((ph - 0.36) / 0.07) ** 2));
   }
+  // 소용돌이 중심
   vtxC(a) {
     return a && a.vx != null ? [a.vx, a.vy] : [400, 180];
   }
+  // 소용돌이로 모이는 해류 길
   vtxLanes(a) {
     if (a.ln) return a.ln;
     const [vx, vy] = this.vtxC(a),
@@ -532,6 +353,7 @@
     this.vtxTex0();
     v116Tex(this);
   }
+  // 소용돌이 텍스처 만들기
   vtxTex0() {
     tex(this, 'vtx', 64, 64, 2, x => {
       for (let v = 0; v < 64; v++)
@@ -597,6 +419,7 @@
       x.fillRect(8, 5, 1, 1);
     });
   }
+  // 소용돌이 방 만들기
   vtxMk(a) {
     this.vtxTex();
     this.vtxLanes(a);
@@ -647,6 +470,7 @@
       ease: 'Sine.inOut'
     });
   }
+  // 좌표의 물살 방향(소용돌이·끌어당김)
   flowAt(x, y) {
     const a = this.cur;
     if (this.emPull) {
@@ -841,6 +665,7 @@
   v117Bg() {
     return window.__vpBg != null ? window.__vpBg : V117B;
   }
+  // 방 테두리(바위 틀) 그리기
   v117Frame(a) {
     const st = this.v117Bg();
     if (!st) return;
@@ -1261,6 +1086,7 @@
       }
     }
   }
+  // 처음 보는 먹이·지형에 짧은 안내 글자(0.25초마다 확인, 한 번씩만)
   v134U(dt) {
     if (this.boss || this.mbOn || this.over || this.cine || !this.cur) return;
     this.v134c = (this.v134c || 0) - dt;
@@ -1309,6 +1135,7 @@
       }
     }
   }
+  // 몬스터 그림자 정리
   v139U() {
     if (!this.cur || this.boss || this.mbOn) return;
     for (const m of this.cur.en)
@@ -1356,6 +1183,7 @@
     }
   }
 
+  // 바닥 텍스처 만들기(구역·배경 종류별)
   v117Floor() {
     const FV = window.__flv || FLV2,
       st = this.v117Bg(),
@@ -1793,3 +1621,4 @@
       }
     }
   }
+

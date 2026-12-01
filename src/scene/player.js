@@ -29,6 +29,7 @@
       .setDepth(70);
     this.tweens.add({ targets: tx, y: y - 40, alpha: 0, duration: 900, onComplete: () => tx.destroy() });
   }
+  // 독 웅덩이 피해 연출(몸 붉게·화면 흔들림·-0.6)
   tox(p) {
     this.pt = 0.4;
     this.bd.forEach(o => o.setTint(0xff6a8a));
@@ -48,6 +49,7 @@
       this.tweens.add({ targets: b, y: b.y - 26, alpha: 0, duration: 500, onComplete: () => b.destroy() });
     }
   }
+  // 플레이어 몸(머리·마디) 위치·각도 갱신
   worm(dt, t, spd, sp) {
     const p = this.pl,
       hx = p.x,
@@ -81,6 +83,7 @@
     this.sh.setPosition(hx, hy + 12);
     this.wormDeco();
   }
+  // 플레이어가 피해를 받음(회피·벽·방패·반사 처리 포함)
   hurt(d, src, m) {
     if (this.dshI > 0) {
       this.dshDodge(src);
@@ -120,6 +123,7 @@
       if (kd && L.c >= 3 && this.cry < CRM) this.cry++;
     }
   }
+  // 몬스터 처치: 보스·종류별 처리, 경험치·재료, 사체
   kill(m) {
     if (m.mb) return this.mbDie(m);
     if (m.sg) {
@@ -234,6 +238,7 @@
       .setDepth(70);
     this.tweens.add({ targets: tx, y: y - 40, alpha: 0, duration: 900, onComplete: () => tx.destroy() });
   }
+  // 물기 공격(계통별 범위·피해, 몬스터·보스·거품 판정)
   bite() {
     this.aimAssist();
     const p = this.pl,
@@ -385,6 +390,7 @@
     if (this.brFx && this.brFx.k == 'v') this.orbShoot(hit);
     else if (!hit && this.lin.v >= 2) this.spit();
   }
+  // 낫그늘의 베기 공격 연출·판정
   slash(m, dx, dy, d) {
     const a = m.ca ?? Math.atan2(dy, dx),
       deg = (a * 180) / Math.PI;
@@ -407,6 +413,7 @@
       if (iso) this.pop('고립! 엄폐물 없음', this.pl.x, this.pl.y);
     }
   }
+  // 가시 투사체 쏘기
   fire(x, y, a, m) {
     const tr = m && m.lv >= 13 ? 2 : m && m.lv >= 7 ? 1 : 0,
       o = this.add
@@ -430,6 +437,7 @@
     const f = this.add.circle(x, y, 9, 0xd090ff, 0.7).setDepth(11);
     this.tweens.add({ targets: f, scale: 0.2, alpha: 0, duration: 180, onComplete: () => f.destroy() });
   }
+  // 가시 투사체 이동·명중
   prjU(dt, p) {
     if (!this.prj || !this.prj.length) return;
     for (const q of this.prj) {
@@ -466,6 +474,7 @@
     }
     this.prj = this.prj.filter(q => q.t > 0);
   }
+  // 공허 폭발(범위 피해 연출)
   boom(x, y, p, df, bm) {
     const r = this.add
       .circle(x, y, 30, 0xb060ff, 0.25)
@@ -490,6 +499,7 @@
       this.slow = 1.2;
     }
   }
+  // 머리 위 짧은 알림 글자
   pop(t, x, y) {
     const o = this.add
       .text(x, y - 30, t, ST({ fontSize: '13px', color: '#ffb070', fontStyle: 'bold' }))
@@ -497,6 +507,7 @@
       .setDepth(70);
     this.tweens.add({ targets: o, y: y - 60, alpha: 0, duration: 1100, onComplete: () => o.destroy() });
   }
+  // 방 안 먹이 다시 자라기
   regen(dt) {
     const a = this.cur;
     if (a.s0 == null) {
@@ -533,6 +544,7 @@
     this.tweens.add({ targets: f.spr, alpha: 1, duration: 500 });
     a.food.push(f);
   }
+  // 몬스터가 죽을 때 조각·빛 연출
   deathFx(m) {
     const s = m.spr,
       x = m.x,
@@ -640,9 +652,11 @@
     });
     return s;
   }
+  // 계통 단계로 몸 텍스처 키 만들기
   skinKey(L) {
     return 'p' + L.p + 'c' + L.c + 'v' + L.v;
   }
+  // 진화 단계에 맞게 몸 텍스처 바꾸기
   wormSkin() {
     const L = this.lin,
       key = this.skinKey(L);
@@ -705,6 +719,7 @@
       .setDepth(70);
     this.tweens.add({ targets: tx, y: y - 24, alpha: 0, duration: 700, onComplete: () => tx.destroy() });
   }
+  // 몬스터에게 피해(배율·흰 번쩍임·처치 확인)
   dmgM(m, d, q) {
     if (!m.on) return 0;
     if (!q) d *= this.dmul(m);
@@ -721,6 +736,7 @@
     }
     return 0;
   }
+  // 포식 3단계: 약한 적 통째 삼키기
   gulp(m) {
     const x = m.x,
       y = m.y;
@@ -741,6 +757,7 @@
     }
     if (this.lin.p >= 2) this.feed();
   }
+  // 포식 성장: 물어서 처치하면 최대 체력·체력 증가
   feed() {
     if (this.feast < 5) {
       this.feast++;
@@ -749,9 +766,11 @@
     this.en = Math.min(this.emax, this.en + 8);
     this.dtx(this.pl.x, this.pl.y - 26, '포식 +8', '#ff9ac0');
   }
+  // 뱉기(구체) 기본 피해
   sdmg() {
     return 8 + 1.2 * (this.plv - 1);
   }
+  // 공허 계통 구체 뱉기
   spit() {
     if (this.spitCd > 0 || this.sil > 0) return;
     this.rwNoise();
@@ -780,6 +799,7 @@
     const o = this.add.circle(p.x, p.y, 4, 0xc070ff, 1).setStrokeStyle(1.5, 0xf0c8ff).setDepth(11);
     this.pprj.push({ o, x: p.x, y: p.y, a, v: 310, t: 0.9, tg: b });
   }
+  // 플레이어 구체 이동·명중, 대시·가속 시간 감소
   pprjU(dt) {
     this.spitCd = Math.max(0, (this.spitCd || 0) - dt);
     this.hasteT = Math.max(0, (this.hasteT || 0) - dt);
@@ -834,12 +854,14 @@
     }
     this.pprj = this.pprj.filter(q => q.t > 0);
   }
+  // 공허 동료(작은 공허체) 추가
   famAdd(x, y) {
     const spr = this.add.image(x, y, 'vdl').setTint(0xd8c8ff).setDepth(12).setScale(0.85),
       au = this.add.circle(x, y, 9, 0x9ff0ff, 0.28).setStrokeStyle(1.5, 0x9ff0ff, 0.8).setDepth(11.9);
     this.fam.push({ spr, au, x, y, a: Math.random() * 6.283, cd: 0 });
     this.dtx(x, y - 18, '공허 권속', '#9ff0ff');
   }
+  // 공허 동료 따라오기·공격
   famU(dt) {
     if (!this.fam.length) return;
     const p = this.pl;
@@ -885,6 +907,7 @@
       f.au.setPosition(f.x, f.y);
     }
   }
+  // 몬스터 머리 위 "!" 표시
   exc(m) {
     const t = this.add
       .text(m.x, m.y - 26, '!', ST({ fontSize: '18px', color: '#ffe066', fontStyle: 'bold' }))
@@ -892,6 +915,7 @@
       .setDepth(70);
     this.tweens.add({ targets: t, y: m.y - 40, alpha: 0, duration: 700, onComplete: () => t.destroy() });
   }
+  // 공허 정수 얻기(공허 계통이면 체력 회복)
   ess(n, x, y) {
     this.ve += n;
     if (this.lin.v >= 1) this.en = Math.min(this.emax, this.en + 8 * n);
@@ -973,6 +997,7 @@
     }
     this.dshBtn();
   }
+  // 대시 잔상 연출
   dshFx(x, y, a) {
     const parts = [this.hd, ...this.sg].filter(o => o && o.visible);
     for (let i = 0; i < 3; i++)
@@ -1010,6 +1035,7 @@
       });
     }
   }
+  // 대시 버튼(쿨타임 원) 그리기
   dshBtn() {
     const g = this.dshG || (this.dshG = this.add.graphics().setDepth(60));
     g.clear();
@@ -1044,6 +1070,7 @@
     if (sl) this.slamF(0);
     else this.bite();
   }
+  // 갑각 박치기: 세게 물기 + 기절
   slamF(f) {
     const b0 = this.bdmg;
     this.bdmg = b0 * (1.3 + 1.5 * f);
@@ -1129,6 +1156,7 @@
         }
     }
   }
+  // 특수 스킬 진행(돌진·소용돌이 등)과 쿨타임
   skU(dt) {
     if (this.skCd > 0) this.skCd -= dt;
     const p = this.pl;
@@ -1170,6 +1198,7 @@
       }
     }
   }
+  // 특수 스킬 버튼·쿨타임 표시
   skHud() {
     const on = !!this.skl && !this.cine && !this.treeO;
     if (!this.skG) {
@@ -1269,6 +1298,7 @@
       this.aimT = best;
     } else this.aimT = null;
   }
+  // 물기 범위 다각형(계통·단계별, 캐시)
   brPoly() {
     const D = this.brDeg();
     this._bp = this._bp || {};
@@ -1339,6 +1369,7 @@
     const L = this.lin || { p: 0, c: 0, v: 0 };
     return L.p > 0 && L.p >= L.c && L.p >= L.v ? 'p' : L.c > 0 && L.c >= L.v ? 'c' : L.v > 0 ? 'v' : 'n';
   }
+  // 물린 자국 표시 추가
   bmAdd(m, an) {
     const L = this.bmk || (this.bmk = []);
     if (L.length > 10) L.shift();
@@ -1355,6 +1386,7 @@
       sd: Math.random() * 6.283
     });
   }
+  // 구체가 터진 자리 표시
   orbPop(x, y) {
     const L = this.bmk || (this.bmk = []);
     if (L.length > 10) L.shift();
@@ -1403,6 +1435,7 @@
       dk: 1
     });
   }
+  // 물린 자국·물기 범위 그리기
   brDraw(dt) {
     const g = this.brG || (this.brG = this.add.graphics().setDepth(12));
     g.clear();
@@ -1573,6 +1606,7 @@
           quad(X, Y, 0x3d1b6b);
       }
   }
+  // 포식 계통 턱 그리기(매 프레임 후)
   pjU() {
     const g = this.pjG;
     if (!g || !g.scene) return;
@@ -1675,6 +1709,7 @@
     this.mo.bk = 'p';
     this.brFx = { t: 0, x: p.x, y: p.y, an: this.ang, k: 'p' };
   }
+  // 삼키기(삼키는 중인 적) 연출 갱신
   dvU(dt) {
     const D = this.dvr,
       g = this.dvG || (this.dvG = this.add.graphics().setDepth(12.5));
@@ -1806,6 +1841,7 @@
         return true;
       });
   }
+  // 포식 턱 그리기 켜기
   pjOn() {
     if (this.pjG && this.pjG.scene) return;
     this.pjG = this.add.graphics().setDepth(10.05);
@@ -1832,6 +1868,7 @@
     }
     return P;
   }
+  // 턱 모양 그리기(열림 정도)
   jawDraw(g, q, al) {
     const hd = this.hd,
       S = this.bsc || 1,
@@ -2013,6 +2050,7 @@
       x.fillRect(4, 1, 1, 2);
     });
   }
+  // 갑각 계통 등 수정 장식
   wormDeco() {
     const L = this.lin;
     if (L.c < 2) {
@@ -2030,6 +2068,7 @@
         .setScale(this.bsc * (1 + 0.07 * Math.sin(now / 260 + i * 1.3)));
     });
   }
+  // 먹이 섭취: 결정이면 보상 선택 처리
   consume(f) {
     const cr = f.t == 's' && f.cr,
       x = f.spr ? f.spr.x : f.x,
