@@ -1031,7 +1031,7 @@
           ly,
           nm,
           ST({
-            fontSize: '10px',
+            fontSize: '12px',
             color: nm == '?' ? '#a89fd0' : nm == '출구' ? '#ff9ac0' : '#e0d8ff',
             backgroundColor: '#0b0814aa',
             padding: { x: 4, y: 1 }
@@ -1070,7 +1070,7 @@
             400,
             48,
             parts.join(' · '),
-            ST({ fontSize: '10px', color: '#c8c0e8', backgroundColor: '#0b0814cc', padding: { x: 6, y: 2 } })
+            ST({ fontSize: '12px', color: '#c8c0e8', backgroundColor: '#0b0814cc', padding: { x: 6, y: 2 } })
           )
           .setOrigin(0.5)
           .setDepth(61)
@@ -1099,7 +1099,7 @@
     if (this.flT > this.time.now) return;
     const tip = (f, k, txt) => {
       T[k] = 1;
-      this.wTip(f.spr.x, f.spr.y - 22, txt, '#e8e0ff', () => (T[k] = 0));
+      this.wTip(f.spr.x, f.spr.y - 22, txt, '#e8e0ff', () => (T[k] = 0), f.spr, -22);
     };
     for (const f of this.cur.food) {
       if (!f.on || !f.spr) continue;
@@ -1149,22 +1149,27 @@
         f.spr.y - 20,
         '등에 ' + n + ((n.charCodeAt(n.length - 1) - 0xac00) % 28 > 0 ? '을' : '를') + ' 진 진드기 — ' + e,
         '#bfeaff',
-        () => (T[f.cr] = 0)
+        () => (T[f.cr] = 0),
+        f.spr,
+        -20
       );
       return;
     }
   }
 
-  // 물체 위 첫 설명 글(먹이·사체·등짐): 한 번에 하나만, 화면 안쪽 8px 안, 12px 글 + 어두운 판
-  wTip(x, y, txt, col, re) {
+  // 물체 위 첫 설명 글(먹이·사체·등짐): 한 번에 하나만, 화면 안쪽 8px 안(오른쪽 아래 터치 버튼 자리는 피함), 대상을 따라감
+  wTip(x, y, txt, col, re, tg, dy) {
     this.wTipX();
     const t = (this.wTipO = this.add
       .text(x, y, txt, ST({ fontSize: '12px', color: col, backgroundColor: '#0b0814b3', padding: { x: 6, y: 3 } }))
       .setOrigin(0.5, 1)
       .setDepth(95)
       .setAlpha(0));
-    t.x = Phaser.Math.Clamp(x, 8 + t.width / 2, 792 - t.width / 2);
-    t.y = Phaser.Math.Clamp(y, 8 + t.height, 352);
+    const pos = (x, y) => {
+      t.y = Phaser.Math.Clamp(y, 8 + t.height, 352);
+      t.x = Phaser.Math.Clamp(x, 8 + t.width / 2, (t.y > 170 ? 700 : 792) - t.width / 2);
+    };
+    pos(x, y);
     t.re = re;
     t.t0 = this.time.now;
     this.dec.push(t);
@@ -1174,6 +1179,9 @@
       duration: 250,
       hold: 3200,
       yoyo: true,
+      onUpdate: () => {
+        if (tg && tg.active) pos(tg.x, tg.y + dy);
+      },
       onComplete: () => {
         if (this.wTipO === t) this.wTipO = null;
         t.destroy();
@@ -1190,6 +1198,18 @@
       this.tweens.killTweensOf(o);
       o.destroy();
     }
+  }
+  // 떠오르는 글을 화면 안쪽 8px 안에 두고, 이미 떠 있는 글과 겹치면 위로 한 줄씩 비켜 놓음(최대 4번). 비킨 높이를 돌려줌
+  flPlace(t) {
+    const A = (this.flA = (this.flA || []).filter(o => o.scene && o.alpha > 0.15));
+    t.x = Phaser.Math.Clamp(t.x, 8 + t.width / 2, 792 - t.width / 2);
+    const y0 = t.y,
+      hit = () =>
+        A.some(o => Math.abs(o.x - t.x) < (o.width + t.width) / 2 && Math.abs(o.y - t.y) < (o.height + t.height) / 2);
+    for (let i = 0; i < 4 && hit(); i++) t.y -= t.height + 2;
+    if (t.y - t.height / 2 < 8) t.y = y0;
+    A.push(t);
+    return t.y - y0;
   }
   // 떠오르는 글(경험치·피해 수치 등)이 나오는 동안 첫 설명을 미루고, 가까이 떠 있던 설명은 지움
   flBusy(ms, x, y) {

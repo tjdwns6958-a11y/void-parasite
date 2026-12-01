@@ -44,7 +44,7 @@
             '/' +
             ECOW.length +
             ' — 판이 끝나도 남는다',
-          ST({ fontSize: '11px', color: '#a99fc2' })
+          ST({ fontSize: '12px', color: '#a99fc2' })
         )
         .setOrigin(0, 0.5)
         .setDepth(D + 1)
@@ -68,7 +68,7 @@
             30,
             t,
             ST({
-              fontSize: '11px',
+              fontSize: '12px',
               fontStyle: 'bold',
               color: Z == z ? '#12091f' : '#cfc5e8',
               backgroundColor: Z == z ? '#9fe8c0' : '#2a2342',
@@ -151,7 +151,7 @@
             x + 48,
             y + 36,
             on ? (kc ? '처치 ' + kc : ECO[k].v ? ECO[k].v : '만남') : '만나지 못함',
-            ST({ fontSize: '10px', color: on ? '#ffb0c8' : '#958cb2' })
+            ST({ fontSize: '12px', color: on ? '#ffb0c8' : '#958cb2' })
           )
           .setOrigin(0, 0.5)
           .setDepth(D + 1)
@@ -163,7 +163,7 @@
             y + 56,
             on ? DS[k] : '아직 모른다',
             ST({
-              fontSize: '10px',
+              fontSize: '12px',
               color: on ? '#c8bfe0' : '#958cb2',
               wordWrap: { width: 130, useAdvancedWrap: true },
               lineSpacing: 2
@@ -196,7 +196,7 @@
             rx + 4,
             y,
             on ? ECO[p].n + '  →  ' + ECO[q].n + (ECO[q].v ? ' (' + ECO[q].v + ')' : '') : '???  →  ???',
-            ST({ fontSize: '10px', color: on ? '#d8f5e6' : '#958cb2' })
+            ST({ fontSize: '12px', color: on ? '#d8f5e6' : '#958cb2' })
           )
           .setOrigin(0, 0.5)
           .setDepth(D + 1)

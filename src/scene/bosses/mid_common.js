@@ -460,7 +460,7 @@
           Q.x,
           Q.y + 40,
           '★ 특수 퀘스트 · 1초 머물기',
-          ST({ fontSize: '11px', fontStyle: 'bold', color: '#ffe9a8' })
+          ST({ fontSize: '12px', fontStyle: 'bold', color: '#ffe9a8' })
         )
         .setOrigin(0.5)
         .setDepth(45);
@@ -757,7 +757,7 @@
     }
     if (!m.nmT)
       m.nmT = this.add
-        .text(400, y + 7, m.nm, ST({ fontSize: '9px', fontStyle: 'bold', color: '#ffe9f4' }))
+        .text(400, y + 7, m.nm, ST({ fontSize: '12px', fontStyle: 'bold', color: '#ffe9f4' }))
         .setOrigin(0.5)
         .setDepth(61);
     m.nmT.setVisible(!this.cine).setPosition(400, y + 7);
@@ -968,7 +968,7 @@
     this.cameras.main.flash(400, 255, 240, 200);
     const pt = this.add.image(400, 200, 'portal').setDepth(3).setTint(LCN[k]),
       lt = this.add
-        .text(400, 240, '1초 머물면 돌아간다', ST({ fontSize: '11px', color: '#ffe9a8', fontStyle: 'bold' }))
+        .text(400, 240, '1초 머물면 돌아간다', ST({ fontSize: '12px', color: '#ffe9a8', fontStyle: 'bold' }))
         .setOrigin(0.5)
         .setDepth(45);
     this.dec.push(pt, lt);

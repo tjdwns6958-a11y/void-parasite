@@ -88,7 +88,7 @@
     const T = (x, y, s, o, ox, oy) =>
       D(
         this.add
-          .text(x, y, s, ST(Object.assign({ fontSize: '11px' }, o)))
+          .text(x, y, s, ST(Object.assign({ fontSize: '12px' }, o)))
           .setOrigin(ox ?? 0.5, oy ?? 0.5)
           .setDepth(dep + 0.2)
       );
@@ -97,7 +97,7 @@
       400,
       42,
       pg ? '★ = 3단계 + 중간 보스를 이기면 얻는 특수 스킬' : '먹은 재료에 따라 3갈래 · 섞어서 키워도 된다',
-      { fontSize: '9px', color: '#a99fc2' }
+      { fontSize: '12px', color: '#a99fc2' }
     );
     T(
       784,
@@ -279,7 +279,7 @@
           400,
           50,
           '① 계통 단계와 레벨을 고르고  ② 보스를 누르면 바로 그 보스와 싸운다  ·  이 판은 기록·이어하기에 저장되지 않는다',
-          ST({ fontSize: '11px', color: '#a99fc2' })
+          ST({ fontSize: '12px', color: '#a99fc2' })
         )
         .setOrigin(0.5)
         .setDepth(dep + 0.2)
@@ -489,7 +489,7 @@
       this.mbEnter();
     }
     const t = this.add
-      .text(8, 346, '코드 플레이 · 기록 저장 안 됨', ST({ fontSize: '10px', color: '#ffe9a8' }))
+      .text(8, 346, '코드 플레이 · 기록 저장 안 됨', ST({ fontSize: '12px', color: '#ffe9a8' }))
       .setOrigin(0, 1)
       .setDepth(62)
       .setAlpha(0.7);
@@ -773,7 +773,7 @@
         b.y + b.height + 6,
         '이 화면에서는 전체 화면을 쓸 수 없어요\n링크를 크롬·사파리 같은 브라우저에서 열어 주세요\n(아이폰: 사파리 공유 → 홈 화면에 추가)',
         ST({
-          fontSize: '11px',
+          fontSize: '12px',
           color: '#ffe9a8',
           backgroundColor: '#1a1428',
           padding: { x: 8, y: 6 },
@@ -878,7 +878,7 @@
     let t = T[id];
     o = o || {};
     if (!t) {
-      t = T[id] = this.add.text(0, 0, '', ST(Object.assign({ fontSize: '11px' }, o))).setDepth(61);
+      t = T[id] = this.add.text(0, 0, '', ST(Object.assign({ fontSize: '12px' }, o))).setDepth(61);
     } else {
       if (o.color && t.style.color !== o.color) t.setColor(o.color);
       const fs = ST({ fontSize: o.fontSize || '11px' }).fontSize;
@@ -942,7 +942,7 @@
     if (!this.lqO) {
       // 접힌 단추: 표시 + 한 줄 + 아주 얇은 진행 막대
       const t = this.lqTx('p', X + 22, Y + 8, this.lqPill(f), {
-        fontSize: '10px',
+        fontSize: '12px',
         fontStyle: 'bold',
         color: rd ? '#7be0a8' : dn ? '#ffe9a8' : LCS[f.k]
       }).setOrigin(0, 0.5);
@@ -953,7 +953,7 @@
       if (rd) g.lineStyle(1.5, 0x7be0a8, pu).strokeRoundedRect(X, Y, w, 20, 6);
       g.fillStyle(dn ? 0xffe066 : rd ? 0x7be0a8 : 0xffd34a, rd ? pu : 0.9).fillCircle(X + 11, Y + 10, 6);
       this.lqTx('pq', X + 11, Y + 10, dn ? '★' : '!', {
-        fontSize: '9px',
+        fontSize: '12px',
         fontStyle: 'bold',
         color: '#2a1a00'
       }).setOrigin(0.5);
@@ -961,7 +961,7 @@
         g.fillStyle(0x3a2f57, 1).fillRect(X + 22, Y + 16, w - 36, 2);
         g.fillStyle(this.lqCol(f), rd ? pu : 1).fillRect(X + 22, Y + 16, Math.max(1, (w - 36) * f.r), 2);
       }
-      this.lqTx('pv', X + w - 7, Y + 10, '▾', { fontSize: '10px', color: '#a99fc2' }).setOrigin(1, 0.5);
+      this.lqTx('pv', X + w - 7, Y + 10, '▾', { fontSize: '12px', color: '#a99fc2' }).setOrigin(1, 0.5);
     } else {
       // 펼친 창: 세 계통 모두
       const H = 24 + 3 * 40;
@@ -969,12 +969,12 @@
       this.lqW = W;
       g.fillStyle(0x0d0818, 0.72).fillRoundedRect(X, Y, W, H, 8);
       this.lqTx('hd', X + 10, Y + 11, '진화 퀘스트', {
-        fontSize: '10px',
+        fontSize: '12px',
         fontStyle: 'bold',
         color: '#c8b8ff'
       }).setOrigin(0, 0.5);
       this.lqTx('tg', X + W - 8, Y + 11, '▴ 접기', {
-        fontSize: '9px',
+        fontSize: '12px',
         fontStyle: 'bold',
         color: '#a99fc2'
       }).setOrigin(1, 0.5);
@@ -987,23 +987,23 @@
         if (r) g.fillStyle(0x7be0a8, 0.08 + 0.07 * pu).fillRoundedRect(X + 3, y0, W - 6, 38, 5);
         g.fillStyle(d ? 0xffe066 : r ? 0x7be0a8 : 0xffd34a, r ? pu : 1).fillCircle(X + 14, y0 + 9, 6);
         this.lqTx(id + 'q', X + 14, y0 + 9, d ? '★' : '!', {
-          fontSize: '9px',
+          fontSize: '12px',
           fontStyle: 'bold',
           color: '#2a1a00'
         }).setOrigin(0.5);
         this.lqTx(id + 't', X + 25, y0 + 9, this.lqTitle(q), {
-          fontSize: '11px',
+          fontSize: '12px',
           fontStyle: 'bold',
           color: LCS[q.k]
         }).setOrigin(0, 0.5);
         this.lqTx(id + 'm', X + 12, y0 + 23, this.lqMsg(q), {
-          fontSize: '10px',
+          fontSize: '12px',
           color: r ? '#7be0a8' : d ? '#ffe9a8' : '#c9c0de',
           fontStyle: r ? 'bold' : ''
         }).setOrigin(0, 0.5);
         if (q.st == 'prog' || r)
           this.lqTx(id + 'c', X + W - 8, y0 + 23, Math.min(q.a, q.c) + ' / ' + q.c, {
-            fontSize: '10px',
+            fontSize: '12px',
             fontStyle: 'bold',
             color: '#ece6f7'
           }).setOrigin(1, 0.5);
@@ -1280,7 +1280,7 @@
             400,
             275,
             '지난 판 Lv.' + sv.plv + ' · ' + (sv.zi >= 3 ? '보스 앞' : sv.zi + '구역'),
-            ST({ fontSize: '10px', color: '#a39bbd' })
+            ST({ fontSize: '12px', color: '#a39bbd' })
           )
           .setOrigin(0.5)
           .setDepth(D + 1)
@@ -1289,7 +1289,7 @@
     if (VPS.ST.easy && !sv)
       A(
         this.add
-          .text(400, 278, '난이도: 쉬움 (받는 피해 60%)', ST({ fontSize: '10px', color: '#9fe8c0' }))
+          .text(400, 278, '난이도: 쉬움 (받는 피해 60%)', ST({ fontSize: '12px', color: '#9fe8c0' }))
           .setOrigin(0.5)
           .setDepth(D + 1)
       );
@@ -1327,7 +1327,7 @@
               Math.floor(best / 60) +
               ':' +
               String(best % 60).padStart(2, '0'),
-            ST({ fontSize: '10px', color: '#a39bbd' })
+            ST({ fontSize: '12px', color: '#a39bbd' })
           )
           .setOrigin(0, 0.5)
           .setDepth(D + 1)
@@ -1335,7 +1335,7 @@
     }
     A(
       this.add
-        .text(784, 342, window.VP_VER || '', ST({ fontSize: '10px', color: '#958cb2' }))
+        .text(784, 342, window.VP_VER || '', ST({ fontSize: '12px', color: '#958cb2' }))
         .setOrigin(1, 0.5)
         .setDepth(D + 1)
     );
@@ -1382,13 +1382,13 @@
       ST2 = VPS.ST;
     A(this.add.rectangle(400, 180, 800, 360, 0x05030a, 0.7).setDepth(D).setInteractive());
     const g = A(this.add.graphics().setDepth(D + 0.1));
-    g.fillStyle(0x16102a, 0.98).fillRoundedRect(180, 6, 440, 348, 14);
-    g.lineStyle(2, 0x7a5ab4, 1).strokeRoundedRect(180, 6, 440, 348, 14);
+    g.fillStyle(0x16102a, 0.98).fillRoundedRect(180, 10, 440, 340, 14);
+    g.lineStyle(2, 0x7a5ab4, 1).strokeRoundedRect(180, 10, 440, 340, 14);
     // 줄 간격 40px: 버튼마다 누르는 범위 40px가 위아래 줄과 겹치지 않게
-    const Y = [66, 106, 146, 186, 226, 266, 306];
+    const Y = [70, 110, 150, 190, 230, 270, 310];
     A(
       this.add
-        .text(400, 30, '설정', ST({ fontSize: '20px', fontStyle: 'bold' }))
+        .text(400, 32, '설정', ST({ fontSize: '20px', fontStyle: 'bold' }))
         .setOrigin(0.5)
         .setDepth(D + 1)
     );
@@ -1439,7 +1439,7 @@
       g.fillStyle(0xa65cff, 1).fillRoundedRect(x0, y - 5, Math.max(10, w * v), 10, 5);
       const z = A(
         this.add
-          .zone(x0 + w / 2, y, w + 16, 40)
+          .zone(x0 + w / 2, y, w, 40)
           .setDepth(D + 2)
           .setInteractive()
       );
@@ -1618,11 +1618,11 @@
       this.add
         .text(
           400,
-          338,
+          336,
           '공허 기생충 ' +
             (window.VP_VER || '') +
             ' · 비상업 연습 작품 · 엔진 Phaser 3 (MIT) · 게임패드 지원',
-          ST({ fontSize: '10px', color: '#958cb2' })
+          ST({ fontSize: '12px', color: '#958cb2' })
         )
         .setOrigin(0.5)
         .setDepth(D + 1)
@@ -1633,7 +1633,7 @@
           560,
           Y[4],
           q == (window.__vpQ0 || 'auto') ? '' : '다시 켜면 적용',
-          ST({ fontSize: '9px', color: '#ffd27a' })
+          ST({ fontSize: '12px', color: '#ffd27a' })
         )
         .setOrigin(0, 0.5)
         .setDepth(D + 1)
@@ -1719,7 +1719,7 @@
       g.fillStyle(i % 2 ? 0x1d1633 : 0x221a3c, 1).fillRoundedRect(130, y - 11, 540, 22, 5);
       A(
         this.add
-          .text(142, y, d.getMonth() + 1 + '/' + d.getDate(), ST({ fontSize: '10px', color: '#a39bbd' }))
+          .text(142, y, d.getMonth() + 1 + '/' + d.getDate(), ST({ fontSize: '12px', color: '#a39bbd' }))
           .setOrigin(0, 0.5)
           .setDepth(D + 1)
       );
@@ -1740,7 +1740,7 @@
             360,
             y,
             (r.e || '').replace(/\s+/g, ' ').slice(0, 22),
-            ST({ fontSize: '10px', color: '#a99fc2' })
+            ST({ fontSize: '12px', color: '#a99fc2' })
           )
           .setOrigin(0, 0.5)
           .setDepth(D + 1)
@@ -1751,7 +1751,7 @@
             658,
             y,
             (r.easy ? '쉬움 · ' : '') + 'Lv.' + (r.lv || 1) + ' · ' + mm(r.t || 0),
-            ST({ fontSize: '10px', color: '#c8bfe0' })
+            ST({ fontSize: '12px', color: '#c8bfe0' })
           )
           .setOrigin(1, 0.5)
           .setDepth(D + 1)
@@ -1832,7 +1832,7 @@
     );
     A(
       this.add
-        .text(400, 114, '나중에 설정에서 언제든 바꿀 수 있다', ST({ fontSize: '11px', color: '#a99fc2' }))
+        .text(400, 114, '나중에 설정에서 언제든 바꿀 수 있다', ST({ fontSize: '12px', color: '#a99fc2' }))
         .setOrigin(0.5)
         .setDepth(D + 1)
     );
@@ -1873,7 +1873,7 @@
       b.on('pointerdown', () => pick(e));
       A(
         this.add
-          .text(x, 226, sub, ST({ fontSize: '11px', color: '#c8bfe0', align: 'center', lineSpacing: 3 }))
+          .text(x, 226, sub, ST({ fontSize: '12px', color: '#c8bfe0', align: 'center', lineSpacing: 3 }))
           .setOrigin(0.5, 0)
           .setDepth(D + 1)
       );
@@ -2013,7 +2013,7 @@
             g.fillStyle(c, 1).fillRect(x, y - (sz || 12) / 2, sz || 12, sz || 12);
             o.push(
               this.add
-                .text(x + (sz || 12) + 5, y, lb, ST({ fontSize: '11px', color: '#c9c0de' }))
+                .text(x + (sz || 12) + 5, y, lb, ST({ fontSize: '12px', color: '#c9c0de' }))
                 .setOrigin(0, 0.5)
                 .setDepth(301)
             );

@@ -384,7 +384,7 @@
     g.fillStyle(0xffffff, 0.6).fillRect(302 + 98, 20, 1, 10);
     if (!this.swNm || !this.swNm.scene)
       this.swNm = this.add
-        .text(400, 14, '', ST({ fontSize: '10px', fontStyle: 'bold', color: '#ffe0a0' }))
+        .text(400, 14, '', ST({ fontSize: '12px', fontStyle: 'bold', color: '#ffe0a0' }))
         .setOrigin(0.5)
         .setDepth(61);
     this.swNm.setText((m.ph == 2 ? '무리를 입은 여왕' : '한 몸의 무리') + (m.ex ? '  ·  지금 물 것!' : ''));

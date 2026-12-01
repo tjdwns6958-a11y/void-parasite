@@ -5,12 +5,6 @@
 | DEC-01 | P0 | needs-decision | developer | - | - | 공개 게임을 v152로 다시 배포할지 |
 | DEC-02 | P0 | needs-decision | developer | - | - | eco-reviewer 기준표에 2개 추가할지 |
 | DEC-03 | P0 | needs-decision | developer | - | - | 대표 그림(R16) 만드는 방식 |
-| ART-R01 | P0 | todo | implementer | ux-reviewer | - | 일시정지의 개발용 "⌨ 코드" 버튼 숨기기 |
-| ART-R02 | P0 | todo | implementer | ux-reviewer | - | 오버레이 화면 뒤 HUD·안내 글 비침 막기 |
-| ART-R03 | P0 | todo | implementer | ux-reviewer | - | 안내 글 겹침·잘림 없애기 |
-| ART-R04 | P0 | todo | implementer | ux-reviewer,eco-reviewer | - | 구역 소개 배너를 가운데 → 위쪽 띠로 |
-| ART-R05 | P0 | todo | implementer | ux-reviewer | - | 최소 글자 12px · 대비 4.5:1 |
-| ART-R06 | P0 | todo | implementer | ux-reviewer | - | 터치 영역 높이 40px 이상 · 안전 영역 |
 | ART-R07 | P1 | todo | implementer | ux-reviewer,eco-reviewer | ART-R02 | 게임 오버 화면 새로 |
 | ART-R08 | P1 | todo | implementer | ux-reviewer,eco-reviewer | - | 탈피(진화) 창: 단계 사다리 + 몸 미리보기 |
 | ART-R09 | P1 | todo | implementer | eco-reviewer,ux-reviewer | ART-R02 | 엔딩 선택 화면 연출 |
@@ -28,3 +22,9 @@
 | ART-R21 | P2 | todo | implementer | eco-reviewer,ux-reviewer | - | 기록 빈 상태 · 생태 성과 |
 | ART-R22 | P2 | todo | implementer | ux-reviewer | - | 설정 접근성 옵션 |
 | ART-000 | P0 | done | implementer | eco-reviewer,ux-reviewer | - | v152 포자 풀숲 테두리 (구현 완료) |
+| ART-R01 | P0 | done | implementer | ux-reviewer | - | 일시정지의 개발용 "⌨ 코드" 버튼 숨기기 |
+| ART-R02 | P0 | done | implementer | ux-reviewer | - | 오버레이 화면 뒤 HUD·안내 글 비침 막기 |
+| ART-R03 | P0 | done | implementer | ux-reviewer | - | 안내 글 겹침·잘림 없애기 |
+| ART-R04 | P0 | done | implementer | ux-reviewer,eco-reviewer | - | 구역 소개 배너를 가운데 → 위쪽 띠로 |
+| ART-R05 | P0 | done | implementer | ux-reviewer | - | 최소 글자 12px · 대비 4.5:1 |
+| ART-R06 | P0 | done | implementer | ux-reviewer | - | 터치 영역 높이 40px 이상 · 안전 영역 |

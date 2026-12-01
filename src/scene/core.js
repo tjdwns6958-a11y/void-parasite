@@ -222,11 +222,11 @@
     this.hA = { L: 1, R: 1 };
     this.rlb = null;
     this.t1 = this.add
-      .text(15, 16, '', ST({ fontSize: '10px', fontStyle: 'bold' }))
+      .text(15, 16, '', ST({ fontSize: '12px', fontStyle: 'bold' }))
       .setOrigin(0, 0.5)
       .setDepth(60);
     this.tHp = this.add
-      .text(146, 16, '', ST({ fontSize: '10px' }))
+      .text(146, 16, '', ST({ fontSize: '12px' }))
       .setOrigin(0, 0.5)
       .setDepth(60);
     this.t2 = this.add
@@ -640,7 +640,7 @@
       const pt = this.add.image(400, 180, 'portal').setDepth(3),
         gw = this.add.image(400, 180, 'wglow').setDepth(2.9).setTint(0xe0457b).setAlpha(0.5),
         lt = this.add
-          .text(400, 222, '중앙에 1초 머물기', ST({ fontSize: '11px', color: '#ff9ac0', fontStyle: 'bold' }))
+          .text(400, 222, '중앙에 1초 머물기', ST({ fontSize: '12px', color: '#ff9ac0', fontStyle: 'bold' }))
           .setOrigin(0.5)
           .setDepth(45);
       this.dec.push(pt, gw, lt);
@@ -903,12 +903,12 @@
           133,
           '공허 산호 숲과 심연의 감시탑 · 몬스터가 한층 강하다 · 체력 +30' +
             (this.zi == 2 ? '\n변이 한계가 3번 → 5번으로 늘었다' : ''),
-          ST({ fontSize: '12px', color: '#c9c0de', align: 'center', lineSpacing: 2 })
+          ST({ fontSize: '12px', color: '#d9cff0', align: 'center', lineSpacing: 2 })
         )
         .setOrigin(0.5, 0)
         .setDepth(151);
     const bd = this.add
-      .rectangle(400, 102, 560, t2.y + t2.height + 6 - 102, 0x05030a, 0.6)
+      .rectangle(400, 102, Math.max(t1.width, t2.width) + 32, t2.y + t2.height + 6 - 102, 0x05030a, 0.72)
       .setOrigin(0.5, 0)
       .setDepth(150.5);
     this.tweens.add({
@@ -927,7 +927,7 @@
   mkSpr(e) {
     this.lvl(e);
     e.lvT = this.add
-      .text(e.x, e.y, 'Lv.' + e.lv, ST({ fontSize: '10px', fontStyle: 'bold' }))
+      .text(e.x, e.y, 'Lv.' + e.lv, ST({ fontSize: '12px', fontStyle: 'bold' }))
       .setOrigin(1, 0.5)
       .setDepth(60);
     e.lvc = null;
@@ -1614,7 +1614,7 @@
       const rk = a.en.some(m => m.on && m.k == 'rek'),
         qt = rk && fr > 0.05 && spd > 8 && spd <= 70;
       if (rk && !this.qtx)
-        this.qtx = this.add.text(16, 64, '', ST({ fontSize: '11px', fontStyle: 'bold' })).setDepth(61);
+        this.qtx = this.add.text(16, 64, '', ST({ fontSize: '12px', fontStyle: 'bold' })).setDepth(61);
       if (this.qtx) {
         this.qtx.setVisible(rk);
         if (rk)

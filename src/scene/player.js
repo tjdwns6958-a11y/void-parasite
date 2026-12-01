@@ -28,9 +28,9 @@
       .text(x, y - 10, s, ST({ fontSize: '12px', color: '#7be0a8' }))
       .setOrigin(0.5)
       .setDepth(70);
-    tx.x = Phaser.Math.Clamp(x, 8 + tx.width / 2, 792 - tx.width / 2);
+    const dy = this.flPlace(tx);
     this.flBusy(900, x, y);
-    this.tweens.add({ targets: tx, y: y - 40, alpha: 0, duration: 900, onComplete: () => tx.destroy() });
+    this.tweens.add({ targets: tx, y: y - 40 + dy, alpha: 0, duration: 900, onComplete: () => tx.destroy() });
   }
   // 독 웅덩이 피해 연출(몸 붉게·화면 흔들림·-0.6)
   tox(p) {
@@ -239,9 +239,9 @@
       )
       .setOrigin(0.5)
       .setDepth(70);
-    tx.x = Phaser.Math.Clamp(x, 8 + tx.width / 2, 792 - tx.width / 2);
+    const dy = this.flPlace(tx);
     this.flBusy(900, x, y);
-    this.tweens.add({ targets: tx, y: y - 40, alpha: 0, duration: 900, onComplete: () => tx.destroy() });
+    this.tweens.add({ targets: tx, y: y - 40 + dy, alpha: 0, duration: 900, onComplete: () => tx.destroy() });
   }
   // 물기 공격(계통별 범위·피해, 몬스터·보스·거품 판정)
   bite() {
@@ -510,9 +510,9 @@
       .text(x, y - 30, t, ST({ fontSize: '13px', color: '#ffb070', fontStyle: 'bold' }))
       .setOrigin(0.5)
       .setDepth(70);
-    o.x = Phaser.Math.Clamp(x, 8 + o.width / 2, 792 - o.width / 2);
+    const dy = this.flPlace(o);
     this.flBusy(1100, x, y - 30);
-    this.tweens.add({ targets: o, y: y - 60, alpha: 0, duration: 1100, onComplete: () => o.destroy() });
+    this.tweens.add({ targets: o, y: y - 60 + dy, alpha: 0, duration: 1100, onComplete: () => o.destroy() });
   }
   // 방 안 먹이 다시 자라기
   regen(dt) {
@@ -728,9 +728,9 @@
       .text(x, y, t, ST({ fontSize: '12px', color: c, fontStyle: 'bold' }))
       .setOrigin(0.5)
       .setDepth(70);
-    tx.x = Phaser.Math.Clamp(x, 8 + tx.width / 2, 792 - tx.width / 2);
+    const dy = this.flPlace(tx);
     this.flBusy(700, x, y);
-    this.tweens.add({ targets: tx, y: y - 24, alpha: 0, duration: 700, onComplete: () => tx.destroy() });
+    this.tweens.add({ targets: tx, y: y - 24 + dy, alpha: 0, duration: 700, onComplete: () => tx.destroy() });
   }
   // 몬스터에게 피해(배율·흰 번쩍임·처치 확인)
   dmgM(m, d, q) {
@@ -1054,7 +1054,7 @@
     g.clear();
     if (!this.dshTx)
       this.dshTx = this.add
-        .text(690, 318, '', ST({ fontSize: '10px', fontStyle: 'bold', color: '#ffffff', align: 'center' }))
+        .text(690, 318, '', ST({ fontSize: '12px', fontStyle: 'bold', color: '#ffffff', align: 'center' }))
         .setOrigin(0.5)
         .setDepth(61);
     const vis = !this.cine && !this.molt && !this.over && !!(this.atx && this.atx.visible);
@@ -1217,7 +1217,7 @@
     if (!this.skG) {
       this.skG = this.add.graphics().setDepth(50);
       this.skT = this.add
-        .text(676, 228, '', ST({ fontSize: '11px', fontStyle: 'bold', color: '#12091f', align: 'center' }))
+        .text(676, 228, '', ST({ fontSize: '12px', fontStyle: 'bold', color: '#12091f', align: 'center' }))
         .setOrigin(0.5)
         .setDepth(61);
     }
@@ -1229,7 +1229,7 @@
     if (this.mq && this.mq.st == 'open') {
       if (!this.mqT)
         this.mqT = this.add
-          .text(712, 184, '', ST({ fontSize: '10px', fontStyle: 'bold', color: '#ffe9a8' }))
+          .text(712, 184, '', ST({ fontSize: '12px', fontStyle: 'bold', color: '#ffe9a8' }))
           .setOrigin(0.5)
           .setDepth(61);
       this.mqT.setText('★ 특수 퀘스트: 둥지의 균열').setAlpha(0.6 + 0.4 * Math.sin(this.time.now / 300));
@@ -1259,7 +1259,7 @@
     if (!(this.dshDt > now)) {
       this.dshDt = now + 250;
       const t = this.add
-        .text(p.x, p.y - 18, '회피', ST({ fontSize: '9px', color: '#9a92a8' }))
+        .text(p.x, p.y - 18, '회피', ST({ fontSize: '12px', color: '#9a92a8' }))
         .setOrigin(0.5)
         .setDepth(70);
       this.tweens.add({ targets: t, y: p.y - 32, alpha: 0, duration: 600, onComplete: () => t.destroy() });
@@ -2118,7 +2118,7 @@
     }[cr];
     B[1]();
     const t = this.add
-      .text(x, y - 24, B[0], ST({ fontSize: '11px', color: cr == 'peb' ? '#a89fc0' : '#bfeaff' }))
+      .text(x, y - 24, B[0], ST({ fontSize: '12px', color: cr == 'peb' ? '#a89fc0' : '#bfeaff' }))
       .setOrigin(0.5)
       .setDepth(70);
     this.tweens.add({ targets: t, y: y - 48, alpha: 0, duration: 1000, onComplete: () => t.destroy() });
