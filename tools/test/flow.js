@@ -5,7 +5,7 @@ const log=[];const W=ms=>p.waitForTimeout(ms);const S=(f,a)=>p.evaluate(f,a);con
 await p.addInitScript(K=>{window.__vpZ=1;window.__vpNoSave=1;window.__vpNoTitle=1;let a=7919*({p:3,c:5,v:7})[K];Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}},K);
 await p.goto('file://'+require('path').resolve(GF));await W(4500);await st('설명1');await p.mouse.click(400,338);await W(800);await st('설명2');await p.mouse.click(400,338);await W(1500);await st('시작');
 await S(()=>{const s=GAME.scene.scenes[0];if(s.hint)s.hint.destroy();s.inv=1e9;s.hurt=()=>{}});
-for(let i=0;i<3;i++){const r=await S(K=>{const s=GAME.scene.scenes[0];s.org=s.mn=s.ve=999;s.spO=s.spM=s.spV=0;s.enter(s.lv.start);s.pl.body.reset(400,250);s.moltOpen();if(!s.molt)return 'no-open';s.molt.sel=K;s.moltDone();return s.lin[K]},K);log.push('탈피 '+r);await W(1200)}
+for(let i=0;i<3;i++){const r=await S(K=>{const s=GAME.scene.scenes[0];s.org=s.mn=s.ve=999;s.spO=s.spM=s.spV=0;s.enter(s.lv.start);s.pl.body.reset(400,250);s.moltOpen();if(!s.molt)return 'no-open';s.molt.sel=K;s.moltDone(1);return s.lin[K]},K);log.push('탈피 '+r);await W(1200)}
 await W(2500);let r=await st('3단계 → 특수 퀘스트');
 if(r.mq=='open'){await S(()=>{const s=GAME.scene.scenes[0];if(s.cur!==s.mq.room)s.enter(s.mq.room);s.pl.body.reset(s.mq.x,s.mq.y);s.pl.setVelocity(0,0)});for(let i=0;i<8;i++){await W(500);await S(()=>{const s=GAME.scene.scenes[0];if(!s.mbOn&&s.mq)s.pl.body.reset(s.mq.x,s.mq.y)})}}
 await W(6000);r=await st('중간 보스 방');await p.screenshot({path:`${OUT}/flow_${K}_1.png`});

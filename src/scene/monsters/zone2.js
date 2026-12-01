@@ -543,7 +543,7 @@
     this.lit = lit;
     if (!this.litTx)
       this.litTx = this.add
-        .text(0, 0, '빛에 노출됨', ST({ fontSize: '10px', color: '#ffe066', fontStyle: 'bold' }))
+        .text(0, 0, '빛에 노출됨', ST({ fontSize: '12px', color: '#ffe066', fontStyle: 'bold' }))
         .setOrigin(0.5)
         .setDepth(61);
     this.litTx.setVisible(!!lit).setPosition(p.x, p.y - 26);

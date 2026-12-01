@@ -1,6 +1,6 @@
 // 멈춤 대책: 오류 보고 · 루프 보호 · 감시견 · 전체 화면 · 렌더링 배율 (Phaser보다 먼저 실행)
 // ===== 멈춤 대책: 오류 보고 · 루프 보호 · 감시견 (v33) =====
-window.VP_VER = 'v153';
+window.VP_VER = 'v158';
 // 전체 화면 (v41)
 window.vpFS = {
   ok() {
@@ -100,6 +100,10 @@ window.addEventListener('error', ev => {
   vpErr(ev.error || ev.message, 'window');
 });
 window.addEventListener('unhandledrejection', ev => vpErr(ev.reason, 'promise'));
+// 마지막으로 쓴 입력 방식(ART-R12): 'kb' 키보드·마우스 · 'touch' 손가락 · 'pad' 게임패드(VPPAD가 정함)
+window.__vpIn = 'ontouchstart' in window && !matchMedia('(pointer:fine)').matches ? 'touch' : 'kb';
+window.addEventListener('keydown', ev => ev.isTrusted && (window.__vpIn = 'kb'), true);
+window.addEventListener('pointerdown', ev => (window.__vpIn = ev.pointerType == 'touch' ? 'touch' : 'kb'), true);
 // 한 프레임의 어느 단계(입력·트윈·타이머·물리·그리기)에서 오류가 나도 다음 프레임이 계속 돈다
 (function () {
   const st = Phaser.Game.prototype.step;

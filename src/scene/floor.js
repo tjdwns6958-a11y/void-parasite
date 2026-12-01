@@ -136,11 +136,14 @@
       y = (o.r + 0.5) * T;
     o.b = this.walls.create(x, y, 'blk').setVisible(false);
     const im = (o.im = this.add
-      .image(x, (o.r + 1) * T + 3, 'cor')
+      .image(x, (o.r + 1) * T + 3, this.artCorKey(o))
       .setOrigin(0.5, 1)
       .setDepth(8.5 + o.r * 0.01)
       .setFlipX((o.c + o.r) % 2 == 1));
     this.dec.push(im);
+    // [아트팀] 막힌 칸이 눈에 띄도록 밑동 그림자를 깐다
+    if (!o.tmp && this.textures.exists('cvC1')) o.sh = this.add.image(x, y + 10, 'corS').setDepth(0.76).setAlpha(0.9);
+    if (o.sh) this.dec.push(o.sh);
     if (o.tmp) im.setTint(0xff90c8);
     else if (o.hp < 3) im.setTint(o.hp == 2 ? 0xd8b0f0 : 0xa880c8);
     if (grow) {
@@ -202,6 +205,10 @@
         duration: q ? 500 : 220,
         onComplete: () => im.destroy()
       });
+    }
+    if (o.sh) {
+      o.sh.destroy();
+      o.sh = null;
     }
     if (!o.tmp) this.dec.push(this.add.image(x, y + 10, 'corS').setDepth(0.75));
     if (!q) {
@@ -1031,7 +1038,7 @@
           ly,
           nm,
           ST({
-            fontSize: '10px',
+            fontSize: '12px',
             color: nm == '?' ? '#a89fd0' : nm == '출구' ? '#ff9ac0' : '#e0d8ff',
             backgroundColor: '#0b0814aa',
             padding: { x: 4, y: 1 }
@@ -1070,7 +1077,7 @@
             400,
             48,
             parts.join(' · '),
-            ST({ fontSize: '10px', color: '#c8c0e8', backgroundColor: '#0b0814cc', padding: { x: 6, y: 2 } })
+            ST({ fontSize: '12px', color: '#c8c0e8', backgroundColor: '#0b0814cc', padding: { x: 6, y: 2 } })
           )
           .setOrigin(0.5)
           .setDepth(61)
@@ -1095,35 +1102,18 @@
     this.v134c = 0.25;
     const T = this.v134T || (this.v134T = {}),
       p = this.pl,
-      touch = this.sys.game.device.input.touch;
+      im = this.inMode();
+    if (this.flT > this.time.now) return;
     const tip = (f, k, txt) => {
       T[k] = 1;
-      const t = this.add
-        .text(
-          f.spr.x,
-          f.spr.y - 22,
-          txt,
-          ST({ fontSize: '10px', color: '#e8e0ff', backgroundColor: '#0b0814dd', padding: { x: 6, y: 3 } })
-        )
-        .setOrigin(0.5, 1)
-        .setDepth(95)
-        .setAlpha(0);
-      this.dec.push(t);
-      this.tweens.add({
-        targets: t,
-        alpha: 1,
-        duration: 250,
-        hold: 3200,
-        yoyo: true,
-        onComplete: () => t.destroy()
-      });
+      this.wTip(f.spr.x, f.spr.y - 22, txt, '#e8e0ff', () => (T[k] = 0), f.spr, -22);
     };
     for (const f of this.cur.food) {
       if (!f.on || !f.spr) continue;
       const d = Math.hypot(f.spr.x - p.x, f.spr.y - p.y);
       if (d > 70) continue;
       if ((f.t == 's' || f.t == 'l') && !T.food) {
-        tip(f, 'food', touch ? '먹이 — 섭취 버튼을 누르고 있으면 먹는다' : '먹이 — W를 누르고 있으면 먹는다');
+        tip(f, 'food', { touch: '먹이 — 섭취 버튼을 누르고 있으면 먹는다', pad: '먹이 — X를 누르고 있으면 먹는다', kb: '먹이 — W를 누르고 있으면 먹는다' }[im]);
         return;
       }
       if (f.t == 'h' && !T.h) {
@@ -1154,34 +1144,85 @@
         mush: ['균사 버섯', '먹으면 체력 +4'],
         peb: ['돌멩이', '아무 쓸모 없음']
       };
-    if (this.v139c > this.time.now) return;
+    if (this.v139c > this.time.now || this.flT > this.time.now) return;
     this.v139c = this.time.now + 250;
     for (const f of this.cur.food) {
       if (!f.on || !f.spr || f.t != 's' || !f.cr || T[f.cr]) continue;
       if (Math.hypot(f.spr.x - p.x, f.spr.y - p.y) > 80) continue;
       T[f.cr] = 1;
       const [n, e] = N[f.cr];
-      const t = this.add
-        .text(
-          f.spr.x,
-          f.spr.y - 20,
-          '등에 ' + n + ((n.charCodeAt(n.length - 1) - 0xac00) % 28 > 0 ? '을' : '를') + ' 진 진드기 — ' + e,
-          ST({ fontSize: '10px', color: '#bfeaff', backgroundColor: '#0b0814dd', padding: { x: 6, y: 3 } })
-        )
-        .setOrigin(0.5, 1)
-        .setDepth(95)
-        .setAlpha(0);
-      this.dec.push(t);
-      this.tweens.add({
-        targets: t,
-        alpha: 1,
-        duration: 250,
-        hold: 3200,
-        yoyo: true,
-        onComplete: () => t.destroy()
-      });
+      this.wTip(
+        f.spr.x,
+        f.spr.y - 20,
+        '등에 ' + n + ((n.charCodeAt(n.length - 1) - 0xac00) % 28 > 0 ? '을' : '를') + ' 진 진드기 — ' + e,
+        '#bfeaff',
+        () => (T[f.cr] = 0),
+        f.spr,
+        -20
+      );
       return;
     }
+  }
+
+  // 물체 위 첫 설명 글(먹이·사체·등짐): 한 번에 하나만, 화면 안쪽 8px 안(오른쪽 아래 터치 버튼 자리는 피함), 대상을 따라감
+  wTip(x, y, txt, col, re, tg, dy) {
+    this.wTipX();
+    const t = (this.wTipO = this.add
+      .text(x, y, txt, ST({ fontSize: '12px', color: col, backgroundColor: '#0b0814b3', padding: { x: 6, y: 3 } }))
+      .setOrigin(0.5, 1)
+      .setDepth(95)
+      .setAlpha(0));
+    const pos = (x, y) => {
+      t.y = Phaser.Math.Clamp(y, 8 + t.height, 352);
+      t.x = Phaser.Math.Clamp(x, 8 + t.width / 2, (t.y > 170 ? 700 : 792) - t.width / 2);
+    };
+    pos(x, y);
+    t.re = re;
+    t.t0 = this.time.now;
+    this.dec.push(t);
+    this.tweens.add({
+      targets: t,
+      alpha: 1,
+      duration: 250,
+      hold: 3200,
+      yoyo: true,
+      onUpdate: () => {
+        if (tg && tg.active) pos(tg.x, tg.y + dy);
+      },
+      onComplete: () => {
+        if (this.wTipO === t) this.wTipO = null;
+        t.destroy();
+      }
+    });
+    return t;
+  }
+  // 물체 위 첫 설명 글을 바로 지움(새 안내·떠오르는 글이 나올 때). 1.5초도 못 보였으면 나중에 다시 띄울 수 있게 되돌림
+  wTipX() {
+    const o = this.wTipO;
+    this.wTipO = null;
+    if (o && o.scene) {
+      if (o.re && this.time.now - o.t0 < 1500) o.re();
+      this.tweens.killTweensOf(o);
+      o.destroy();
+    }
+  }
+  // 떠오르는 글을 화면 안쪽 8px 안에 두고, 이미 떠 있는 글과 겹치면 위로 한 줄씩 비켜 놓음(최대 4번). 비킨 높이를 돌려줌
+  flPlace(t) {
+    const A = (this.flA = (this.flA || []).filter(o => o.scene && o.alpha > 0.15));
+    t.x = Phaser.Math.Clamp(t.x, 8 + t.width / 2, 792 - t.width / 2);
+    const y0 = t.y,
+      hit = () =>
+        A.some(o => Math.abs(o.x - t.x) < (o.width + t.width) / 2 && Math.abs(o.y - t.y) < (o.height + t.height) / 2);
+    for (let i = 0; i < 4 && hit(); i++) t.y -= t.height + 2;
+    if (t.y - t.height / 2 < 8) t.y = y0;
+    A.push(t);
+    return t.y - y0;
+  }
+  // 떠오르는 글(경험치·피해 수치 등)이 나오는 동안 첫 설명을 미루고, 가까이 떠 있던 설명은 지움
+  flBusy(ms, x, y) {
+    this.flT = Math.max(this.flT || 0, this.time.now + ms);
+    const o = this.wTipO;
+    if (o && Math.abs(o.x - x) < o.width / 2 + 60 && Math.abs(o.y - o.height / 2 - y) < 60) this.wTipX();
   }
 
   // 바닥 텍스처 만들기(구역·배경 종류별)

@@ -3,8 +3,10 @@
 core/config.js
 eco/data.js
 assets/images.js
+assets/images_art.js
 gfx/v117_worm.js
 gfx/textures.js
+gfx/art_tex.js
 gfx/eco_bg.js
 gfx/skin.js
 gfx/make_all.js
@@ -21,6 +23,7 @@ scene/dex.js
 scene/ending.js
 scene/eco.js
 scene/floor.js
+scene/art_fx.js
 scene/monsters/common.js
 scene/monsters/kha.js
 scene/monsters/rek.js

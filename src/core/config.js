@@ -51,7 +51,7 @@ const FF = 'system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
 const ST = o => {
   const r = Object.assign({ fontFamily: FF, resolution: Math.max(2, VZ), color: '#ece6f7' }, o);
   const f = parseFloat(r.fontSize);
-  if (f && f < 10) r.fontSize = '10px';
+  if (f && f < 12) r.fontSize = '12px';
   return r;
 };
 const rnd = n => (Math.random() * n) | 0,
@@ -142,6 +142,12 @@ const LN = { p: '포식', c: '갑각', v: '공허' },
   LCN = { p: 0xff7a9a, c: 0x9fd8ff, v: 0xc98bff },
   LRS = { p: '유기물', c: '무기물', v: '공허 정수' },
   LK = ['p', 'c', 'v'],
+  // 탈피 창 미리보기 아래: 다음 단계에서 몸의 어디가 바뀌는지(skin.js skinTex0와 맞춤)
+  MPART = {
+    p: ['머리에 턱날이 돋음', '턱날이 자라고 눈이 붉게', '몸이 굵어지고 턱 완성'],
+    c: ['머리·마디에 결정 돌기', '등을 따라 결정이 번짐', '등과 배에 큰 결정'],
+    v: ['머리에 공허 핵이 열림', '마디마다 공허 빛점', '온몸에 공허 후광']
+  },
   LCOST = { p: [20, 40, 60], c: [16, 32, 48], v: [2, 4, 6] },
   LMAX = 5,
   ND = {

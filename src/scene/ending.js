@@ -21,7 +21,8 @@
         O.push(o);
         return o;
       };
-    A(this.add.rectangle(400, 180, 800, 360, 0x07040e, pt ? 0.32 : 0.9).setDepth(200));
+    this.hudVis(false);
+    A(this.add.rectangle(400, 180, 800, 360, 0x07040e, pt ? 0.32 : 0.97).setDepth(200));
     A(
       this.add
         .text(
@@ -54,13 +55,60 @@
         .setOrigin(0.5)
         .setDepth(201)
     );
-    const fin = (t, body) => {
+    const fin = (t, body, wa) => {
       O.forEach(o => o.destroy());
       this.clearSave();
       this.recCard(t, body);
+      // 밖으로: 남은 흰 빛이 기록 카드 위에서 0.25초 동안 걷힘
+      if (wa) {
+        const w = this.add.rectangle(400, 180, 800, 360, 0xfff1cc, wa).setDepth(260);
+        this.tweens.add({ targets: w, alpha: 0, duration: 250, onComplete: () => w.destroy() });
+      }
+    };
+    const bx = pt ? 622 : 530,
+      R = this.endRift(bx, A);
+    // 고르면 낮은 '웅'(1.5초) + 남는다 = 빛이 닫힘 · 밖으로 = 빛 한 점이 틈으로 끌려가 빛 기둥이 오름, 1.5초 뒤 기록 카드
+    let picked = 0;
+    const B = [],
+      pick = (stay, t, body) => {
+      if (picked) return;
+      picked = 1;
+      // 고르지 않은 쪽 단추·설명은 흐리게
+      B[stay ? 1 : 0].forEach(o => o.setAlpha(0.3));
+      VPS.sfx(stay ? 'endv' : 'endo');
+      this.tweens.killTweensOf(R);
+      const [gl, , th, sp, col] = R.list;
+      if (stay) {
+        // 빛 한 점이 먼저 닫히고(0.4초), 그 뒤 틈이 좁아지며 화면이 어두워짐
+        this.tweens.add({ targets: [sp, th], alpha: 0, duration: 400 });
+        this.tweens.add({ targets: R, alpha: 0, scaleX: 0.2, duration: 900, delay: 300, ease: 'Quad.easeIn' });
+        const dk = A(this.add.rectangle(400, 180, 800, 360, 0x000000, 0).setDepth(200.8));
+        this.tweens.add({ targets: dk, fillAlpha: 0.85, duration: 1400 });
+        this.time.delayedCall(1500, () => fin(t, body));
+      } else {
+        // 빛 한 점이 실을 따라 틈 윗끝으로 끌려가고(0.35초) → 틈에서 흰 금색 기둥이 오르고 번짐이 부풀어 → 화면이 밝아졌다 걷힘
+        this.tweens.killTweensOf(gl);
+        R.setAlpha(1);
+        sp.setAlpha(1);
+        this.tweens.chain({
+          targets: sp,
+          tweens: [
+            { x: -42, y: 250, duration: 270, ease: 'Quad.easeIn' },
+            { x: 0, y: 244, duration: 80 }
+          ]
+        });
+        this.tweens.add({ targets: col, scaleY: 1, alpha: 1, duration: 400, delay: 350, ease: 'Quad.easeOut' });
+        this.tweens.add({ targets: gl, alpha: 1, scaleX: 1.6, scaleY: 2.2, y: -432, duration: 900, delay: 350, ease: 'Quad.easeIn' });
+        const wl = A(this.add.rectangle(400, 180, 800, 360, 0xfff1cc, 0).setDepth(200.8));
+        this.tweens.add({ targets: wl, fillAlpha: 0.9, duration: 200, delay: 900 });
+        this.tweens.add({ targets: wl, fillAlpha: 0.5, duration: 400, delay: 1100 });
+        this.time.delayedCall(1500, () => fin(t, body, 0.5));
+      }
     };
     const btn = (x, lb, sub, col, fn) => {
-      A(
+      B.push([]);
+      const P = B[B.length - 1];
+      P.push(A(
         this.add
           .text(
             x,
@@ -78,23 +126,85 @@
           .setDepth(201)
           .setInteractive()
           .on('pointerdown', fn)
-      );
-      A(
+      ));
+      P.push(A(
         this.add
-          .text(x, 222, sub, ST({ fontSize: '11px', color: '#8f86a8' }))
+          .text(x, 222, sub, ST({ fontSize: '12px', color: '#a39bbd' }))
           .setOrigin(0.5)
           .setDepth(201)
-      );
+      ));
     };
     btn(pt ? 178 : 270, '공허에 남는다', '이 몸은 이미 공허의 일부다', '#a65cff', () =>
-      fin('엔딩 Ⅰ — 공허에 남다', '기생충은 빛을 등지고 어둠으로 돌아갔다 · 공허는 또 하나의 포식자를 얻었다')
+      pick(1, '엔딩 Ⅰ — 공허에 남다', '기생충은 빛을 등지고 어둠으로 돌아갔다 · 공허는 또 하나의 포식자를 얻었다')
     );
-    btn(pt ? 622 : 530, '밖으로 나간다', '아무도 모르는 바깥으로', '#e8d8ff', () =>
-      fin(
+    btn(bx, '밖으로 나간다', '아무도 모르는 바깥으로', '#e8d8ff', () =>
+      pick(
+        0,
         '엔딩 Ⅱ — 밖으로',
         '기생충은 빛 한 점을 지나 낯선 바깥으로 기어 나왔다 · 바깥은 아직 모른다, 공허가 무엇을 내보냈는지'
       )
     );
+  }
+  // 엔딩 선택: '밖으로' 단추 축 아래로 내려가는 픽셀 지그재그 틈 + 바닥의 낮은 계단식 번짐(ART-R09). 틈·번짐 묶음(컨테이너) 반환
+  endRift(bx, A) {
+    const C = A(this.add.container(bx, 0).setDepth(200.5)),
+      g = this.add.graphics(),
+      gl = this.add.graphics().setBlendMode(Phaser.BlendModes.ADD),
+      COL = [0xb08cff, 0xcbb0ff, 0xe8d8ff, 0xfff1cc]; // 위 보라 → 아래 흰 금색(4단계, 매끈한 그라데이션 없음)
+    C.add([gl, g]);
+    // 번짐: 화면 아래 가장자리에 반쯤 잠긴 타원 3겹(겹친 가운데 α ≈ .45)
+    [
+      [150, 60, 0.1, 0x6a4aa8],
+      [104, 40, 0.12, 0xb08cff],
+      [60, 22, 0.18, 0xfff1cc]
+    ].forEach(([w, h, a, c]) => gl.fillStyle(c, a).fillEllipse(0, 360, w, h));
+    let rs = 9; // 늘 같은 모양이 나오도록 고정 난수
+    const rnd = () => ((rs = (rs * 16807) % 2147483647) / 2147483647),
+      seg = (x, y, y1, w0, dir) => {
+        while (y < y1) {
+          const h = 4 + Math.floor(rnd() * 5),
+            nx = x + (2 + Math.floor(rnd() * 3)) * dir,
+            k = Math.min(3, Math.floor(((y - 238) / 122) * 4)),
+            w = w0 + (k >= 2 ? 1 : 0);
+          g.fillStyle(COL[Math.max(0, k)], 1);
+          for (let i = 0; i < h; i++) g.fillRect(Math.round(x + ((nx - x) * i) / h) - (w >> 1), y + i, w, 1);
+          x = nx;
+          y += h;
+          dir = -dir;
+          if (y1 > 300 && rnd() < 0.18 && C.br < 3) {
+            C.br++;
+            seg(x, y, y + 10 + Math.floor(rnd() * 8), 1, dir * 2);
+          }
+        }
+      };
+    C.br = 0;
+    seg(0, 244, 360, 2, 1);
+    // 가운데 빛 한 점(400,168)에서 틈 윗끝까지 1px 점선 실(4px 간격) — 같은 틈에서 나온 빛으로 읽히게
+    // 단추 설명 글(y 222)을 가로지르지 않게 설명 아래(-42, 250)로 한 번 꺾음
+    const th = this.add.graphics(),
+      sx = 400 - bx,
+      P = [
+        [sx, 168],
+        [-42, 250],
+        [0, 244]
+      ];
+    th.fillStyle(0xb08cff, 0.5);
+    for (let j = 0; j < 2; j++) {
+      const [x0, y0] = P[j],
+        [x1, y1] = P[j + 1],
+        n = Math.floor(Math.hypot(x1 - x0, y1 - y0) / 4);
+      for (let i = j ? 0 : 1; i < n; i++) th.fillRect(Math.round(x0 + ((x1 - x0) * i) / n), Math.round(y0 + ((y1 - y0) * i) / n), 1, 1);
+    }
+    // 밖으로를 고르면 실을 따라 끌려가는 빛 점(3×3), 틈에서 오르는 흰 금색 기둥(폭 12)
+    const sp = this.add.rectangle(sx, 168, 3, 3, 0xfff1cc).setAlpha(0),
+      col = this.add.rectangle(0, 360, 12, 116, 0xfff1cc, 0.85).setOrigin(0.5, 1).setScale(1, 0).setAlpha(0);
+    C.add([th, sp, col]);
+    th.setAlpha(0);
+    this.tweens.add({ targets: th, alpha: 1, duration: 900, delay: 900 });
+    C.setAlpha(0);
+    this.tweens.add({ targets: C, alpha: 1, duration: 900, delay: 300 });
+    this.tweens.add({ targets: gl, alpha: 0.8, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut', delay: 1200 });
+    return C;
   }
   // ===== v38: 엔딩 B — 진화 기록 카드 =====
   recEp() {
@@ -137,7 +247,7 @@
     );
     A(
       this.add
-        .text(40, 84, body || '', ST({ fontSize: '11px', color: '#a99fc2', wordWrap: { width: 520 } }))
+        .text(40, 84, body || '', ST({ fontSize: '12px', color: '#a99fc2', wordWrap: { width: 720 } }))
         .setDepth(D + 2)
     );
     // 최종 모습
@@ -171,7 +281,7 @@
     this.tweens.add({ targets: ring, alpha: { from: 0.3, to: 0.9 }, duration: 900, yoyo: true, repeat: -1 });
     A(
       this.add
-        .text(135, 286, '최종 모습 · Lv.' + this.plv, ST({ fontSize: '11px', color: '#c8bfe0' }))
+        .text(135, 286, '최종 모습 · Lv.' + this.plv, ST({ fontSize: '12px', color: '#c8bfe0' }))
         .setOrigin(0.5)
         .setDepth(D + 2)
     );
@@ -182,7 +292,7 @@
       dx = M.length > 1 ? Math.min(112, 440 / (M.length - 1)) : 0;
     if (!M.length)
       A(
-        this.add.text(256, 140, '탈피하지 않았다', ST({ fontSize: '12px', color: '#8f86a8' })).setDepth(D + 2)
+        this.add.text(256, 140, '탈피하지 않았다', ST({ fontSize: '12px', color: '#a39bbd' })).setDepth(D + 2)
       );
     M.forEach(([k, nm, t], i) => {
       const x = x0 + i * dx;
@@ -202,14 +312,14 @@
         ),
         n = A(
           this.add
-            .text(x, 168, nm, ST({ fontSize: '11px' }))
+            .text(x, 168, nm, ST({ fontSize: '12px' }))
             .setOrigin(0.5, 0)
             .setDepth(D + 2)
             .setAlpha(0)
         ),
         tt = A(
           this.add
-            .text(x, 184, mmss(t), ST({ fontSize: '10px', color: '#a99fc2' }))
+            .text(x, 184, mmss(t), ST({ fontSize: '12px', color: '#a99fc2' }))
             .setOrigin(0.5, 0)
             .setDepth(D + 2)
             .setAlpha(0)
@@ -232,7 +342,7 @@
       );
       A(
         this.add
-          .text(x + 234, 244, b, ST({ fontSize: '11px' }))
+          .text(x + 234, 244, b, ST({ fontSize: '12px' }))
           .setOrigin(1, 0)
           .setDepth(D + 2)
       );
@@ -332,7 +442,7 @@
                 ' · Lv.' +
                 h.lv +
                 (h.sw ? ' · 무리 ' + h.sw : ''),
-              ST({ fontSize: '10px', color: i == 0 ? '#ffffff' : '#c8bfe0', lineSpacing: 0 })
+              ST({ fontSize: '12px', color: i == 0 ? '#ffffff' : '#c8bfe0', lineSpacing: 0 })
             )
             .setDepth(D + 6)
         );

@@ -107,7 +107,7 @@
       g.fillStyle(0xa65cff, 0.18 + 0.12 * pu).fillCircle(110, 270, 20);
       if (!this.jhT)
         this.jhT = this.add
-          .text(110, 203, '왼쪽을 누르고 끌면 이동', ST({ fontSize: '10px', color: '#c8b8ee' }))
+          .text(110, 203, '왼쪽을 누르고 끌면 이동', ST({ fontSize: '12px', color: '#c8b8ee' }))
           .setOrigin(0.5)
           .setDepth(61);
       this.jhT.setAlpha(0.55 + 0.3 * pu);
@@ -230,7 +230,7 @@
           .text(
             400,
             150,
-            '탈피 재료가 모였다! (적 없을 때 탈피 버튼' + (this.sys.game.device.input.touch ? ')' : ' F)'),
+            '탈피 재료가 모였다! (적 없을 때 탈피 버튼' + ({ touch: ')', pad: ' RB)', kb: ' F)' }[this.inMode()]),
             ST({
               fontSize: '14px',
               align: 'center',
@@ -266,7 +266,7 @@
         );
         if (!this.hvT)
           this.hvT = this.add
-            .text(0, 0, '둥지', ST({ fontSize: '11px', color: '#7be0a8', fontStyle: 'bold' }))
+            .text(0, 0, '둥지', ST({ fontSize: '12px', color: '#7be0a8', fontStyle: 'bold' }))
             .setOrigin(0.5)
             .setDepth(61);
         this.hvT
@@ -276,7 +276,7 @@
       }
     } else if (this.hvT) this.hvT.setVisible(false);
     if (this.exT > 0)
-      g.lineStyle(4, 0xff9ac0, 0.95)
+      g.lineStyle(4, 0xffd27a, 0.95)
         .beginPath()
         .arc(400, 180, 34, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, this.exT), false)
         .strokePath();
@@ -302,7 +302,7 @@
       );
       if (!this.exTx)
         this.exTx = this.add
-          .text(0, 0, '출구', ST({ fontSize: '11px', color: '#ff9ac0', fontStyle: 'bold' }))
+          .text(0, 0, '출구', ST({ fontSize: '12px', color: '#ffd27a', fontStyle: 'bold' }))
           .setOrigin(0.5)
           .setDepth(61);
       this.exTx
@@ -315,7 +315,7 @@
         m === this.cur
           ? 0xece6f7
           : m === this.lv.exit && (m.seen || this.exR)
-            ? 0xe0457b
+            ? 0xe0a84a
             : m.seen
               ? 0xa65cff
               : 0x3a2f57;
@@ -429,7 +429,7 @@
         if (!this.rgT)
           this.rgT = LK.map((k, i) =>
             this.add
-              .text(684 + i * 40, 150, LN[k][0], ST({ fontSize: '11px', fontStyle: 'bold', color: LCS[k] }))
+              .text(684 + i * 40, 150, LN[k][0], ST({ fontSize: '12px', fontStyle: 'bold', color: LCS[k] }))
               .setOrigin(0.5)
               .setDepth(61)
           );
@@ -457,8 +457,8 @@
             .text(
               724,
               180,
-              this.sys.game.device.input.touch ? '눌러서 진화 나무' : 'T: 진화 나무',
-              ST({ fontSize: '9px', color: '#a99fc2' })
+              { touch: '눌러서 진화 나무', pad: 'BACK: 진화 나무', kb: 'T: 진화 나무' }[this.inMode()],
+              ST({ fontSize: '12px', color: '#a99fc2' })
             )
             .setOrigin(0.5)
             .setDepth(61);
