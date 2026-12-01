@@ -143,7 +143,7 @@ const VPPAD = (() => {
           const n = R ? (i < 0 ? 0 : (i + 1) % 3) : i < 0 ? 2 : (i + 2) % 3;
           s.moltTap(24 + n * 254 + 100, 200);
         } else if (jd(0)) s.moltDone();
-        else if (jd(1)) s.moltClose();
+        else if (jd(1)) M.cf ? s.moltAskX() : s.moltClose();
       } else if (s.rsO) {
         if (jd(0)) tap('Enter');
         else if (jd(1)) {
