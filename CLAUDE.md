@@ -45,5 +45,6 @@
 - 공용 문서(DEVLOG)에 적을 때는 절 제목에 역할 표시(`[구현]` · `[아트팀]` · `[PM]`).
 
 ## 검토·보조 에이전트 (`.claude/agents/`, 코드는 고치지 않음)
-- `eco-reviewer` 생태·몰입 · `qa-runner` 회귀 시험 · `sprite-artist` 그림 시안 · `palette-auditor` 색·밝기 · `pixel-craft-reviewer` 픽셀 기본기 · `readability-reviewer` 폰 가독성 · `doc-economy-reviewer` 문서·인수인계 경제성 · `code-structure-reviewer` 코드 구조(정리 전에).
+- `eco-reviewer` 생태·몰입 · `qa-runner` 회귀 시험 · `sprite-artist` 그림 시안 · `palette-auditor` 색·밝기 · `pixel-craft-reviewer` 픽셀 기본기 · `readability-reviewer` 폰 가독성 · `doc-economy-reviewer` 문서 경제성 · `code-structure-reviewer` 코드 구조 · `doc-fidelity-reviewer` 문서 내용 보존(정리 PR 머지 전 반드시).
+- **에이전트를 부르기 전에 `docs/AGENT_USE.md`**(언제 쓰고 말지, 부르는 법, 정리 작업의 에이전트 순서).
 - 화면·UX 비평은 Design 플러그인(없으면 검토 에이전트). 개발자의 새 피드백은 해당 에이전트 기준표에 추가한다.
