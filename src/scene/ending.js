@@ -1,4 +1,5 @@
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 엔딩(최종 보스 처치 후 선택·연출)
   ending(sub, pt) {
     this.over = true;
     this.pl.setVelocity(0, 0);

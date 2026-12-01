@@ -1,4 +1,5 @@
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 몬스터 레벨 정하기(방 깊이·구역 기준)
   lvl(e) {
     if (e.mh != null) return;
     if (e.lv == null) {

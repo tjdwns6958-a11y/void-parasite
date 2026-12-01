@@ -1,4 +1,5 @@
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 포자 풀숲 잎 흔들림·숨음 표시
   bushU(dt, inB) {
     if (!this.bl || !this.bl.length) return;
     const t = this.time.now / 1000,

@@ -1,4 +1,5 @@
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 먹이 섭취 기본 처리(에너지·재료·흩어지는 조각)
   v136Consume0(f) {
     const d = f.hv || C.F[f.t],
       x = f.spr.x,

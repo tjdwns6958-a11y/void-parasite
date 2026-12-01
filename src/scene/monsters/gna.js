@@ -1,4 +1,5 @@
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 제르사이 유생 AI: 결정 갉기·숨기·웅크리기(상태 m.st)
   gnaAI(m, dt, p) {
     const G = C.G,
       now = this.time.now,

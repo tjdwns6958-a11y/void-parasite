@@ -1,4 +1,5 @@
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 공허체 AI: 맴돌다 내리꽂기
   vdlAI(m, dt, p) {
     const V = C.V,
       now = this.time.now,

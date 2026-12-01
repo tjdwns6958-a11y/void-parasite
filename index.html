@@ -3530,6 +3530,7 @@ function gen(z = 1) {
 }
 class G extends Phaser.Scene {
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 장면 키 'G'
   constructor() {
     super('G');
   }
@@ -5549,6 +5550,7 @@ class G extends Phaser.Scene {
     return this.textures.exists(k) ? k : b;
   }
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 먹이 섭취 기본 처리(에너지·재료·흩어지는 조각)
   v136Consume0(f) {
     const d = f.hv || C.F[f.t],
       x = f.spr.x,
@@ -7661,6 +7663,7 @@ class G extends Phaser.Scene {
     this.tweens.add({ targets: t, y: y - 48, alpha: 0, duration: 1000, onComplete: () => t.destroy() });
   }
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 몬스터 레벨 정하기(방 깊이·구역 기준)
   lvl(e) {
     if (e.mh != null) return;
     if (e.lv == null) {
@@ -10583,6 +10586,7 @@ class G extends Phaser.Scene {
     }
   }
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // HUD 그리기(체력·에너지·재료·레벨)
   hud() {
     const g = this.gfx;
     g.clear();
@@ -11352,6 +11356,7 @@ class G extends Phaser.Scene {
     this.input.keyboard.on('keydown', this.dxK);
   }
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 엔딩(최종 보스 처치 후 선택·연출)
   ending(sub, pt) {
     this.over = true;
     this.pl.setVelocity(0, 0);
@@ -11712,6 +11717,7 @@ class G extends Phaser.Scene {
     this.tweens.add({ targets: et, scale: { from: 1.25, to: 1 }, duration: 700, ease: 'Back.out' });
   }
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 땅울음 먹기 기본 처리
   ecoRekEat0(m, q) {
     q.on = 0;
     if (q.spr) {
@@ -11768,7 +11774,7 @@ class G extends Phaser.Scene {
       });
     }
   }
-  // ===== v126 모션: 아래 세 메서드가 위의 같은 이름 메서드를 덮어씀 =====
+  // ===== v126 모션: 먹이 움직임(flee) — 작은 먹이(s)는 애벌레처럼 접었다 펴며 전진, 큰 먹이(l, 개구리)는 앉았다 웅크려 뜀 =====
   flee(f, dt, p) {
     const th = this.threat(f.x, f.y, 200) || p,
       dx = f.x - th.x,
@@ -13145,6 +13151,7 @@ class G extends Phaser.Scene {
     }
   }
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 포자 풀숲 잎 흔들림·숨음 표시
   bushU(dt, inB) {
     if (!this.bl || !this.bl.length) return;
     const t = this.time.now / 1000,
@@ -14768,6 +14775,7 @@ class G extends Phaser.Scene {
     }
   }
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 매 프레임 지금 방 몬스터마다 this[m.k+'AI'] 호출(낫그늘은 khaAI2), 겹침 밀어내기
   foe(dt, p) {
     const now = this.time.now;
     for (const m of this.cur.en)
@@ -14887,7 +14895,7 @@ class G extends Phaser.Scene {
       }
     }
   }
-  // 낫그늘 AI: 배회·매복·숨기·사냥·추격·도약·후퇴(m.st)
+  // 낫그늘 AI(v140 전갈식): 숨기·매복·집게·독침·먹이 사냥·쫓기·위협·후퇴 (상태 m.st)
   khaAI2(m, dt, p) {
     const E = C.E,
       s = m.spr,
@@ -15532,6 +15540,7 @@ class G extends Phaser.Scene {
       .setPosition(m.x + (m.ox || 0), m.y + (m.oy || 0) + (m.bob || 0));
   }
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 땅울음 AI: 땅속 이동·진동 추적·솟구쳐 물기(상태 m.st)
   rekAI(m, dt, p) {
     const R = C.R,
       now = this.time.now,
@@ -15829,6 +15838,7 @@ class G extends Phaser.Scene {
     }
   }
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 제르사이 유생 AI: 결정 갉기·숨기·웅크리기(상태 m.st)
   gnaAI(m, dt, p) {
     const G = C.G,
       now = this.time.now,
@@ -16228,6 +16238,7 @@ class G extends Phaser.Scene {
     }
   }
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 공허체 AI: 맴돌다 내리꽂기
   vdlAI(m, dt, p) {
     const V = C.V,
       now = this.time.now,
@@ -16297,6 +16308,7 @@ class G extends Phaser.Scene {
       .setScale(1.3 * (1 + Math.sin(now / 45 + m.x * 0.1) * 0.25), 1.3);
   }
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 적 투사체 쏘기
   eshot(x, y, a, o) {
     const im = this.add
       .image(x, y, o.tx)
@@ -17156,6 +17168,7 @@ class G extends Phaser.Scene {
     });
   }
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 최종 보스 시작(swStart로)
   bossStart() {
     return this.swStart();
   }

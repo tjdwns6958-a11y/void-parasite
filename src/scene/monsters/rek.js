@@ -1,4 +1,5 @@
 // [G 클래스 메서드] 빌드할 때 class G extends Phaser.Scene { … } 안에 이어 붙는다. 메서드 하나 = 한 곳.
+  // 땅울음 AI: 땅속 이동·진동 추적·솟구쳐 물기(상태 m.st)
   rekAI(m, dt, p) {
     const R = C.R,
       now = this.time.now,
