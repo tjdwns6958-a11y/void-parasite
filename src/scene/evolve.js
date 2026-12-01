@@ -26,17 +26,16 @@
       this.plv++;
       this.recalc();
       this.en = Math.min(this.emax, this.en + 30);
+      // 화면 위·옆 끝에서도 잘리지 않게: 시작 높이 56 이상, 가로는 화면 안쪽 8px 안
       const p = this.pl,
+        y0 = Math.max(p.y - 40, 56),
         t = this.add
-          .text(
-            p.x,
-            p.y - 40,
-            '레벨 업! Lv.' + this.plv,
-            ST({ fontSize: '16px', color: '#ffe066', fontStyle: 'bold' })
-          )
+          .text(p.x, y0, '레벨 업! Lv.' + this.plv, ST({ fontSize: '16px', color: '#ffe066', fontStyle: 'bold' }))
           .setOrigin(0.5)
           .setDepth(70);
-      this.tweens.add({ targets: t, y: p.y - 80, alpha: 0, duration: 1500, onComplete: () => t.destroy() });
+      t.x = Phaser.Math.Clamp(p.x, 8 + t.width / 2, 792 - t.width / 2);
+      this.flBusy(1500, t.x, y0);
+      this.tweens.add({ targets: t, y: y0 - 40, alpha: 0, duration: 1500, onComplete: () => t.destroy() });
       const r = this.add
         .circle(p.x, p.y, 30, 0xffe066, 0)
         .setStrokeStyle(2, 0xffe066, 0.9)
@@ -220,11 +219,11 @@
           col = lk ? '#a99fc2' : sel ? '#ffe066' : '#ece6f7';
         } else {
           head = '잠김 · ' + (t + 1) + '단계 · ' + nm;
-          col = '#6b6280';
+          col = '#958cb2';
         }
         tx.setText(t == L[k] ? head + '\n' + ds : head)
           .setColor(col)
-          .setFontSize(11)
+          .setFontSize(12)
           .setLineSpacing(2)
           .setY(yy);
         if (t == L[k] && !lk) {
@@ -646,7 +645,7 @@
             {
               fontSize: '9px',
               fontStyle: own ? 'bold' : 'normal',
-              color: own ? LCS[k] : nx ? '#c9c0de' : '#8a7fa8'
+              color: own ? LCS[k] : nx ? '#c9c0de' : '#a39bbd'
             },
             0,
             0.5
@@ -655,7 +654,7 @@
           T(x, y + H / 2 + 7, ND[k][j][0], {
             fontSize: '9px',
             fontStyle: own ? 'bold' : 'normal',
-            color: own ? LCS[k] : nx ? '#c9c0de' : '#8a7fa8'
+            color: own ? LCS[k] : nx ? '#c9c0de' : '#a39bbd'
           });
       }
     }
@@ -703,7 +702,7 @@
         0,
         0.5
       );
-    } else T(400, 336, '칸을 누르면 설명', { fontSize: '9px', color: '#8a7fa8' });
+    } else T(400, 336, '칸을 누르면 설명', { fontSize: '9px', color: '#a39bbd' });
   }
   // 진화 나무 터치 처리
   treeTap(x, y) {

@@ -882,31 +882,42 @@
     this.saveG();
     const ov = this.add.rectangle(400, 180, 800, 360, 0x05030a, 1).setDepth(150);
     this.tweens.add({ targets: ov, alpha: 0, duration: 1000, onComplete: () => ov.destroy() });
+    // 구역 소개: 화면 위쪽 띠(y 102~173, 가운데 플레이어를 가리지 않음)에 2.4초. 떠 있는 동안 생태 관찰 줄·시작 안내는 숨기고 새 관찰은 미룸
+    if (this.hint) {
+      this.hint.destroy();
+      this.hint = null;
+    }
+    if (this.bHint) {
+      this.tweens.killTweensOf(this.bHint);
+      this.bHint.destroy();
+      this.bHint = null;
+    }
+    this.znT = this.time.now + 2400;
     const t1 = this.add
-        .text(
-          400,
-          138,
-          this.zi + '구역 — 심연 산호초',
-          ST({ fontSize: '24px', fontStyle: 'bold', color: '#e8d0ff' })
-        )
+        .text(400, 118, this.zi + '구역 — 심연 산호초', ST({ fontSize: '18px', fontStyle: 'bold', color: '#e8d0ff' }))
         .setOrigin(0.5)
         .setDepth(151),
       t2 = this.add
         .text(
           400,
-          174,
+          133,
           '공허 산호 숲과 심연의 감시탑 · 몬스터가 한층 강하다 · 체력 +30' +
             (this.zi == 2 ? '\n변이 한계가 3번 → 5번으로 늘었다' : ''),
-          ST({ fontSize: '13px', color: '#b8aed2' })
+          ST({ fontSize: '12px', color: '#c9c0de', align: 'center', lineSpacing: 2 })
         )
-        .setOrigin(0.5)
+        .setOrigin(0.5, 0)
         .setDepth(151);
+    const bd = this.add
+      .rectangle(400, 102, 560, t2.y + t2.height + 6 - 102, 0x05030a, 0.6)
+      .setOrigin(0.5, 0)
+      .setDepth(150.5);
     this.tweens.add({
-      targets: [t1, t2],
+      targets: [bd, t1, t2],
       alpha: 0,
-      delay: 2800,
-      duration: 700,
+      delay: 1800,
+      duration: 600,
       onComplete: () => {
+        bd.destroy();
         t1.destroy();
         t2.destroy();
       }
@@ -1392,7 +1403,8 @@
     this.over = true;
     this.pl.setVelocity(0, 0);
     this.pl.anims.stop();
-    this.add.rectangle(400, 180, 800, 360, 0x120e1a, 0.82).setDepth(200);
+    this.hudVis(false);
+    this.add.rectangle(400, 180, 800, 360, 0x120e1a, 0.97).setDepth(200);
     this.add
       .text(400, 120, a, ST({ fontSize: '32px', fontStyle: 'bold' }))
       .setOrigin(0.5)
@@ -1420,7 +1432,7 @@
       .on('pointerdown', () => this.scene.restart());
     if (tip)
       this.add
-        .text(400, 300, tip, ST({ fontSize: '12px', color: '#8f86a8' }))
+        .text(400, 300, tip, ST({ fontSize: '12px', color: '#a39bbd' }))
         .setOrigin(0.5)
         .setDepth(201);
   }

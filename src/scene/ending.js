@@ -21,7 +21,8 @@
         O.push(o);
         return o;
       };
-    A(this.add.rectangle(400, 180, 800, 360, 0x07040e, pt ? 0.32 : 0.9).setDepth(200));
+    this.hudVis(false);
+    A(this.add.rectangle(400, 180, 800, 360, 0x07040e, pt ? 0.32 : 0.97).setDepth(200));
     A(
       this.add
         .text(
@@ -81,7 +82,7 @@
       );
       A(
         this.add
-          .text(x, 222, sub, ST({ fontSize: '11px', color: '#8f86a8' }))
+          .text(x, 222, sub, ST({ fontSize: '11px', color: '#a39bbd' }))
           .setOrigin(0.5)
           .setDepth(201)
       );
@@ -182,7 +183,7 @@
       dx = M.length > 1 ? Math.min(112, 440 / (M.length - 1)) : 0;
     if (!M.length)
       A(
-        this.add.text(256, 140, '탈피하지 않았다', ST({ fontSize: '12px', color: '#8f86a8' })).setDepth(D + 2)
+        this.add.text(256, 140, '탈피하지 않았다', ST({ fontSize: '12px', color: '#a39bbd' })).setDepth(D + 2)
       );
     M.forEach(([k, nm, t], i) => {
       const x = x0 + i * dx;

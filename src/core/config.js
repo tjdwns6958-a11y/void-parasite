@@ -51,7 +51,7 @@ const FF = 'system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
 const ST = o => {
   const r = Object.assign({ fontFamily: FF, resolution: Math.max(2, VZ), color: '#ece6f7' }, o);
   const f = parseFloat(r.fontSize);
-  if (f && f < 10) r.fontSize = '10px';
+  if (f && f < 12) r.fontSize = '12px';
   return r;
 };
 const rnd = n => (Math.random() * n) | 0,

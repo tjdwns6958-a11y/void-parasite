@@ -139,7 +139,7 @@
             x + 48,
             y + 18,
             on ? ECO[k].n : '???',
-            ST({ fontSize: '12px', fontStyle: 'bold', color: on ? '#ece6f7' : '#6f6590' })
+            ST({ fontSize: '12px', fontStyle: 'bold', color: on ? '#ece6f7' : '#958cb2' })
           )
           .setOrigin(0, 0.5)
           .setDepth(D + 1)
@@ -151,7 +151,7 @@
             x + 48,
             y + 36,
             on ? (kc ? '처치 ' + kc : ECO[k].v ? ECO[k].v : '만남') : '만나지 못함',
-            ST({ fontSize: '10px', color: on ? '#ffb0c8' : '#6f6590' })
+            ST({ fontSize: '10px', color: on ? '#ffb0c8' : '#958cb2' })
           )
           .setOrigin(0, 0.5)
           .setDepth(D + 1)
@@ -164,7 +164,7 @@
             on ? DS[k] : '아직 모른다',
             ST({
               fontSize: '10px',
-              color: on ? '#c8bfe0' : '#6f6590',
+              color: on ? '#c8bfe0' : '#958cb2',
               wordWrap: { width: 130, useAdvancedWrap: true },
               lineSpacing: 2
             })
@@ -196,7 +196,7 @@
             rx + 4,
             y,
             on ? ECO[p].n + '  →  ' + ECO[q].n + (ECO[q].v ? ' (' + ECO[q].v + ')' : '') : '???  →  ???',
-            ST({ fontSize: '10px', color: on ? '#d8f5e6' : '#5e5478' })
+            ST({ fontSize: '10px', color: on ? '#d8f5e6' : '#958cb2' })
           )
           .setOrigin(0, 0.5)
           .setDepth(D + 1)

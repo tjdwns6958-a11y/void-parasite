@@ -28,6 +28,8 @@
       .text(x, y - 10, s, ST({ fontSize: '12px', color: '#7be0a8' }))
       .setOrigin(0.5)
       .setDepth(70);
+    tx.x = Phaser.Math.Clamp(x, 8 + tx.width / 2, 792 - tx.width / 2);
+    this.flBusy(900, x, y);
     this.tweens.add({ targets: tx, y: y - 40, alpha: 0, duration: 900, onComplete: () => tx.destroy() });
   }
   // 독 웅덩이 피해 연출(몸 붉게·화면 흔들림·-0.6)
@@ -237,6 +239,8 @@
       )
       .setOrigin(0.5)
       .setDepth(70);
+    tx.x = Phaser.Math.Clamp(x, 8 + tx.width / 2, 792 - tx.width / 2);
+    this.flBusy(900, x, y);
     this.tweens.add({ targets: tx, y: y - 40, alpha: 0, duration: 900, onComplete: () => tx.destroy() });
   }
   // 물기 공격(계통별 범위·피해, 몬스터·보스·거품 판정)
@@ -506,6 +510,8 @@
       .text(x, y - 30, t, ST({ fontSize: '13px', color: '#ffb070', fontStyle: 'bold' }))
       .setOrigin(0.5)
       .setDepth(70);
+    o.x = Phaser.Math.Clamp(x, 8 + o.width / 2, 792 - o.width / 2);
+    this.flBusy(1100, x, y - 30);
     this.tweens.add({ targets: o, y: y - 60, alpha: 0, duration: 1100, onComplete: () => o.destroy() });
   }
   // 방 안 먹이 다시 자라기
@@ -674,6 +680,10 @@
   // ----- 계통 능력 -----
   dtx(x, y, t, c) {
     if (x == 400 && y < 90) {
+      if (this.znT > this.time.now) {
+        this.time.delayedCall(this.znT - this.time.now + 100, () => this.dtx(x, y, t, c));
+        return;
+      }
       if (this.hint) {
         this.tweens.killTweensOf(this.hint);
         this.hint.destroy();
@@ -718,6 +728,8 @@
       .text(x, y, t, ST({ fontSize: '12px', color: c, fontStyle: 'bold' }))
       .setOrigin(0.5)
       .setDepth(70);
+    tx.x = Phaser.Math.Clamp(x, 8 + tx.width / 2, 792 - tx.width / 2);
+    this.flBusy(700, x, y);
     this.tweens.add({ targets: tx, y: y - 24, alpha: 0, duration: 700, onComplete: () => tx.destroy() });
   }
   // 몬스터에게 피해(배율·흰 번쩍임·처치 확인)
@@ -1238,7 +1250,7 @@
     this.skT
       .setText(rd ? MBQ[k].s.replace(' ', '\n') : Math.ceil(cd) + '')
       .setColor(rd ? '#12091f' : '#ece6f7')
-      .setFontSize(rd ? '10px' : '14px');
+      .setFontSize(rd ? '12px' : '14px');
   }
   // ===== v87: 회피는 회색 작은 'miss'만 (완벽 회피 대사·번쩍임·느려짐 없음, 재사용 절반 회복만 조용히 남김) =====
   dshDodge(src) {

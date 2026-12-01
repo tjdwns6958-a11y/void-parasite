@@ -103,7 +103,7 @@
       784,
       16,
       O.st ? '건너뛰기 ▸▸' : '✕',
-      { color: '#c9c0de', backgroundColor: '#241c38', padding: { x: 8, y: 4 } },
+      { color: '#c9c0de', backgroundColor: '#241c38', padding: { x: 10, y: 7 } },
       1,
       0
     );
@@ -293,7 +293,7 @@
           const on = i == L[k];
           c.r.setFillStyle(i == 0 ? (on ? 0x8a80a8 : 0x2a2342) : LCN[k], i == 0 ? 1 : i <= L[k] ? 1 : 0.18);
           c.r.setStrokeStyle(on ? 2 : 1, on ? 0xffffff : 0x4a3f6a, 1);
-          c.t.setColor((i <= L[k] && i > 0) || on ? '#12091f' : '#8f86a8');
+          c.t.setColor((i <= L[k] && i > 0) || on ? '#12091f' : '#a39bbd');
         });
       lvT.setText('Lv.' + L.lv);
       W.forEach(o => o.destroy());
@@ -394,7 +394,7 @@
     }
     A(
       this.add
-        .text(400, 246, '보스 선택', ST({ fontSize: '12px', color: '#8f86a8', fontStyle: 'bold' }))
+        .text(400, 246, '보스 선택', ST({ fontSize: '12px', color: '#a39bbd', fontStyle: 'bold' }))
         .setOrigin(0.5)
         .setDepth(dep + 0.2)
     );
@@ -749,11 +749,12 @@
       .setOrigin(1, 0)
       .setDepth(dp)
       .setInteractive();
+    this.tapPad(b);
     b.on('pointerup', () => {
       const was = vpFS.on();
       if (vpFS.toggle()) {
         setTimeout(() => {
-          if (b.scene) b.setText(vpFS.on() ? '전체 화면 끄기' : '⛶ 전체 화면');
+          if (b.scene) this.tapPad(b.setText(vpFS.on() ? '전체 화면 끄기' : '⛶ 전체 화면'));
         }, 400);
         if (!was)
           setTimeout(() => {
@@ -880,7 +881,7 @@
       t = T[id] = this.add.text(0, 0, '', ST(Object.assign({ fontSize: '11px' }, o))).setDepth(61);
     } else {
       if (o.color && t.style.color !== o.color) t.setColor(o.color);
-      const fs = o.fontSize || '11px';
+      const fs = ST({ fontSize: o.fontSize || '11px' }).fontSize;
       if (t.style.fontSize !== fs) t.setFontSize(fs);
       const st = o.fontStyle || '';
       if (t.style.fontStyle !== st) t.setFontStyle(st);
@@ -1061,11 +1062,11 @@
       };
     const add = (x, y, w, h, t) => {
       const z = this.add
-        .zone(x, y, Math.max(26, w), Math.max(26, h))
+        .zone(x, y, Math.max(26, w), Math.max(40, h))
         .setDepth(dep)
         .setInteractive({ useHandCursor: true });
       O.D.push(z);
-      const ty = y - Math.max(26, h) / 2 - 2;
+      const ty = y - Math.max(40, h) / 2 - 2;
       z.on('pointerover', () => show(t, x, ty));
       z.on('pointerout', hide);
       z.on('pointerdown', () => show(t, x, ty));
@@ -1239,6 +1240,7 @@
           .setDepth(D + 2)
           .setInteractive({ useHandCursor: true })
       );
+      this.tapPad(b);
       b.on('pointerover', () => b.setScale(1.05));
       b.on('pointerout', () => b.setScale(1));
       b.on('pointerdown', () => {
@@ -1278,7 +1280,7 @@
             400,
             275,
             '지난 판 Lv.' + sv.plv + ' · ' + (sv.zi >= 3 ? '보스 앞' : sv.zi + '구역'),
-            ST({ fontSize: '10px', color: '#8f84aa' })
+            ST({ fontSize: '10px', color: '#a39bbd' })
           )
           .setOrigin(0.5)
           .setDepth(D + 1)
@@ -1325,7 +1327,7 @@
               Math.floor(best / 60) +
               ':' +
               String(best % 60).padStart(2, '0'),
-            ST({ fontSize: '10px', color: '#7d7299' })
+            ST({ fontSize: '10px', color: '#a39bbd' })
           )
           .setOrigin(0, 0.5)
           .setDepth(D + 1)
@@ -1333,7 +1335,7 @@
     }
     A(
       this.add
-        .text(784, 342, window.VP_VER || '', ST({ fontSize: '10px', color: '#5e5478' }))
+        .text(784, 342, window.VP_VER || '', ST({ fontSize: '10px', color: '#958cb2' }))
         .setOrigin(1, 0.5)
         .setDepth(D + 1)
     );
@@ -1359,6 +1361,15 @@
     this.physics.resume();
     this.t0 = this.time.now;
   }
+  // 버튼 모양은 그대로 두고 누르는 범위만 최소 h×w px로 넓힘(터치 40px 기준)
+  tapPad(o, h = 40, w = 0) {
+    if (!o || !o.input) return o;
+    const W = Math.max(o.width, w),
+      H = Math.max(o.height, h);
+    o.input.hitArea.setTo((o.width - W) / 2, (o.height - H) / 2, W, H);
+    o.input.customHitArea = true;
+    return o;
+  }
   // 설정 창
   setOpen() {
     if (this.setO) return;
@@ -1371,11 +1382,13 @@
       ST2 = VPS.ST;
     A(this.add.rectangle(400, 180, 800, 360, 0x05030a, 0.7).setDepth(D).setInteractive());
     const g = A(this.add.graphics().setDepth(D + 0.1));
-    g.fillStyle(0x16102a, 0.98).fillRoundedRect(180, 18, 440, 326, 14);
-    g.lineStyle(2, 0x7a5ab4, 1).strokeRoundedRect(180, 18, 440, 326, 14);
+    g.fillStyle(0x16102a, 0.98).fillRoundedRect(180, 6, 440, 348, 14);
+    g.lineStyle(2, 0x7a5ab4, 1).strokeRoundedRect(180, 6, 440, 348, 14);
+    // 줄 간격 40px: 버튼마다 누르는 범위 40px가 위아래 줄과 겹치지 않게
+    const Y = [66, 106, 146, 186, 226, 266, 306];
     A(
       this.add
-        .text(400, 42, '설정', ST({ fontSize: '20px', fontStyle: 'bold' }))
+        .text(400, 30, '설정', ST({ fontSize: '20px', fontStyle: 'bold' }))
         .setOrigin(0.5)
         .setDepth(D + 1)
     );
@@ -1398,7 +1411,7 @@
               fontStyle: 'bold',
               color: on ? '#12091f' : '#cfc5e8',
               backgroundColor: on ? '#a65cff' : '#2a2342',
-              padding: { x: 10, y: 5 },
+              padding: { x: 10, y: 7 },
               fixedWidth: w || 0,
               align: 'center'
             })
@@ -1407,6 +1420,7 @@
           .setDepth(D + 2)
           .setInteractive({ useHandCursor: true })
       );
+      this.tapPad(b, 40, w == 22 ? 40 : 0);
       b.on('pointerdown', () => {
         fn();
         VPS.sfx('ui');
@@ -1425,7 +1439,7 @@
       g.fillStyle(0xa65cff, 1).fillRoundedRect(x0, y - 5, Math.max(10, w * v), 10, 5);
       const z = A(
         this.add
-          .zone(x0 + w / 2, y, w + 16, 28)
+          .zone(x0 + w / 2, y, w + 16, 40)
           .setDepth(D + 2)
           .setInteractive()
       );
@@ -1469,19 +1483,19 @@
       );
       A(
         this.add
-          .text(x0 + w + 52, y, Math.round(v * 100) + '%', ST({ fontSize: '11px', color: '#a99fc2' }))
+          .text(x0 + w + 52, y, Math.round(v * 100) + '%', ST({ fontSize: '12px', color: '#a99fc2' }))
           .setOrigin(0, 0.5)
           .setDepth(D + 1)
       );
     };
-    lab(74, '배경음');
-    bar(74, 'm');
-    lab(102, '효과음');
-    bar(102, 's');
-    lab(132, '소리');
+    lab(Y[0], '배경음');
+    bar(Y[0], 'm');
+    lab(Y[1], '효과음');
+    bar(Y[1], 's');
+    lab(Y[2], '소리');
     pill(
       360,
-      132,
+      Y[2],
       '켬',
       !ST2.mute,
       () => {
@@ -1493,7 +1507,7 @@
     );
     pill(
       432,
-      132,
+      Y[2],
       '끔',
       !!ST2.mute,
       () => {
@@ -1503,7 +1517,7 @@
       },
       60
     );
-    lab(160, '화면 흔들림');
+    lab(Y[3], '화면 흔들림');
     const sk = ST2.shk || 0;
     [
       ['켬', 0],
@@ -1512,7 +1526,7 @@
     ].forEach(([t, v], i) =>
       pill(
         360 + i * 72,
-        160,
+        Y[3],
         t,
         sk == v,
         () => {
@@ -1526,14 +1540,14 @@
     try {
       q = localStorage.getItem('vp_q') || 'auto';
     } catch (e) {}
-    lab(188, '화질');
+    lab(Y[4], '화질');
     [
       ['선명하게', 'auto'],
       ['가볍게', 'lo']
     ].forEach(([t, v], i) =>
       pill(
         372 + i * 96,
-        188,
+        Y[4],
         t,
         q == v,
         () => {
@@ -1544,11 +1558,11 @@
         84
       )
     );
-    lab(216, '진동');
+    lab(Y[5], '진동');
     const vb = ST2.vib !== 0;
     pill(
       360,
-      216,
+      Y[5],
       '켬',
       vb,
       () => {
@@ -1560,7 +1574,7 @@
     );
     pill(
       432,
-      216,
+      Y[5],
       '끔',
       !vb,
       () => {
@@ -1569,10 +1583,10 @@
       },
       60
     );
-    lab(244, '난이도');
+    lab(Y[6], '난이도');
     pill(
       360,
-      244,
+      Y[6],
       '보통',
       !ST2.easy,
       () => {
@@ -1584,7 +1598,7 @@
     );
     pill(
       432,
-      244,
+      Y[6],
       '쉬움',
       !!ST2.easy,
       () => {
@@ -1596,7 +1610,7 @@
     );
     A(
       this.add
-        .text(472, 244, '받는 피해 60%', ST({ fontSize: '10px', color: '#a99fc2' }))
+        .text(474, Y[6], '받는 피해 60%', ST({ fontSize: '12px', color: '#a99fc2' }))
         .setOrigin(0, 0.5)
         .setDepth(D + 1)
     );
@@ -1604,11 +1618,11 @@
       this.add
         .text(
           400,
-          324,
+          338,
           '공허 기생충 ' +
             (window.VP_VER || '') +
             ' · 비상업 연습 작품 · 엔진 Phaser 3 (MIT) · 게임패드 지원',
-          ST({ fontSize: '10px', color: '#6f6590' })
+          ST({ fontSize: '10px', color: '#958cb2' })
         )
         .setOrigin(0.5)
         .setDepth(D + 1)
@@ -1617,7 +1631,7 @@
       this.add
         .text(
           560,
-          188,
+          Y[4],
           q == (window.__vpQ0 || 'auto') ? '' : '다시 켜면 적용',
           ST({ fontSize: '9px', color: '#ffd27a' })
         )
@@ -1627,21 +1641,22 @@
     const cb = A(
       this.add
         .text(
-          400,
-          288,
-          '닫기',
+          574,
+          30,
+          '닫기 ✕',
           ST({
-            fontSize: '14px',
+            fontSize: '13px',
             fontStyle: 'bold',
-            color: '#12091f',
-            backgroundColor: '#a65cff',
-            padding: { x: 26, y: 7 }
+            color: '#ece6f7',
+            backgroundColor: '#3a2f57',
+            padding: { x: 12, y: 7 }
           })
         )
         .setOrigin(0.5)
         .setDepth(D + 2)
         .setInteractive({ useHandCursor: true })
     );
+    this.tapPad(cb, 40, 40);
     cb.on('pointerdown', () => {
       VPS.sfx('ui');
       this.time.delayedCall(10, () => this.setClose());
@@ -1704,7 +1719,7 @@
       g.fillStyle(i % 2 ? 0x1d1633 : 0x221a3c, 1).fillRoundedRect(130, y - 11, 540, 22, 5);
       A(
         this.add
-          .text(142, y, d.getMonth() + 1 + '/' + d.getDate(), ST({ fontSize: '10px', color: '#7d7299' }))
+          .text(142, y, d.getMonth() + 1 + '/' + d.getDate(), ST({ fontSize: '10px', color: '#a39bbd' }))
           .setOrigin(0, 0.5)
           .setDepth(D + 1)
       );
@@ -1789,6 +1804,7 @@
       .setOrigin(1, 0)
       .setDepth(dp)
       .setInteractive();
+    this.tapPad(b);
     b.on('pointerup', () => {
       VPS.sfx('ui');
       this.setOpen();
@@ -1880,7 +1896,8 @@
       this.tweens.pauseAll();
       this.time.paused = true;
       const o = [];
-      o.push(this.add.rectangle(400, 180, 800, 360, 0x0d0818, 0.78).setDepth(300).setInteractive());
+      this.hudVis(false);
+      o.push(this.add.rectangle(400, 180, 800, 360, 0x0d0818, 0.97).setDepth(300).setInteractive());
       o.push(
         this.add
           .text(400, 62, '일시정지', ST({ fontSize: '26px', fontStyle: 'bold' }))
@@ -1965,24 +1982,28 @@
         .setDepth(301)
         .setInteractive()
         .on('pointerdown', () => this.helpOpen());
-      const b4 = this.add
-        .text(
-          18,
-          14,
-          '⌨ 코드',
-          ST({
-            fontSize: '13px',
-            fontStyle: 'bold',
-            color: '#ffe9a8',
-            backgroundColor: '#2a2342',
-            padding: { x: 10, y: 6 }
-          })
-        )
-        .setOrigin(0, 0)
-        .setDepth(301)
-        .setInteractive()
-        .on('pointerdown', () => this.codeOpen());
-      o.push(b1, b2, b3, b4, this.fsBtn(782, 14, 301), this.setBtn(782, 52, 301));
+      // 개발용 '코드'(보스 바로 플레이) 버튼은 window.__vpDev일 때만 만든다(출시본에는 없음)
+      const b4 =
+        window.__vpDev &&
+        this.add
+          .text(
+            18,
+            14,
+            '⌨ 코드',
+            ST({
+              fontSize: '13px',
+              fontStyle: 'bold',
+              color: '#ffe9a8',
+              backgroundColor: '#2a2342',
+              padding: { x: 10, y: 6 }
+            })
+          )
+          .setOrigin(0, 0)
+          .setDepth(301)
+          .setInteractive()
+          .on('pointerdown', () => this.codeOpen());
+      o.push(b1, b2, b3, this.fsBtn(782, 14, 301), this.setBtn(782, 58, 301));
+      if (b4) o.push(b4);
       {
         const g = this.add.graphics().setDepth(301);
         o.push(g);
@@ -2001,7 +2022,7 @@
         };
         o.push(
           this.add
-            .text(400, 190, '지도 보는 법', ST({ fontSize: '12px', color: '#8f86a8', fontStyle: 'bold' }))
+            .text(400, 190, '지도 보는 법', ST({ fontSize: '12px', color: '#a39bbd', fontStyle: 'bold' }))
             .setOrigin(0.5)
             .setDepth(301)
         );
@@ -2039,7 +2060,7 @@
             this.sys.game.device.input.touch
               ? '조이스틱: 이동 (반만 밀면 살금살금)  ·  위 버튼 = 공격, 아래 버튼 누르고 있기 = 섭취'
               : '방향키: 이동  ·  Shift: 살금살금  ·  Q: 공격  ·  W: 섭취  ·  E: 특수 스킬  ·  R: 대시  ·  F: 탈피  ·  P·Esc: 일시정지',
-            ST({ fontSize: '12px', color: '#8f86a8' })
+            ST({ fontSize: '12px', color: '#a39bbd' })
           )
           .setOrigin(0.5)
           .setDepth(301)
@@ -2049,6 +2070,7 @@
       this.physics.resume();
       this.tweens.resumeAll();
       this.time.paused = false;
+      this.hudVis(true);
       (this.pzo || []).forEach(x => x.destroy());
       this.pzo = null;
       this.hpO = null;
