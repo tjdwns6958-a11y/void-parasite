@@ -1,5 +1,7 @@
 # 출시 완성도 점검 — 수정 항목 목록 (v152 기준, 2026-11-30)
 
+> **[아트팀 · art-director]** 근거 자료. 할 일과 상태는 작업 카드 `docs/tasks/ART-R01~R22`에서 관리한다(R 번호가 같다).
+
 목표: 실제로 판매할 수 있는 완성도. **아직 구현 전**이다. '후' 그림은 시험본에만 넣은 시안(`docs/art/release/mockpatch.js`)으로 찍었다.
 - 전후 비교: `docs/art/release/cmp_*.png` (왼쪽 = 지금 v152, 오른쪽 = 시안. 같은 난수로 같은 장면)
 - 지금 화면만 있는 것: `docs/art/release/now_*.png`
