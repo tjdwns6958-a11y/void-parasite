@@ -23,7 +23,15 @@ const ARTI = {
   pxP4: 'asset:art/pxP4.png',
   pxP5: 'asset:art/pxP5.png',
   pxP6: 'asset:art/pxP6.png',
-  pxP7: 'asset:art/pxP7.png'
+  pxP7: 'asset:art/pxP7.png',
+  // R15 최종 보스 방 소품(tools/art/gen_r15_props.py D안, 1픽셀 = 화면 2픽셀)
+  r15_rockD0: 'asset:art/r15_rockD0.png',
+  r15_rockD1: 'asset:art/r15_rockD1.png',
+  r15_rockD2: 'asset:art/r15_rockD2.png',
+  r15_rockD3: 'asset:art/r15_rockD3.png',
+  r15_poolD0: 'asset:art/r15_poolD0.png',
+  r15_poolD1: 'asset:art/r15_poolD1.png',
+  r15_critD: 'asset:art/r15_critD.png'
 };
 window.__artIm = {};
 for (const k in ARTI) {

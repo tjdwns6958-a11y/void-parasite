@@ -5,7 +5,6 @@
 | DEC-01 | P0 | needs-decision | developer | - | - | 공개 게임을 v152로 다시 배포할지 |
 | DEC-02 | P0 | needs-decision | developer | - | - | eco-reviewer 기준표에 2개 추가할지 |
 | DEC-03 | P0 | needs-decision | developer | - | - | 대표 그림(R16) 만드는 방식 |
-| ART-R15 | P1 | todo | implementer | eco-reviewer,ux-reviewer | - | 최종 보스 방에 생명감 |
 | ART-R16 | P1 | todo | implementer | eco-reviewer,ux-reviewer | DEC-03 | 제목 화면 대표 그림(키 아트) |
 | ART-R17 | P2 | todo | implementer | eco-reviewer | - | 독 늪·광맥 청록 채도 −20% |
 | ART-R18 | P2 | todo | implementer | ux-reviewer | - | 4:3 화면의 위아래 검은 띠 |
@@ -28,3 +27,4 @@
 | ART-R09 | P1 | done | implementer | eco-reviewer,ux-reviewer | ART-R02 | 엔딩 선택 화면 연출 |
 | ART-R11 | P1 | done | implementer | ux-reviewer | - | 되돌릴 수 없는 버튼 확인 |
 | ART-R12 | P1 | done | implementer | ux-reviewer | - | 입력 방식별 안내 |
+| ART-R15 | P1 | done | implementer | eco-reviewer,ux-reviewer | - | 최종 보스 방에 생명감 |
