@@ -1,6 +1,6 @@
 # 인수인계 (HANDOFF)
 
-마지막 갱신: 2026-12-01 (코드 정리 직후). 예전 인수인계서(v33~v152 버전 표, 개발자가 고른 것)는 `archive/HANDOFF_v153이전.md`.
+마지막 갱신: 2026-12-01 (v155 머지 직후, 총괄 대화). 예전 인수인계서(v33~v152 버전 표, 개발자가 고른 것)는 `archive/HANDOFF_v153이전.md`.
 
 ## 1. 지금 상태
 
@@ -8,8 +8,9 @@
 |---|---|
 | 게임 | 「공허 기생충」 — Phaser 3.80.1 로그라이크. 결과물은 `index.html` 한 파일. 비상업 연습 프로젝트 |
 | 공개된 게임 | **v151** — https://claude.ai/artifact/RZmtXTGqQ3PD3PVqK8bLTG (slug `c6eecabb-06ef-4ea9-86f0-7f1e2915759f`, public) |
-| 코드 | **v153 (검토 중, 아직 공개 안 함)** = v152(아트: 포자 풀숲 테두리) + v152(생태: 유생 끼임·칠성장어 배고픔·진드기 재생·땅울음 알림·개구리 재생) + v153(2구역 먹이 관계 8개 → 22개, 도감 1/2구역 탭). 설계서 `docs/v153/DESIGN.md` |
-| 다음 할 일 | ① v152·v153 검토 마무리 ② v154: 그림 시안 채택분(`dev/proposals/` — 감시자 B · 산호 2차 A · 빛 포자 A · 유생 B · 산호충 A, 생성 스크립트 `tools/v116_sdf/v154_*.py`) + 생태 소리 ③ 옛 보스 조각 `src/scene/bosses/legacy.js` 정리 |
+| 코드 | **v155 (`main`, 아직 공개 안 함)**. v154 = 출시 UI P0 카드 ART-R01~R06(PR #29), v155 = ART-R07 게임 오버 화면 · R11 확인 창(PR #30). 기록 DEVLOG 141·142절, 전후 그림 `docs/v154/`·`docs/v155/` |
+| 다음 할 일 | ① 남은 P1 카드 R08(탈피 창 단계 사다리)·R10(출구 금색)·R12(입력 방식별 안내) → R09(엔딩)·R13~R15(배경·보스 방). R16은 DEC-03 결정 뒤 ② P2 카드 R17~R22 ③ 미룬 것: 가로 안전 영역(가장자리 HUD만 안쪽으로 — CSS 여백은 화면을 0.94배로 줄여 되돌렸음) · 몬스터 Lv 표시가 HUD '포식 0/20'과 겹침 ④ (예전 목록) 그림 시안 채택분 `dev/proposals/` · 옛 보스 조각 `src/scene/bosses/legacy.js` 정리 |
+| 결정 대기(개발자) | DEC-01 공개 게임을 다시 배포할지(카드 제목은 v152지만 지금 `main`은 v155) · DEC-02 eco-reviewer 기준표 2개 추가(v155 게임 오버는 ①'픽셀 해상도' 원칙을 미리 따랐음) · DEC-03 대표 그림 방식 |
 | 역할별 할 일 | 작업 카드 `docs/tasks/` — `python3 tools/tasks.py --owner implementer --status todo`(할 일) · `--owner developer`(결정 대기) |
 | 동시 작업 | `docs/WORKING.md` (구현은 한 번에 한 대화) |
 
@@ -41,11 +42,29 @@ archive/                  옛 패치(dev/vNNN)·일회성 스크립트·DEVLOG v
    - 기록·스크린샷은 `$OUT`(기본 `/tmp/vp-test`). 시험 페이지 init: `window.__vpZ=1; __vpNoSave=1; __vpNoTitle=1`.
 4. `python3 tools/codemap.py`로 코드 지도 갱신(`--check`는 설명 없는 메서드를 알림).
 5. 버전 기록 그림은 `docs/vNNN/`, DEVLOG에 절 하나(`[역할]` 표시).
+6. 작업 카드: 구현 뒤 `review_roles`에게 검토(화면 = Design 플러그인, 꺼져 있으면 검토 에이전트 / 생태 = `eco-reviewer`) → 지적 반영 → 카드 `feedback`에 역할별로 적고 `status: done`, 본문에 `구현: vNNN — …` → `python3 tools/tasks.py --check` · `--index`. YAML 값에 `: `가 들어가면 작은따옴표로 감쌀 것.
+
+### v154·v155에서 생긴 공용 도구 (새 UI에 쓸 것)
+| 이름 | 파일 | 쓰임 |
+|---|---|---|
+| `tapPad(o, h=40, w=0)` | `src/scene/ui_title.js` | 버튼 모양은 그대로, 누르는 범위만 최소 40px로. 글자를 바꾼 뒤엔 다시 부를 것 |
+| `askBox(dep, 질문, 설명, 예, 아니오, onYes, onNo, yesPri)` | `src/scene/ui_title.js` | 되돌릴 수 없는 동작 전 확인 창. Enter=예 · Esc=아니오 · 뜬 지 0.25초 안의 Enter 무시 · `yesPri=0`이면 '예'가 위험 스타일. 떠 있는 동안 `this.askO`, 닫힌 시각 `this.askT` |
+| `wTip(x, y, 글, 색, re, 대상, dy)` · `wTipX` · `flBusy` · `flPlace` | `src/scene/floor.js` | 물체 위 첫 설명 글(한 번에 하나, 화면 안쪽 8px, 오른쪽 아래 터치 버튼 자리 피함, 대상을 따라감) · 떠오르는 글끼리 겹치지 않게 비켜 놓기 |
+| `ST()` 최소 12px | `src/core/config.js` | 12px보다 작은 글자는 만들지 않는다. 흐린 글은 `#a39bbd`(4.5:1 이상), 더 흐린 글은 `#958cb2` |
+| `this.znT` | `src/scene/core.js` `nextZone` | 구역 소개 띠가 떠 있는 동안: 생태 관찰을 기록하지 않음, 화면 위 관찰 줄 미룸 |
+| `window.__vpDev` | 일시정지 | 개발용 '⌨ 코드'(보스 바로 플레이) 단추는 이 값이 있을 때만 |
+
+### 시험할 때 주의
+- **탈피 확정은 확인 창을 거친다.** 스크립트에서 바로 확정하려면 `s.moltDone(1)`(`bot.js`·`flow.js`·`fullx.js`는 이미 바꿈).
+- **Phaser 3.80 트윈은 실제 시계를 따른다.** `GAME.loop.sleep()` + `GAME.step()`으로 프레임을 넘기는 촬영에서는 페이드·안내 글 트윈이 멈춰 보인다 → 트윈이 들어간 장면은 실시간(`waitForTimeout`)으로 찍는다.
+- **키 시험은 `page.keyboard.press(키, {delay: 60})` 이상.** 지연 없이 누르면 한 프레임 안에 눌렀다 떼서 `JustDown`을 놓칠 수 있다.
+- 촬영 스크립트 예시: 전후 비교 `docs/art/release/capture_ba.js` 방식(같은 시드, 왼쪽 전·오른쪽 후).
 
 ## 4. 공개 · 커밋
 
 - **공개는 머지한 뒤 `main`에서만.** `mcp__claude-artifacts__publish_files` — slug 위 값, `base_version`은 `get_artifact`로 확인한 최신 버전 id, `shared_live:"public"`, `artifact_title`은 현재 제목, `title` "공허 기생충 vNNN", files `[{as:"index.html", path:<dist/index.html 절대 경로>}]` — 공개할 파일은 `python3 tools/build.py --min`으로 만든 `dist/index.html`(줄 앞 공백·주석 줄 제거, 약 1.0MB). 시험은 보통 빌드(`index.html`)로 한다.
-- 세션이 정해 준 작업 브랜치에 커밋 → 초안 PR → 개발자가 `main`에 머지. PR은 작게.
+- 세션이 정해 준 작업 브랜치에 커밋 → PR → **총괄이 직접 머지**(2026-12-01 개발자 결정: 개발자 개입은 최소로). 머지 조건: `tools/test/run.sh` 통과 · 검토 지적 반영 · 충돌 없음. 머지한 뒤 `docs/WORKING.md` 줄을 지운다. PR은 작게.
+- 개발자에게 묻는 것은 `DEC-*` 카드와 공개 배포 여부뿐이다.
 - 커밋 메시지 끝 줄은 그 세션의 안내를 따른다.
 
 ## 5. 개발자 규칙
@@ -59,7 +78,11 @@ archive/                  옛 패치(dev/vNNN)·일회성 스크립트·DEVLOG v
 
 ## 6. 새 대화 시작용 문장
 
+새 대화는 클라우드 환경 **`void-parasite`**로 연다(기본 환경에서는 플러그인이 불러와지지 않음). 남은 P1 카드는 기능 개발 단계라 **feature-dev를 켜는 것을 추천**(`.claude/settings.json`에서 `feature-dev@claude-plugins-official: true`, 대신 code-simplifier는 `false` — 다음 대화부터 적용).
+
 ```
-공허 기생충 게임 작업을 이어서 하자. GitHub tjdwns6958-a11y/void-parasite 저장소의
-HANDOFF.md와 docs/CODEMAP.md를 먼저 읽어 줘. 코드는 v153(검토 중)이야. (이어서 할 일)
+공허 기생충 게임 작업을 이어서 하자. 너는 게임 총괄이야. GitHub tjdwns6958-a11y/void-parasite 저장소의
+HANDOFF.md와 docs/CODEMAP.md를 먼저 읽어 줘. 코드는 v155(main)야.
+남은 작업 카드(python3 tools/tasks.py --owner implementer --status todo)를 R08·R10·R12부터 이어서 하고,
+검토 반영·시험·머지까지 직접 해. 결정이 필요한 DEC 카드만 나한테 물어봐.
 ```
