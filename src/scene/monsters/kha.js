@@ -267,6 +267,7 @@
             m.eyeG = null;
           }
           m.st = 'ambush';
+          this.esfx('clack', m.x, m.y, 0.9);
           m.tm = 0.3;
           m.ph = 0;
           m.lx = p.x + (this.vx || 0) * 0.15;

@@ -105,7 +105,7 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 
 버전별 그림 묶음을 Phaser 텍스처로 올리는 함수(vNNNTex) · 진드기 등짐 · 광물 밑동
 
-`v120Tex` · `v123Tex` · `v124Tex` · `v125Tex` · `v126Tex` · `v127Tex` · `v128Tex` · `v131Tex` · `v135Tex` · `v136Carry` · `v136Tex` · `v137Carry` · `v137Tex` · `v139Tex` · `v141Foot` · `v116Tex`
+`v120Tex` · `v123Tex` · `v124Tex` · `v125Tex` · `v126Tex` · `v127Tex` · `v128Tex` · `v131Tex` · `v135Tex` · `v136Carry` · `v136Tex` · `v137Carry` · `v137Tex` · `v139Tex` · `v154Tex` · `v141Foot` · `v116Tex`
 
 ### `src/gfx/eco_bg.js`
 
@@ -712,6 +712,10 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 ### `src/hooks/08_v153.js`
 
 [훅] G.prototype 메서드를 감싸거나(원래 함수를 부르고 앞뒤에 덧붙임) 새로 붙인다: flee
+
+### `src/hooks/09_v154.js`
+
+[훅] 생태 행동 소리: esfx(가까울수록 크게) · ecoNote(포식) · laser(감시자 광선) · rkBurst(땅울음 솟구침)
 
 ### `src/core/main.js`
 

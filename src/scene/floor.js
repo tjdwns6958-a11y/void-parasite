@@ -136,16 +136,19 @@
       y = (o.r + 0.5) * T;
     o.b = this.walls.create(x, y, 'blk').setVisible(false);
     const im = (o.im = this.add
-      .image(x, (o.r + 1) * T + 3, 'cor')
+      .image(x, (o.r + 1) * T + 3, this.textures.exists('cor1') ? 'cor' + (1 + ((o.c * 7 + o.r * 13) % 6)) : 'cor')
       .setOrigin(0.5, 1)
       .setDepth(8.5 + o.r * 0.01)
-      .setFlipX((o.c + o.r) % 2 == 1));
+      .setFlipX((o.c + o.r) % 2 == 1)
+      .setScale(0.85 + ((o.c * 5 + o.r * 3) % 6) * 0.05)
+      .setAngle(((o.c * 3 + o.r * 5) % 5) * 4 - 8)); // v154: 산호 6종·크기·기울기를 칸마다 다르게
     this.dec.push(im);
     if (o.tmp) im.setTint(0xff90c8);
     else if (o.hp < 3) im.setTint(o.hp == 2 ? 0xd8b0f0 : 0xa880c8);
     if (grow) {
+      const sc0 = im.scaleX;
       im.setScale(0.15);
-      this.tweens.add({ targets: im, scale: 1, duration: 380, ease: 'Back.out' });
+      this.tweens.add({ targets: im, scale: sc0, duration: 380, ease: 'Back.out' });
     }
     this.tweens.add({
       targets: im,

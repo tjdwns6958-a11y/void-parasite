@@ -134,6 +134,7 @@
           ey = m.tg.y - m.y,
           ed = Math.hypot(ex, ey) || 1;
         if (ed < 26) {
+          this.esfx('gnaw', m.x, m.y, 0.6);
           m.st = 'eat';
           m.tm = 2.5;
           m.hd = Math.atan2(ey, ex);
@@ -184,8 +185,18 @@
           m.fyT = 0;
         }
       } else m.fyT = 0;
-      s.setRotation(m.vh + wob).setFlipY(m.fy);
+      // v154: 새 그림은 머리가 위(꼬리가 아래로 김) → +90°, 뒤집지 않음. 움직이면 걸음 2장 번갈아
+      s.setRotation(m.vh + Math.PI / 2 + wob).setFlipY(false);
+      const mvd = Math.hypot(m.x - (m.gox ?? m.x), m.y - (m.goy ?? m.y)),
+        b0 = this.skin(m, 'gna');
+      m.gox = m.x;
+      m.goy = m.y;
+      m.gph = (m.gph || 0) + Math.min(mvd, 6) * 0.6;
+      const fr = mvd > 0.2 ? b0 + (Math.sin(m.gph) > 0 ? '_a' : '_b') : b0;
+      if (this.textures.exists(fr) && s.texture.key !== fr) s.setTexture(fr);
     }
     const z = m.sz || 1;
-    s.setScale(sx * z, sy * z).setPosition(m.x + ox, m.y + oy);
+    // 새 그림은 몸 길이가 세로(y) → 몸을 늘이고 줄이는 sx를 세로에 씀 (몸을 만 그림은 예전대로)
+    if (m.st != 'curl' && s.texture.key.indexOf('gnac') < 0) s.setScale(sy * z, sx * z).setPosition(m.x + ox, m.y + oy);
+    else s.setScale(sx * z, sy * z).setPosition(m.x + ox, m.y + oy);
   }

@@ -221,6 +221,38 @@ const VPS = (() => {
       const f = R(1100, 1700);
       k.tone('sine', f, f * 1.9, t, 0.09, 0.07, { rv: 0.9, sw: 0.05 });
     },
+    // v154 생태 행동 소리(가까울수록 크게, 350px 밖은 무음 — 훅 esfx)
+    snap: (k, t) => {
+      k.tone('triangle', 1800, 900, t, 0.05, 0.18);
+      k.hiss(t, 0.04, 0.15, 'highpass', 4000, 6000);
+    },
+    zap: (k, t) => {
+      k.tone('sawtooth', 900, 200, t, 0.25, 0.12, { lp: 3000, lp2: 600 });
+      k.hiss(t, 0.2, 0.12, 'bandpass', 2500, 800, { q: 2 });
+    },
+    tongue: (k, t) => {
+      k.tone('sine', 600, 1400, t, 0.06, 0.2, { sw: 0.04 });
+      k.tone('sine', 300, 180, t + 0.07, 0.06, 0.18);
+    },
+    plop: (k, t) => {
+      k.tone('sine', 220, 110, t, 0.08, 0.22);
+      k.hiss(t, 0.03, 0.06, 'lowpass', 800, 400);
+    },
+    gnaw: (k, t) => {
+      for (let i = 0; i < 3; i++) k.hiss(t + i * 0.06, 0.025, 0.1, 'highpass', 3500, 5000, { q: 2 });
+    },
+    spore: (k, t) => {
+      k.tone('sine', 1400, 2100, t, 0.5, 0.05, { rv: 1, at: 0.05 });
+      k.tone('sine', 1750, 2600, t + 0.08, 0.45, 0.04, { rv: 1, at: 0.05 });
+    },
+    clack: (k, t) => {
+      k.tone('square', 1200, 800, t, 0.03, 0.08, { lp: 3000 });
+      k.tone('square', 1000, 700, t + 0.05, 0.03, 0.07, { lp: 3000 });
+    },
+    chomp: (k, t) => {
+      k.tone('sine', 240, 120, t, 0.08, 0.25);
+      k.hiss(t, 0.05, 0.12, 'bandpass', 1200, 500, { q: 1.2 });
+    },
     revive: (k, t) => {
       k.tone('sawtooth', 90, 360, t, 0.9, 0.12, { lp: 300, lp2: 2500, at: 0.2, rv: 0.6 });
       [0, 4, 7, 11, 14].forEach((n, i) =>
@@ -238,7 +270,15 @@ const VPS = (() => {
     miss: 0.1,
     bite: 0.05,
     room: 0.3,
-    rumble: 0.25
+    rumble: 0.25,
+    snap: 0.2,
+    zap: 0.3,
+    tongue: 0.3,
+    plop: 1.5,
+    gnaw: 1.4,
+    spore: 0.8,
+    clack: 0.3,
+    chomp: 0.25
   };
   // ---------- 오디오 그래프 ----------
   function init() {

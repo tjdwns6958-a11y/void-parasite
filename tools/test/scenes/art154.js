@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');const GF=process.argv[2];
+(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl']});const p=await b.newPage({viewport:{width:800,height:360},deviceScaleFactor:2});const errs=[];p.on('pageerror',e=>errs.push(e.message.slice(0,200)));
+await p.addInitScript(()=>{window.__vpZ=1;window.__vpNoSave=1;window.__vpNoTitle=1;window.__vpNoTree=1;let a=7*7919;Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}});
+await p.goto('file://'+require('path').resolve(GF));await p.waitForFunction(()=>window.GAME&&GAME.scene.scenes[0]&&GAME.scene.scenes[0].pl,null,{timeout:30000});await p.waitForTimeout(1200);await p.mouse.click(400,338);await p.waitForTimeout(400);await p.mouse.click(400,338);await p.waitForTimeout(600);
+const go=async(fn,name,sec)=>{await p.evaluate(([fn,sec])=>{const G=GAME,s=G.scene.scenes[0];if(s.hint)s.hint.destroy();s.inv=1e9;s.hurt=()=>{};if(!window.__T){G.loop.sleep();s.tweens.getDelta=function(){return 16.667*this.timeScale};window.__T=performance.now()}const STEP=n=>{for(let i=0;i<n;i++){__T+=16.667;G.step(__T,16.667)}};new Function('s',fn)(s);for(let i=0;i<sec*60;i++){s.pl.body.reset(40,320);s.pl.setVelocity(0,0);STEP(1)}},[fn,sec]);await p.screenshot({path:'/tmp/vp154s/'+name+'.png'})};
+await go("const a=s.lv.rooms.find(r=>r.tr=='mine'&&r!==s.lv.start)||s.lv.rooms[1];s.enter(a)",'z1_mine',6);
+await p.evaluate(()=>{const s=GAME.scene.scenes[0];s.nextZone()});for(let i=0;i<40;i++)await p.evaluate(()=>{for(let j=0;j<10;j++){__T+=16.667;GAME.step(__T,16.667)}});
+await go("const a=s.lv.rooms.find(r=>r.tr=='coral'&&r.el);s.enter(a)",'z2_coral',5);
+await go("const a=s.lv.rooms.find(r=>r.tr=='watch'&&r.el);s.enter(a)",'z2_watch',5);
+await go("const a=s.lv.rooms.find(r=>r.tr=='coral'&&!r.el);s.enter(a)",'z2_coral2',5);
+console.log(errs);await b.close()})();

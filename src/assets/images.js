@@ -191,6 +191,33 @@ for (const k in V139I) {
   __v139Im[k] = im;
 }
 
+// v154: 위에서 본 감시자(걸음 3장)·산호 6종(바닥에 박힘)·빛 포자(포자낭+실)·가시 산호충(받침 없음)·긴 꼬리 유생(걸음 3장)
+const V154I = {
+  wd: 'asset:v154/wd.png',
+  wd_a: 'asset:v154/wd_a.png',
+  wd_b: 'asset:v154/wd_b.png',
+  cor1: 'asset:v154/cor1.png',
+  cor2: 'asset:v154/cor2.png',
+  cor3: 'asset:v154/cor3.png',
+  cor4: 'asset:v154/cor4.png',
+  cor5: 'asset:v154/cor5.png',
+  cor6: 'asset:v154/cor6.png',
+  lsp: 'asset:v154/lsp.png',
+  spn: 'asset:v154/spn.png',
+  gna: 'asset:v154/gna.png',
+  gna_a: 'asset:v154/gna_a.png',
+  gna_b: 'asset:v154/gna_b.png',
+  gna2: 'asset:v154/gna2.png',
+  gna2_a: 'asset:v154/gna2_a.png',
+  gna2_b: 'asset:v154/gna2_b.png'
+};
+window.__v154Im = {};
+for (const k in V154I) {
+  const im = new Image();
+  im.src = V154I[k];
+  __v154Im[k] = im;
+}
+
 const OBSI = { N: 'asset:obs/N.png', Nc: 'asset:obs/Nc.png' };
 window.__obsIm = {};
 for (const k in OBSI) {

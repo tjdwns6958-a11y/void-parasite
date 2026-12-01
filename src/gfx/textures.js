@@ -383,6 +383,32 @@ function v139Tex(s) {
         1;
   }
 }
+// v154 그림: 앞선 모든 불러오기 표시를 함께 달아 뒤에 다시 불러오는 v116Tex 등이 덮어쓰지 않게
+function v154Tex(s) {
+  const L = window.__v154Im || {};
+  for (const k in L) {
+    const im = L[k];
+    if (!im.complete || !im.naturalWidth) continue;
+    if (s.textures.exists(k)) {
+      if (s.textures.get(k).__v154) continue;
+      s.textures.remove(k);
+    }
+    const t = s.textures.addImage(k, im);
+    t.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    t.__v154 =
+      t.__v139 =
+      t.__v137 =
+      t.__v136 =
+      t.__v135 =
+      t.__v131 =
+      t.__v128 =
+      t.__v127 =
+      t.__v125 =
+      t.__v124 =
+      t.__v116 =
+        1;
+  }
+}
 // 큰 광물(2×2) 밑동: 그림(wtree 67×83 / wtree2 72×51, ×1.2)에서 실제로 땅에 닿는 덩어리 자리. 뒤집힌 그림은 좌우 반대
 function v141Foot(o) {
   const g = o[3],

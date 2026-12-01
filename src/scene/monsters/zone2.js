@@ -128,14 +128,14 @@
     if (m.wu > 0) {
       m.wu -= dt;
       const k = Math.min(1, 1 - m.wu / 0.4);
-      s.setScale(1.3 + 0.7 * k);
+      s.setScale(1 + 0.5 * k);
       if (m.aim) m.aim.forEach(r => r.setAlpha(0.15 + 0.5 * k));
       if (m.wu <= 0) {
         if (m.aim) {
           m.aim.forEach(r => r.destroy());
           m.aim = null;
         }
-        s.setScale(1.3);
+        s.setScale(1);
         this.eshot(m.x, m.y, m.fa, {
           tx: 'lar',
           v: S.v,
@@ -182,7 +182,14 @@
             .setDepth(40.5)
         ];
       }
-      s.setScale(1.3 + Math.sin(now / 200 + m.x) * 0.12);
+      s.setScale(1 + Math.sin(now / 200 + m.x) * 0.1);
+    }
+    {
+      const vx = m.x - (m.lox ?? m.x), vy = m.y - (m.loy ?? m.y);
+      m.lox = m.x;
+      m.loy = m.y;
+      if (Math.hypot(vx, vy) > 0.05) m.lr = (m.lr ?? Math.atan2(vy, vx)) + Phaser.Math.Angle.Wrap(Math.atan2(vy, vx) - (m.lr ?? Math.atan2(vy, vx))) * Math.min(1, dt * 3);
+      s.setRotation((m.lr ?? -Math.PI / 2) + Math.PI / 2 + Math.sin(now / 400 + m.x) * 0.15);
     }
     s.setPosition(m.x, m.y + Math.sin(now / 350 + m.y) * 3);
   }
@@ -338,7 +345,20 @@
       },
       back = Math.abs(Phaser.Math.Angle.Wrap(ta - m.fa)) > 1.9;
     if (m.st == 'idle') {
-      m.fa += dt * 0.45 * (m.sd || 1);
+      // v154: 거닐기(1.5~3초, 14px/s) ↔ 멈춰 등불로 좌우 ±50° 훑기(2~4초)
+      m.iw = (m.iw || 0) - dt;
+      if (m.iw <= 0) {
+        m.ig = !m.ig;
+        m.iw = m.ig ? 1.5 + Math.random() * 1.5 : 2 + Math.random() * 2;
+        if (m.ig) m.ih = (m.ih ?? m.fa) + (Math.random() - 0.5) * 2.4;
+        else m.ic = m.fa;
+      }
+      if (m.ig) {
+        turn(m.ih, 0.9);
+        const ox = m.x, oy = m.y;
+        this.mv(m, Math.cos(m.fa) * 14 * dt, Math.sin(m.fa) * 14 * dt, 28);
+        if (Math.hypot(m.x - ox, m.y - oy) < 14 * dt * 0.3) m.ih = m.fa + Math.PI * (0.6 + Math.random() * 0.8);
+      } else turn((m.ic ?? m.fa) + Math.sin(now / 1100 + m.x) * 0.87, 0.7);
       if (this.lit || d < 160) {
         m.st = 'track';
         m.ign = now + 6000;
@@ -424,7 +444,18 @@
         m.cd = 1.4;
       }
     }
-    s.setPosition(m.x, m.y).setRotation(m.fa);
+    {
+      const mvd = Math.hypot(m.x - (m.wox ?? m.x), m.y - (m.woy ?? m.y)),
+        rot = Math.abs(Phaser.Math.Angle.Wrap(m.fa - (m.wof ?? m.fa)));
+      m.wox = m.x;
+      m.woy = m.y;
+      m.wof = m.fa;
+      m.wph = (m.wph || 0) + Math.min(mvd, 6) * 0.45 + rot * 6;
+      const wk = mvd > 0.15 || rot > 0.004,
+        fr = wk ? (Math.sin(m.wph) > 0 ? 'wd_a' : 'wd_b') : 'wd';
+      if (this.textures.exists(fr) && s.texture.key !== fr) s.setTexture(fr);
+    }
+    s.setPosition(m.x, m.y).setRotation(m.fa + Math.PI / 2);
   }
   // 감시자 광선 판정
   laser(m, q) {

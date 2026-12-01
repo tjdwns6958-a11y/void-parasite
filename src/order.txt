@@ -46,4 +46,5 @@ hooks/06_v148.js
 sys/dex.js
 hooks/07_v149.js
 hooks/08_v153.js
+hooks/09_v154.js
 core/main.js

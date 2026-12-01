@@ -30,6 +30,7 @@
       v136Tex(this);
       v137Tex(this);
       v139Tex(this);
+      v154Tex(this);
       v117Worm(this, ['wh', 'ws1', 'ws2', 'ws3', 'ws4']);
       for (let d = 0; d < 4; d++) {
         this.anims.create({
@@ -980,7 +981,7 @@
     } else if (e.k == 'wd') {
       e.st = e.st == 'idle' ? 'idle' : 'track';
       e.fa = e.fa || 0;
-      e.spr = this.add.image(e.x, e.y, 'wd').setDepth(9).setRotation(e.fa);
+      e.spr = this.add.image(e.x, e.y, 'wd').setDepth(9).setRotation(e.fa + Math.PI / 2);
     } else {
       e.st = 'idle';
       e.t = 0;

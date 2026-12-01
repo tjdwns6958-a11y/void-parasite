@@ -181,6 +181,7 @@
         if (f.tm <= 0) {
           f.st = 'land';
           f.tm = 0.12;
+          if ((f.jk || 0) >= 2) this.esfx('plop', f.x, f.y, 0.45); // 크게 뛴 착지만
         }
       } else if (f.st == 'land') {
         ft('flj');
