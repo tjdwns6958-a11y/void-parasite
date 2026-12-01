@@ -29,7 +29,7 @@
 ### 메모
 - **그림 생성**: Hugging Face Spaces 그림 생성은 Claude 쪽에서 막혀 있다(2026-11-18 확인, gradio=none). 그림은 ① `sprite-artist`의 SDF 렌더러 시안, ② Claude 픽셀 목업, ③ 개발자가 웹에서 생성해 첨부 — 셋 중 하나로 만든다. 채팅 앱은 ③을 위한 프롬프트 작성 담당.
 - **서브에이전트 모델 고정**: `.claude/agents/*.md` 머리말에 `model: sonnet`·`model: haiku`를 적으면 위 표대로 고정된다. 바꾸려면 개발자 확인 후 커밋.
-- **커넥터 토글**: 채팅 앱은 대화마다 '+ → Connectors'로 켜고 끈다. Claude Code는 대화가 아니라 프로젝트(폴더)·환경 단위이고, 플러그인은 `.claude/settings.json`의 `enabledPlugins`로 정한다(`CLAUDE.md` 참고).
+- **커넥터 토글**: 채팅 앱은 대화마다 '+ → Connectors'로 켜고 끈다. Claude Code는 대화가 아니라 프로젝트(폴더)·환경 단위이고, 플러그인은 `.claude/settings.json`의 `enabledPlugins`로 정한다(`docs/PLUGINS.md` 참고).
 - **GitHub 쓰기**: 채팅 앱의 GitHub 커넥터는 이 저장소에 쓰기 권한이 없다(2026-12-01 확인, 403). 채팅 앱 역할은 읽기만 하고, 커밋은 Claude Code 세션에서 한다.
 
 ## 시작 지시문 (새 대화 첫 메시지에 붙여 넣기)
