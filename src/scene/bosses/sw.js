@@ -272,6 +272,7 @@
     m.tg = this.add.graphics().setDepth(1.5);
     m.fg = this.add.graphics().setDepth(39);
     this.dec.push(m.pg, m.tg, m.fg);
+    this.artSwRoom();
     m.N = 340;
     m.P = [];
     for (let i = 0; i < m.N; i++) {
