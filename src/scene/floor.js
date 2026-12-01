@@ -1102,7 +1102,7 @@
     this.v134c = 0.25;
     const T = this.v134T || (this.v134T = {}),
       p = this.pl,
-      touch = this.sys.game.device.input.touch;
+      im = this.inMode();
     if (this.flT > this.time.now) return;
     const tip = (f, k, txt) => {
       T[k] = 1;
@@ -1113,7 +1113,7 @@
       const d = Math.hypot(f.spr.x - p.x, f.spr.y - p.y);
       if (d > 70) continue;
       if ((f.t == 's' || f.t == 'l') && !T.food) {
-        tip(f, 'food', touch ? '먹이 — 섭취 버튼을 누르고 있으면 먹는다' : '먹이 — W를 누르고 있으면 먹는다');
+        tip(f, 'food', { touch: '먹이 — 섭취 버튼을 누르고 있으면 먹는다', pad: '먹이 — X를 누르고 있으면 먹는다', kb: '먹이 — W를 누르고 있으면 먹는다' }[im]);
         return;
       }
       if (f.t == 'h' && !T.h) {

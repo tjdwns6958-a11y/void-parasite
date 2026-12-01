@@ -1361,6 +1361,10 @@
     this.physics.resume();
     this.t0 = this.time.now;
   }
+  // 마지막으로 쓴 입력 방식: 'kb' · 'touch' · 'pad' (boot.js·VPPAD가 window.__vpIn에 기록)
+  inMode() {
+    return window.__vpIn || (this.sys.game.device.input.touch ? 'touch' : 'kb');
+  }
   // 버튼 모양은 그대로 두고 누르는 범위만 최소 h×w px로 넓힘(터치 40px 기준)
   tapPad(o, h = 40, w = 0) {
     if (!o || !o.input) return o;
@@ -2151,11 +2155,13 @@
       o.push(
         this.add
           .text(
-            400,
+            446,
             322,
-            this.sys.game.device.input.touch
-              ? '조이스틱: 이동 (반만 밀면 살금살금)  ·  위 버튼 = 공격, 아래 버튼 누르고 있기 = 섭취'
-              : '방향키: 이동  ·  Shift: 살금살금  ·  Q: 공격  ·  W: 섭취  ·  E: 특수 스킬  ·  R: 대시  ·  F: 탈피  ·  P·Esc: 일시정지',
+            {
+              touch: '조이스틱: 이동 (반만 밀면 살금살금)  ·  위 버튼 = 공격, 아래 버튼 누르고 있기 = 섭취',
+              pad: '스틱: 이동  ·  LB: 살금살금  ·  A: 공격  ·  X: 섭취  ·  Y: 특수 스킬  ·  B: 대시  ·  RB: 탈피  ·  START: 일시정지',
+              kb: '방향키: 이동  ·  Shift: 살금살금  ·  Q: 공격  ·  W: 섭취  ·  E: 특수 스킬  ·  R: 대시  ·  F: 탈피  ·  P·Esc: 일시정지'
+            }[this.inMode()],
             ST({ fontSize: '12px', color: '#a39bbd' })
           )
           .setOrigin(0.5)

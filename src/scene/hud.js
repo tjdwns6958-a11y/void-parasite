@@ -230,7 +230,7 @@
           .text(
             400,
             150,
-            '탈피 재료가 모였다! (적 없을 때 탈피 버튼' + (this.sys.game.device.input.touch ? ')' : ' F)'),
+            '탈피 재료가 모였다! (적 없을 때 탈피 버튼' + ({ touch: ')', pad: ' RB)', kb: ' F)' }[this.inMode()]),
             ST({
               fontSize: '14px',
               align: 'center',
@@ -457,7 +457,7 @@
             .text(
               724,
               180,
-              this.sys.game.device.input.touch ? '눌러서 진화 나무' : 'T: 진화 나무',
+              { touch: '눌러서 진화 나무', pad: 'BACK: 진화 나무', kb: 'T: 진화 나무' }[this.inMode()],
               ST({ fontSize: '12px', color: '#a99fc2' })
             )
             .setOrigin(0.5)

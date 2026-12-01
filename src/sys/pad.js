@@ -108,6 +108,7 @@ const VPPAD = (() => {
       R = b(15) || ax > 0.4,
       U = b(12) || ay < -0.4,
       D = b(13) || ay > 0.4;
+    if (L || R || U || D || p.buttons.some(x => x && x.pressed)) window.__vpIn = 'pad';
     const menu =
       s.dfO || s.ttO || s.dxO || s.bsO || s.setO || s.rlO || s.molt || s.rsO || s.over || s.pzo || s.treeO;
     if (menu) {
