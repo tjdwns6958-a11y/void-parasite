@@ -20,7 +20,7 @@
 - 플러그인은 대화가 시작될 때 `.claude/settings.json`에서 `true`인 것만 불러와진다. 대화 도중에는 켜고 끌 수 없다.
 - 꺼져 있는(`false`) 플러그인을 고르면, 이번 대화에서는 쓸 수 없다고 알리고 `true`로 바꿔 커밋·머지해서 다음 대화부터 켜지게 할지 묻는다.
 - 켜져 있는 플러그인을 다음 대화부터 아예 끄려면 해당 항목을 `false`로 바꾼다. 사용자가 원하면 그렇게 고친다.
-- 2026-12-01 기준(파일 정리·업무 효율화 단계, 개발자 결정): claude-md-management, code-simplifier, commit-commands가 켜져 있고 Design, playwright, frontend-design, feature-dev는 꺼져 있다.
+- 2026-12-01 기준(파일 정리·업무 효율화 단계, 개발자 결정): claude-md-management, code-simplifier가 켜져 있고 Design, playwright, frontend-design, feature-dev, commit-commands는 꺼져 있다(commit-commands는 PR 명령이 이 클라우드 환경에서 막혀 있고 정리 기능이 없어 2026-12-01 끔).
 - Design·playwright가 꺼져 있는 동안: 화면 촬영은 컨테이너에 설치된 Playwright 라이브러리(`require('playwright')`, `tools/`·`docs/art/release/capture_ba.js`)로 하고, 화면·UX 검토는 검토 에이전트가 대신 맡는다.
 - 설정 목록이 바뀌면 위 목록도 함께 고친다.
 

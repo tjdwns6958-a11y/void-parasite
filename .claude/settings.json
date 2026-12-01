@@ -20,6 +20,6 @@
     "feature-dev@claude-plugins-official": false,
     "claude-md-management@claude-plugins-official": true,
     "code-simplifier@claude-plugins-official": true,
-    "commit-commands@claude-plugins-official": true
+    "commit-commands@claude-plugins-official": false
   }
 }
