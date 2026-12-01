@@ -613,7 +613,7 @@
       ])
         this.dec.push(
           this.add
-            .image(x, y, 'gdkP')
+            .image(x, y, this.textures.exists('gvE1') ? 'gvE' + (1 + f) : 'gdkP')
             .setOrigin(0.5, 1)
             .setDepth(2)
             .setFlipX(!!f)

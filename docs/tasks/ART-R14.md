@@ -6,7 +6,7 @@ owner_role: implementer
 review_roles:
 - eco-reviewer
 priority: P1
-status: todo
+status: review
 depends_on: []
 where:
 - gdkP 그림·배치(mbEnter 정동 집게왕)

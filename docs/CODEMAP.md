@@ -95,6 +95,10 @@ localStorage 키(이름을 바꾸면 플레이어 기록이 사라진다): `vp_d
 
 그림(PNG)을 불러오는 표. 'asset:경로'는 빌드할 때 assets/ 의 PNG가 data URI로 들어간다
 
+### `src/assets/images_art.js`
+
+[아트팀] 출구 고리·산호 변형·결정 기둥 그림 (tools/art/gen_art_assets.py 가 assets/art/ 에 만든다)
+
 ### `src/gfx/v117_worm.js`
 
 v117 플레이어 몸 음영·배경 노이즈 도우미
@@ -106,6 +110,12 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 버전별 그림 묶음을 Phaser 텍스처로 올리는 함수(vNNNTex) · 진드기 등짐 · 광물 밑동
 
 `v120Tex` · `v123Tex` · `v124Tex` · `v125Tex` · `v126Tex` · `v127Tex` · `v128Tex` · `v131Tex` · `v135Tex` · `v136Carry` · `v136Tex` · `v137Carry` · `v137Tex` · `v139Tex` · `v141Foot` · `v116Tex`
+
+### `src/gfx/art_tex.js`
+
+[아트팀] 새 그림을 게임 텍스처로 등록 — 기존 키는 건드리지 않고 새 키만 더한다
+
+`artTex` · `artKey`
 
 ### `src/gfx/eco_bg.js`
 
@@ -402,6 +412,13 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `v117Floor()` — 바닥 텍스처 만들기(구역·배경 종류별)
 - `v141U(dt)` — v141 동굴 분위기: 천장에서 물방울
 - `bushMk(a)` — v152: 포자 풀숲 — 네모 점선 대신 불규칙한 포자 테두리, 바깥 모서리 둥글게, 잎 실루엣 들쭉날쭉
+
+### `src/scene/art_fx.js` — G 메서드 4개
+
+- `artExit(pt)` — [아트팀] 출구 고리: 머무는 시간(0~1)만큼 시계 방향으로 금빛이 차오른다 — 그림이 없으면 아무것도 안 한다
+- `artExitProg(t)` — 출구에 머무는 동안 고리 그림을 바꾼다(8단계)
+- `artCorKey(o)` — 산호 그림: 칸마다 정해진 변형(같은 자리는 늘 같은 모양) — 충돌은 그대로
+- `artPillarKey(i)` — 결정 기둥 그림(온전한 것 두 가지 중 하나)
 
 ### `src/scene/monsters/common.js` — G 메서드 1개
 
@@ -725,4 +742,4 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 부팅: Phaser.Game 만들기 · 화면 배율 감시
 
 ---
-G 메서드 461개 · 설명 없는 메서드 0개
+G 메서드 465개 · 설명 없는 메서드 0개

@@ -276,7 +276,7 @@
       }
     } else if (this.hvT) this.hvT.setVisible(false);
     if (this.exT > 0)
-      g.lineStyle(4, 0xff9ac0, 0.95)
+      g.lineStyle(4, 0xffd27a, 0.95)
         .beginPath()
         .arc(400, 180, 34, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, this.exT), false)
         .strokePath();
@@ -302,7 +302,7 @@
       );
       if (!this.exTx)
         this.exTx = this.add
-          .text(0, 0, '출구', ST({ fontSize: '12px', color: '#ff9ac0', fontStyle: 'bold' }))
+          .text(0, 0, '출구', ST({ fontSize: '12px', color: '#ffd27a', fontStyle: 'bold' }))
           .setOrigin(0.5)
           .setDepth(61);
       this.exTx
@@ -315,7 +315,7 @@
         m === this.cur
           ? 0xece6f7
           : m === this.lv.exit && (m.seen || this.exR)
-            ? 0xe0457b
+            ? 0xe0a84a
             : m.seen
               ? 0xa65cff
               : 0x3a2f57;
