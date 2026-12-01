@@ -22,7 +22,7 @@
 ## 2. 작업 방법
 1. `src/`를 고친다(문자열 패치 `dev/vNNN/vNNN_patch.py` 방식은 끝냄). 새 메서드는 위에 `// 한 줄 설명`. **메서드 하나 = 한 곳**(같은 이름이 두 곳이면 빌드가 멈춘다).
 2. `python3 tools/build.py` → `index.html`. 버전을 올릴 때는 `python3 tools/build.py --ver vNNN`(`<title>`과 `window.VP_VER`를 같이 고침, 번호는 `WORKING.md`에 예약한 것).
-3. 시험: `tools/test/run.sh` → 방 훑기 + 흐름 p/c/v 통과/실패. 생태까지 보려면 `ECO=1 tools/test/run.sh`. 흐름은 기록 카드 단추 타이밍으로 가끔 한 번 실패 → 다시 돌려 판단. 그 밖의 시험(봇·녹화)과 주의점은 ref.
+3. 시험: `tools/test/run.sh` → 방 훑기 + 흐름 p/c/v 통과/실패. 생태까지 보려면 `ECO=1 tools/test/run.sh`(생태 약 10분 더). 흐름은 기록 카드 단추 타이밍으로 가끔 한 번 실패 → 다시 돌려 판단. 그 밖의 시험(봇·녹화)과 주의점은 ref.
 4. `python3 tools/codemap.py`로 코드 지도 갱신(`--check`는 설명 없는 메서드를 알림).
 5. 버전 기록 그림은 `docs/vNNN/`, DEVLOG에 절 하나(`[구현]` 표시).
 6. 작업 카드: 구현 뒤 `review_roles`에게 검토(화면 = Design 플러그인, 꺼져 있으면 검토 에이전트 / 생태 = `eco-reviewer`) → 지적 반영 → 카드 `feedback`에 역할별로 적고 `status: done`, 본문에 `구현: vNNN — …` → `python3 tools/tasks.py --check` · `--index`. YAML 값에 `: `가 들어가면 작은따옴표로 감쌀 것.
