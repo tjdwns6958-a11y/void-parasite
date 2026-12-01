@@ -56,26 +56,13 @@
 
 ![v43](docs/v43_preview.png)
 
-## 이미지 (`assets/`)
+## 소스 · 빌드
 
-직접 그린 이미지를 넣는 폴더.
+게임 결과물은 `index.html` 한 파일이지만, 고치는 곳은 `src/`(영역별 소스)와 `assets/`(그림 PNG)다.
 
-## 테스트 도구 (`tools/`)
-
-자동 플레이 봇으로 밸런스를 잰다. Node + Playwright(Chromium) 필요.
-
-- `bot.js` — 페이지 안에서 도는 자동 플레이어 + 빨리감기(`ff`) + 지표 수집(`stats`)
-- `run.js` — `node run.js <태그> <판 수> <초> [출구 시간] [html]` → `rounds/<태그>/stats.json`
-  - 환경 변수: `GUIDE=1`(탈피하러 둥지로), `LIN=p|c|v|mix`(진화 계통), `PRE="<시작 전 실행할 코드>"`, `SEEDOFF`
-- `z2run.sh`, `pz2.sh` — 2구역 직행 테스트 / 계통별 전투력 비교
-- `shots.js` — 보고용 장면 캡처
-- `mbBot30.js` — 중간 보스(v30) 자동 플레이: `node mbBot30.js <판 수> <레벨> <p|c|v> <tank|dodge>` (`mbBot.js`는 v29 보스용)
-- `t30.js` — 중간 보스(v30) 장면 캡처: `node t30.js <p|c|v>`
-- `t29.js` — 특수 퀘스트 흐름 장면 캡처: `node t29.js <p|c|v>`
-- `emBot.js` — 여제 보스전 자동 플레이: `node emBot.js <판 수> <레벨> <계통 예: p2c1v0> <tank|dodge> [p2]` (tank = 피하지 않고 맞으며 물기, dodge = 예고를 보고 피하기, p2 = 2페이즈부터)
-- `bossbot.js` — v27 보스('공허를 걷는 자')용 자동 플레이
-- `qtest.js` — 산호 여왕 끼임 측정
-- `sync.py`, `mkver.py` — 테스트용 사본 생성 (경로는 작업 환경 기준이라 바꿔서 써야 함)
+- 빌드: `python3 tools/build.py` → `index.html` (버전 올리기 `--ver v154`)
+- 시험: `tools/test/run.sh` → 방 훑기 + 처음부터 엔딩까지 흐름 점검(포식·갑각·공허). Node + Playwright(Chromium) 필요
+- 코드 지도: `docs/CODEMAP.md` (`python3 tools/codemap.py`로 다시 만듦)
 
 ## 변경 기록
 
@@ -174,9 +161,11 @@
 
 ## 폴더
 
-- `index.html` — 게임 (이 파일 하나로 실행)
-- `tools/` — 자동 플레이 봇 · 밸런스 테스트
-- `dev/` — 큰 기능을 넣을 때 쓴 패치 원본 (진화 계통, 2구역)
-- `docs/` — 스크린샷
+- `index.html` — 게임 (이 파일 하나로 실행, `tools/build.py`가 만듦)
+- `src/` — 소스 (`src/order.txt` 순서로 이어 붙음) · `assets/` — 그림 PNG
+- `tools/` — 빌드·검사(`build.py` `dupcheck.py` `codemap.py` `tasks.py`) · 시험(`test/`) · 그림 시안 렌더러(`v116_sdf/`)
+- `docs/` — 코드 지도 · 작업 카드 · 아트 점검 · 버전별 스크린샷
+- `dev/proposals/` — 그림 시안
+- `archive/` — 옛 패치·일회성 스크립트·지난 기록
 
 ![2구역 화면](docs/zone2_screens.png)

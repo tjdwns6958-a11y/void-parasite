@@ -10,7 +10,7 @@ status: todo
 depends_on: []
 where: []
 evidence:
-- dev/v152/img/audit_z1.png
+- archive/dev/v152/img/audit_z1.png
 spec:
 - 독 늪 웅덩이·광맥 녹청 덩어리 채도 약 20% 낮춤
 acceptance: []

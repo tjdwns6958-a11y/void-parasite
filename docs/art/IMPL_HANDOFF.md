@@ -8,7 +8,7 @@
 ## 0. 시작 전에 (순서대로)
 1. **PR #21이 `main`에 머지됐는지 확인.** v152(포자 풀숲 테두리)와 이 문서들이 들어 있다. 머지 전이면 개발자에게 먼저 머지할지 묻는다.
 2. `docs/WORKING.md`에 자기 줄을 적고 push(다른 대화와 겹치지 않게). 최신 `main`에서 브랜치를 만든다.
-3. 패치는 지금까지처럼 `dev/vNNN/vNNN_patch.py`(기준 문자열 `rep()` 방식). 머지 전에 `python3 tools/dupcheck.py`.
+3. (2026-12-01부터) `src/`를 직접 고치고 `python3 tools/build.py`로 빌드한다. 메서드 위치는 `docs/CODEMAP.md`. 머지 전에 `tools/test/run.sh`.
 
 ## 1. 확인된 사실 (다시 조사하지 말 것)
 - 일반 진행에서 **3구역 방은 나오지 않는다.** 2구역 출구 → 바로 최종 보스(`zi=3`). 최종 보스 방의 바닥(`v117Floor` z=3)은 불투명한 `swF` 별빛 그림에 덮여 안 보인다. 그래서 '3구역 이름 중복'·'3구역 바닥 격자'는 고칠 필요 없음.
@@ -40,7 +40,7 @@
 | R12 | 입력 방식별 안내: 터치면 키보드 안내 줄·대시 'R' 숨김, 패드면 패드 표시 | `cmp_01_pause`, `now_m16_phone` |
 | R13 | 공허 산호: 크기 .72~1.22·기울기 ±8°·위치 ±5px·색 흔들기 + 밑동 흙 얼룩(시안). 더 나아가 2~4개씩 무리 배치(25% 비움), 한쪽 가지를 30~50% 잘라낸 변형 그림 | M4, `cmp_04_coral`, `corMk` 955줄 |
 | R14 | 정동 집게왕 결정 기둥(`gdkP`): 광택 낮추고 아래 1/3 보라 그늘(시안). 밑 원판 → 불규칙한 돌무더기 + 결정 조각 3~5개, 기둥 3~5개 중 1~2개는 부러진 것 | M5, `cmp_05_gdk` |
-| R15 | 최종 보스 방: 별빛 위에 끊긴 바위 조각, 공허 틈 웅덩이 2~4곳, 가장자리에서 도망치는 작은 생물 | `dev/v152/img/audit_boss.png`, `swStart` 2361줄 |
+| R15 | 최종 보스 방: 별빛 위에 끊긴 바위 조각, 공허 틈 웅덩이 2~4곳, 가장자리에서 도망치는 작은 생물 | `archive/dev/v152/img/audit_boss.png`, `swStart` 2361줄 |
 | R16 | 제목 화면 대표 그림(키 아트) 1장 — 스토어 아이콘·미리보기와 같이 씀 | `now_m01_title` |
 
 ### P2 — 다듬기
@@ -62,4 +62,4 @@ R17 독 늪·광맥 청록 채도 −20% · R18 4:3 위아래 띠를 동굴 벽 
 ## 6. 그림 목록 (`docs/art/release/`)
 - 전후 비교(왼쪽 지금 v152, 오른쪽 시안): `cmp_01_pause`, `cmp_02_gameover`, `cmp_03_exit`, `cmp_04_coral`, `cmp_05_gdk`, `cmp_06_ending`, `cmp_07_molt`, `cmp_08_zonebanner`
 - 지금 화면: `now_m01_title`, `now_m03_settings`, `now_m04_records`, `now_m06_intro1`, `now_m11_molt`, `now_m15_end1`, `now_m16_phone`, `now_m17_tablet`, `now_text_overlap(_zoom)`
-- 아트 점검 1차: `dev/v152/img/audit_*.png`, 풀숲 전후 `dev/v152/img/cmp_bush_*.png`
+- 아트 점검 1차: `archive/dev/v152/img/audit_*.png`, 풀숲 전후 `archive/dev/v152/img/cmp_bush_*.png`

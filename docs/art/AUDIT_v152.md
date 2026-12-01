@@ -3,7 +3,7 @@
 > **[아트팀 · art-director]** 기록. 이 점검에서 고친 것은 작업 카드 `docs/tasks/ART-000`.
 
 아트 디렉터(메인 Claude)가 게임 전체를 찍어 이미지·모션·이펙트가 한 세계로 보이는지 점검한 기록.
-촬영 묶음은 `dev/v152/img/audit_*.png`, 전후 비교는 `dev/v152/img/cmp_*.png`.
+촬영 묶음은 `archive/dev/v152/img/audit_*.png`, 전후 비교는 `archive/dev/v152/img/cmp_*.png`.
 
 ## 1. 어떻게 봤나
 - Playwright(로컬 Phaser 사본)로 1·2구역 방 종류별, 중간 보스 3종, 최종 보스, 물기·처치·피격 이펙트(3배 확대), 제목·도감을 찍었다. 오류 0.
