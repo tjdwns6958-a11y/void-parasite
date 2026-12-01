@@ -1,28 +1,20 @@
 # Claude 작업 규칙
 
-## 새 대화를 시작할 때 (반드시)
+## 플러그인 (2026-12-01 개발자 결정: 메인 Claude가 필요에 따라 직접 켜고 끈다)
 
-새 대화의 첫 응답에서는 다른 작업을 시작하기 전에 먼저 이렇게 물어본다:
-
-> 어떤 플러그인을 킬까요?
-
-질문과 함께 이 저장소에 설정된 플러그인 목록(`.claude/settings.json`의 `enabledPlugins`)을 번호를 붙이고 지금 켜짐/꺼짐 상태와 함께 보여 준다.
-
-1. Design: 디자인 평가, 접근성 검사, UX 문구
-2. playwright: 브라우저로 게임을 띄워 플레이 점검, 스크린샷
-3. frontend-design: 시작 화면, HUD 같은 UI 디자인 품질
-4. feature-dev: 탐색 → 설계 → 구현 → 점검 순서로 기능 개발
-5. claude-md-management: CLAUDE.md 프로젝트 메모 관리(점검·정리·대화에서 배운 것 반영)
-6. code-simplifier: 동작은 그대로 두고 코드를 단순하게 정리(안 쓰는 코드·중복 정리)
-7. commit-commands: 커밋·push·PR 만들기를 짧은 명령으로
-
-- 사용자가 고른 플러그인만 이번 대화에서 쓴다. 고르지 않은 플러그인의 스킬과 명령은 쓰지 않는다.
-- 플러그인은 대화가 시작될 때 `.claude/settings.json`에서 `true`인 것만 불러와진다. 대화 도중에는 켜고 끌 수 없다.
-- 꺼져 있는(`false`) 플러그인을 고르면, 이번 대화에서는 쓸 수 없다고 알리고 `true`로 바꿔 커밋·머지해서 다음 대화부터 켜지게 할지 묻는다.
-- 켜져 있는 플러그인을 다음 대화부터 아예 끄려면 해당 항목을 `false`로 바꾼다. 사용자가 원하면 그렇게 고친다.
-- 2026-12-01 기준(파일 정리·업무 효율화 단계, 개발자 결정): claude-md-management, code-simplifier, commit-commands가 켜져 있고 Design, playwright, frontend-design, feature-dev는 꺼져 있다.
-- Design·playwright가 꺼져 있는 동안: 화면 촬영은 컨테이너에 설치된 Playwright 라이브러리(`require('playwright')`, `tools/`·`docs/art/release/capture_ba.js`)로 하고, 화면·UX 검토는 검토 에이전트가 대신 맡는다.
-- 설정 목록이 바뀌면 위 목록도 함께 고친다.
+- 묻지 않고, 다음 작업에 필요한 플러그인만 `.claude/settings.json`의 `enabledPlugins`에서 `true`로, 필요 없는 것은 `false`로 바꾼다. 바꿨으면 보고에 무엇을 왜 바꿨는지 한 줄 적는다.
+- 플러그인은 대화가 시작될 때 불러와지므로, 바꾼 설정은 커밋·머지된 뒤 **다음 대화부터** 적용된다.
+- 여러 대화가 같은 설정을 쓰므로, 다른 대화가 쓰는 중인 플러그인(`docs/WORKING.md` 참고)을 끄지 않는다.
+- 목록:
+  1. Design: 디자인 비평, 접근성 검사, UX 문구
+  2. playwright: 브라우저로 게임을 띄워 플레이 점검, 스크린샷(컨테이너의 Playwright 라이브러리로도 가능)
+  3. frontend-design: 시작 화면, HUD 같은 UI 디자인 품질
+  4. feature-dev: 탐색 → 설계 → 구현 → 점검 순서로 기능 개발
+  5. claude-md-management: CLAUDE.md 프로젝트 메모 관리
+  6. code-simplifier: 동작은 그대로 두고 코드를 단순하게 정리
+  7. commit-commands: 커밋·push·PR 만들기를 짧은 명령으로
+- 2026-12-01 기준: Design만 켬(생태 묶음 마무리·그림·소리·알림 정리 단계 — 화면·UX 비평에 씀). 나머지는 끔.
+- 꺼진 플러그인이 맡던 일: 화면 촬영은 컨테이너의 Playwright 라이브러리(`tools/test/`), 코드 정리는 PM 대화.
 
 ## 역할 분담
 
