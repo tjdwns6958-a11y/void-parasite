@@ -6,7 +6,6 @@
 | DEC-02 | P0 | needs-decision | developer | - | - | eco-reviewer 기준표에 2개 추가할지 |
 | DEC-03 | P0 | needs-decision | developer | - | - | 대표 그림(R16) 만드는 방식 |
 | ART-R16 | P1 | todo | implementer | eco-reviewer,ux-reviewer | DEC-03 | 제목 화면 대표 그림(키 아트) |
-| PM-03 | P1 | todo | pm | - | - | tools/astdiff.py: 메서드 이름별 본문이 그대로인지 비교(옮기기만 한 PR 검증용) |
 | PM-04 | P1 | todo | implementer | - | - | 실행되지 않는 옛 보스 코드 지우기(legacy.js 696줄 + 분기) |
 | PM-07 | P1 | todo | art-director | - | - | [아트팀 문서] HANDOFF_ART·PIPELINE 필수/참고 나누기 · 낡은 내용 고치기 |
 | ART-R17 | P2 | todo | implementer | eco-reviewer | - | 독 늪·광맥 청록 채도 −20% |
@@ -35,3 +34,4 @@
 | ART-R11 | P1 | done | implementer | ux-reviewer | - | 되돌릴 수 없는 버튼 확인 |
 | ART-R12 | P1 | done | implementer | ux-reviewer | - | 입력 방식별 안내 |
 | ART-R15 | P1 | done | implementer | eco-reviewer,ux-reviewer | - | 최종 보스 방에 생명감 |
+| PM-03 | P1 | done | pm | - | - | tools/astdiff.py: 메서드 이름별 본문이 그대로인지 비교(옮기기만 한 PR 검증용) |

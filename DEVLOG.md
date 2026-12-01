@@ -356,3 +356,9 @@
 - 진단 결과: 시작 읽기 총괄 약 17.7KB · 아트 약 16.8KB · PM 약 11.6KB, CLAUDE.md 5.2KB(목표 3KB) / 2,000줄 넘는 파일 5개, 300줄 넘는 메서드 9개, 실행 안 되는 옛 보스 코드 legacy.js 696줄 + 분기.
 - 계획을 카드로: PM-01~03(PM) · PM-04~06(구현) · PM-07(아트팀). 이 대화는 길어져서 여기서 마감, 다음 PM 대화는 `docs/roles/pm.md`에서 시작.
 
+
+## 149. [PM] 문서 정리 1단계 · 대화 마무리 규칙 · astdiff (2026-12-01)
+- PM-01(PR #46, 기준 커밋 `33b21dc`): CLAUDE.md 5.7KB → 3.07KB(플러그인 절차 `docs/PLUGINS.md`, 에이전트 목록 `docs/AGENT_USE.md` 0절) · 총괄 문서를 필수 `implementer.md`(지금 상태 3줄 덮어쓰기, 버전은 `grep -n VP_VER src/boot.js`)와 참고 `implementer_ref.md`로 · DEVLOG 1~3절 → `archive/DEVLOG_1-3절.md` · CODEMAP 맨 위 파일 색인 + `[훅: 파일]` 표시. 총괄 시작 읽기 약 16KB → 8.8KB.
+- PM-02: CLAUDE.md '대화 마무리'(카드·PR 끝 / 약 30턴 / 자동 요약 / 큰 파일 많이 읽음 → 지금 상태·카드·WORKING·PR·새 대화 안내).
+- 검증: `doc-fidelity-reviewer` 2회 — 사라짐·바뀜 0, 약해짐 4건 모두 되돌림.
+- PM-03: `tools/astdiff.py 전 후`(커밋 또는 index.html) — class G 메서드 이름별·최상위 문장별 본문 비교(주석·공백 무시). PM-05·06(옮기기만 한 정리) 검증용.

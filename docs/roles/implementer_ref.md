@@ -29,6 +29,7 @@ archive/                  옛 패치(dev/vNNN)·일회성 스크립트·DEVLOG v
 
 ## 시험 (run.sh 밖)
 - 봇 전체 플레이: `ASSIST=1 node tools/test/fullx.js 태그 p 2 1501 0` · 장면 녹화 예시: `tools/test/scenes/`
+- 옮기기·나누기만 한 정리(카드 PM-05·PM-06 등): `python3 tools/astdiff.py main HEAD` → '같음'이면 동작이 그대로(빌드한 `index.html`을 커밋한 뒤 비교. 인자는 커밋이나 파일 경로). 다르면 바뀐 메서드 이름만 나온다.
 - 기록·스크린샷은 `$OUT`(기본 `/tmp/vp-test`). 시험 페이지 init: `window.__vpZ=1; __vpNoSave=1; __vpNoTitle=1`.
 
 ### 시험할 때 주의
