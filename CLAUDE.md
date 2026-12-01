@@ -47,6 +47,16 @@
 - **중앙 코드 에이전트(구현 대화)는 시작할 때** `python3 tools/tasks.py --owner developer`(결정 대기)와 `--owner implementer --status todo`(할 일)를 먼저 읽고, 카드의 `spec`·`acceptance`대로 구현하고, `review_roles`에게 검토받아 `feedback`·`status`를 갱신한다.
 - 카드를 바꾸면 `python3 tools/tasks.py --check`와 `--index`.
 
+## 토큰 절약 (2026-12-01 개발자 요청)
+
+- **새 대화는 `docs/STATE.md`(3KB)와 작업 카드 목록만 먼저 읽는다.** `DEVLOG.md`·`HANDOFF.md`·`docs/devlog/`는 필요한 절만 연다.
+- **`index.html`을 통째로 읽거나 `grep`으로 줄 전체를 출력하지 않는다**(한 줄이 최대 8.8만 자). `docs/CODEMAP.md`로 위치를 찾고 `python3 tools/fn.py 이름`으로 메서드 하나만, `python3 tools/fn.py --grep "문자열"`로 위치만 본다. 그래도 grep이 필요하면 `grep -o -E ".{0,120}패턴.{0,200}"`처럼 앞뒤를 자른다.
+- **확인은 숫자 먼저, 그림은 나중에.** 판정 값·객체 목록·오류 수로 확인하고, 그림은 필요한 부분만 잘라 보거나 여러 장을 한 장으로 모아 본다(시험용은 deviceScaleFactor 1).
+- **시험 스크립트는 정해진 것을 쓴다**(`tools/README.md`). 새로 만들면 출력은 요약 몇 줄로.
+- **검토 에이전트는 묶어서 한 번.** 작은 수정은 검토를 생략할 수 있고, 맡길 때는 자른 그림·정확한 메서드 위치·보고 길이 제한을 함께 준다. 촬영·검색 같은 단순한 일은 가벼운 모델의 에이전트에 맡긴다.
+- **한 대화 = 한 주제.** 작업 단위가 끝나면 카드·STATE.md에 남기고 새 대화를 시작한다.
+- `index.html`을 바꾸면 `python3 tools/codemap.py`로 지도를 다시 만든다.
+
 ## 여러 대화가 동시에 작업할 때 (꼬임 방지)
 
 게임 전체가 `index.html` 한 파일이고 한 줄이 매우 길다. 또 같은 이름의 메서드를 뒤에 다시 정의하면 나중 것이 이기므로, 두 대화가 같은 메서드를 고치면 git 충돌 없이 한쪽 수정이 조용히 사라진다.

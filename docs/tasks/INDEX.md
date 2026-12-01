@@ -11,6 +11,7 @@
 | ART-R04 | P0 | todo | implementer | ux-reviewer,eco-reviewer | - | 구역 소개 배너를 가운데 → 위쪽 띠로 |
 | ART-R05 | P0 | todo | implementer | ux-reviewer | - | 최소 글자 12px · 대비 4.5:1 |
 | ART-R06 | P0 | todo | implementer | ux-reviewer | - | 터치 영역 높이 40px 이상 · 안전 영역 |
+| EFF-01 | P0 | todo | implementer | - | - | 그림 데이터(base64)를 index.html 밖으로 — 개발용 소스와 배포용 한 파일 분리 |
 | ART-R07 | P1 | todo | implementer | ux-reviewer,eco-reviewer | ART-R02 | 게임 오버 화면 새로 |
 | ART-R08 | P1 | todo | implementer | ux-reviewer,eco-reviewer | - | 탈피(진화) 창: 단계 사다리 + 몸 미리보기 |
 | ART-R09 | P1 | todo | implementer | eco-reviewer,ux-reviewer | ART-R02 | 엔딩 선택 화면 연출 |
@@ -21,6 +22,7 @@
 | ART-R14 | P1 | todo | implementer | eco-reviewer | - | 정동 집게왕 결정 기둥 |
 | ART-R15 | P1 | todo | implementer | eco-reviewer,ux-reviewer | - | 최종 보스 방에 생명감 |
 | ART-R16 | P1 | todo | implementer | eco-reviewer,ux-reviewer | DEC-03 | 제목 화면 대표 그림(키 아트) |
+| EFF-02 | P1 | todo | implementer | - | EFF-01 | 덮어써진 옛 메서드 정의 정리(실행 안 되는 코드 약 4.2만 자) |
 | ART-R17 | P2 | todo | implementer | eco-reviewer | - | 독 늪·광맥 청록 채도 −20% |
 | ART-R18 | P2 | todo | implementer | ux-reviewer | - | 4:3 화면의 위아래 검은 띠 |
 | ART-R19 | P2 | todo | implementer | ux-reviewer | - | 공격 버튼이 몬스터 위에 겹침 |

@@ -11,6 +11,8 @@ DEF = re.compile(r'^ ([A-Za-z_$][\w$]*)\([^)]*\)\{', re.M)
 SKIP = {'if', 'for', 'while', 'switch', 'catch', 'function'}
 
 def counts(text):
+    a = text.find('class G extends Phaser.Scene{'); b = text.find('\n}\n', a) if a >= 0 else -1
+    if a >= 0 and b > a: text = text[a:b]
     return Counter(n for n in DEF.findall(text) if n not in SKIP)
 
 def show(ref):

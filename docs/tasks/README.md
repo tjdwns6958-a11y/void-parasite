@@ -13,7 +13,7 @@
 
 ## 카드 필드
 ```yaml
-id: ART-R10            # 접두어 = 낸 쪽 (ART = 아트 디렉터, DEC = 개발자 결정, ECO/UX = 검토자가 직접 낸 항목)
+id: ART-R10            # 접두어 = 낸 쪽·주제 (ART = 아트 디렉터, EFF = 작업 효율·토큰 절약, DEC = 개발자 결정, ECO/UX = 검토자가 직접 낸 항목)
 title: 한 줄 제목
 from_role: art-director        # 누가 냈나
 owner_role: implementer        # 누가 처리하나 (developer면 결정 대기)
