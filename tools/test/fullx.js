@@ -18,7 +18,7 @@ const [tag='full',LIN='p',N='1',SEED='1',RE='4',EXIT='200']=process.argv.slice(2
    if(i%12==0)mon.push([Math.round(t),st.zi,st.lv,st.lin,st.ch,st.tx,st.tw,st.te,st.heap]);
    // 멈춤 감시
    const sg=[st.zi,st.room,st.lv,st.lin,st.mb,st.sw].join('|');if(sg!==sig){sig=sg;sigT=t}else if(t-sigT>120&&!st.over&&!st.sw&&!st.mb&&!st.cine){const a=await p.evaluate(()=>{const s=GAME.scene.getScene('G'),S=BOTSTAT;const info=`방${s.cur.r},${s.cur.c} (${Math.round(s.pl.x)},${Math.round(s.pl.y)}) ${S.mode} pts${s.moltPts?s.moltPts():'?'} 탈피가능${['p','c','v'].filter(k=>s.nodeOk&&s.nodeOk(k)).join('')}`;
-    const ok=['p','c','v'].filter(k=>s.nodeOk&&s.nodeOk(k));if(ok.length&&s.moltPts&&s.moltPts()>=3&&s.moltSafe&&s.moltSafe()){s.moltOpen();if(s.molt){const pr=S.pickK&&S.pickK();s.molt.sel=ok.includes(pr)?pr:ok[0];s.moltDone()}return '탈피 '+info}
+    const ok=['p','c','v'].filter(k=>s.nodeOk&&s.nodeOk(k));if(ok.length&&s.moltPts&&s.moltPts()>=3&&s.moltSafe&&s.moltSafe()){s.moltOpen();if(s.molt){const pr=S.pickK&&S.pickK();s.molt.sel=ok.includes(pr)?pr:ok[0];s.moltDone(1)}return '탈피 '+info}
     const lim=(s.zi||1)>=2?5:3;if(s.lv.exit&&(s.molts||0)>=lim&&!s.mq){s.enter(s.lv.exit);for(let k=0;k<120;k++){s.pl.body.reset(400,180);s.pl.setVelocity(0,0);window.__T+=16.667;GAME.scene.update(window.__T,16.667)}return '출구로 '+info}
     const D={N:[-1,0],S:[1,0],W:[0,-1],E:[0,1]},nb=Object.keys(D).filter(k=>s.cur.d[k]).map(k=>s.lv.at(s.cur.r+D[k][0],s.cur.c+D[k][1])).filter(Boolean);if(nb.length){const b=nb[Math.floor(Math.random()*nb.length)];s.enter(b);s.pl.body.reset(400,180);s.pl.setVelocity(0,0);return '옆 방으로 '+info}return '그대로 '+info});
    (FBX.ast=FBX.ast||[]).push(`${Math.round(t)}초 봇 보조: ${a}`);sigT=t}

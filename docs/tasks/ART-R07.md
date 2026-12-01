@@ -7,7 +7,7 @@ review_roles:
 - ux-reviewer
 - eco-reviewer
 priority: P1
-status: todo
+status: done
 depends_on:
 - ART-R02
 where:
@@ -32,6 +32,17 @@ feedback:
 - role: ux-reviewer
   note: 이름표 대비·팁 줄바꿈·버튼 간격
   adopted: 'yes'
+- role: eco-reviewer
+  note: 'tint는 채도를 못 뺌 → 흑백 필터 · 균사 실이 아래로 곧게 → 옆으로 퍼짐+가지+끝 점 · 바닥 얼룩 · 꺾임 키우기 · 입자 자리 다시 뽑기'
+  adopted: 'yes'
+- role: ux-reviewer
+  note: '통과. "제목으로" 테두리 2px가 포커스처럼 보임 → 1px #5a4a80 · Enter = 다시 시작'
+  adopted: 'yes'
+- role: implementer
+  note: '시안의 매끈한 원형 빛(그라데이션)은 빼고 픽셀 입자·균사만 씀(DEC-02 픽셀 해상도 원칙 미리 따름). 이름표는 최소 글자 규칙(R05)대로 12px'
+  adopted: 'spec'
 ---
 
 시안 코드: docs/art/release/mockpatch.js M2
+
+구현: v155 — end() 다시 짬: 쓰러진 몸(지금 몸 그림·흑백·꼬리 꺾임)·바닥 얼룩·균사 실·공허 입자, 기록 칸, 다음엔 팁 판, 다시 시작/제목으로. 전후 그림 docs/v155/

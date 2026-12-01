@@ -256,15 +256,17 @@
     ['ONE', 'TWO', 'THREE'].forEach((key, i) => {
       if (J(k[key])) this.moltTap(24 + i * 254 + 100, 200);
     });
+    // 확인 창이 떠 있으면 키보드는 확인 창이 받음
+    if (M.cf || Date.now() - (this.askT || 0) < 300) return;
     if (J(k.ENTER)) this.moltDone();
     else if (J(k.ESC)) this.moltClose();
   }
   // 탈피 창 터치 처리
   moltTap(x, y) {
     const M = this.molt;
-    if (!M) return;
-    if (Math.abs(x - 705) < 65 && Math.abs(y - 36) < 16) return this.moltDone();
-    if (Math.abs(x - 580) < 48 && Math.abs(y - 36) < 16) return this.moltClose();
+    if (!M || M.cf || Date.now() - (this.askT || 0) < 200) return;
+    if (Math.abs(x - 705) < 65 && Math.abs(y - 36) < 20) return this.moltDone();
+    if (Math.abs(x - 580) < 48 && Math.abs(y - 36) < 20) return this.moltClose();
     if (y > 72 && y < 344) {
       const i = Math.floor((x - 24) / 254);
       if (i < 0 || i > 2) return;
@@ -281,17 +283,53 @@
   // 탈피 창 닫기
   moltClose() {
     if (!this.molt) return;
+    this.moltAskX();
     this.molt.o.forEach(o => o.destroy());
     this.molt = null;
   }
-  // 탈피 확정: 재료 쓰고 계통 단계 올림
-  moltDone() {
+  // 탈피 확인 창 닫기
+  moltAskX() {
+    const M = this.molt;
+    if (M && M.cf) {
+      M.cf.close();
+      M.cf = null;
+    }
+  }
+  // 탈피 확정: 재료 쓰고 계통 단계 올림(ok = 확인 창에서 이미 확인함)
+  moltDone(ok) {
     const M = this.molt;
     if (!M) return;
     if (!M.sel) {
       this.pop('진화할 계통을 고를 것', 400, 150);
       return;
     }
+    // 처음 누르면 확인 창, 확인 창에서 한 번 더(탈피 단추·Enter·패드)면 확정
+    if (!M.cf && !ok) {
+      const k = M.sel,
+        kb = !this.sys.game.device.input.touch,
+        nm = ND[k][this.lin[k]][0],
+        jo = (nm.charCodeAt(nm.length - 1) - 0xac00) % 28;
+      M.cf = this.askBox(
+        410,
+        LN[k] + ' ' + (this.lin[k] + 1) + '단계 · ' + nm + (jo > 0 && jo != 8 ? '으로' : '로') + ' 탈피할까?',
+        '재료를 쓰고 되돌릴 수 없다',
+        kb ? '탈피 (Enter)' : '탈피',
+        kb ? '다시 고르기 (Esc)' : '다시 고르기',
+        () => {
+          M.cf = null;
+          this.moltDone(1);
+        },
+        () => (M.cf = null),
+        1
+      );
+      return;
+    }
+    // 패드로 확인 창에서 한 번 더 누르면 확정(뜬 지 0.25초 안의 연타는 무시)
+    if (M.cf && !ok) {
+      M.cf.yes();
+      return;
+    }
+    this.moltAskX();
     const k = M.sel,
       c = this.lcost(k);
     if (k == 'p') this.spO += c;
