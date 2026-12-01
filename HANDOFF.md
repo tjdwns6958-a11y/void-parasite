@@ -1,6 +1,6 @@
 # 인수인계 (HANDOFF)
 
-마지막 갱신: 2026-12-01 (v155 머지 직후, 총괄 대화). 예전 인수인계서(v33~v152 버전 표, 개발자가 고른 것)는 `archive/HANDOFF_v153이전.md`.
+마지막 갱신: 2026-12-01 (v157 머지, 총괄 대화). 예전 인수인계서(v33~v152 버전 표, 개발자가 고른 것)는 `archive/HANDOFF_v153이전.md`.
 
 ## 1. 지금 상태
 
@@ -8,8 +8,8 @@
 |---|---|
 | 게임 | 「공허 기생충」 — Phaser 3.80.1 로그라이크. 결과물은 `index.html` 한 파일. 비상업 연습 프로젝트 |
 | 공개된 게임 | **v151** — https://claude.ai/artifact/RZmtXTGqQ3PD3PVqK8bLTG (slug `c6eecabb-06ef-4ea9-86f0-7f1e2915759f`, public) |
-| 코드 | **v155 (`main`, 아직 공개 안 함)**. v154 = 출시 UI P0 카드 ART-R01~R06(PR #29), v155 = ART-R07 게임 오버 화면 · R11 확인 창(PR #30). 기록 DEVLOG 141·142절, 전후 그림 `docs/v154/`·`docs/v155/` |
-| 다음 할 일 | ① 남은 P1 카드 R08(탈피 창 단계 사다리)·R10(출구 금색)·R12(입력 방식별 안내) → R09(엔딩)·R13~R15(배경·보스 방). R16은 DEC-03 결정 뒤 ② P2 카드 R17~R22 ③ 미룬 것: 가로 안전 영역(가장자리 HUD만 안쪽으로 — CSS 여백은 화면을 0.94배로 줄여 되돌렸음) · 몬스터 Lv 표시가 HUD '포식 0/20'과 겹침 ④ (예전 목록) 그림 시안 채택분 `dev/proposals/` · 옛 보스 조각 `src/scene/bosses/legacy.js` 정리 |
+| 코드 | **v157 (`main`, 아직 공개 안 함)**. v154 = 출시 UI P0 카드 ART-R01~R06(PR #29), v155 = ART-R07 게임 오버 · R11 확인 창(PR #30), v156 = [아트팀] R10 출구 금색·R13·R14(PR #31), v157 = R08 탈피 창 사다리·몸 미리보기 · R12 입력 방식별 안내. 기록 DEVLOG 141~144절, 그림 `docs/v154/`·`docs/v155/`·`docs/v157/` |
+| 다음 할 일 | ① 남은 P1 카드 R09(엔딩)·R15(최종 보스 방). R10·R13·R14는 status review(아트팀 v156 적용분 — 검토 받아 done으로). R16은 DEC-03 결정 뒤. 미룸: 공허 계통 '마디 사이 빛 틈' 그림(R08 eco 지적) ② P2 카드 R17~R22 ③ 미룬 것: 가로 안전 영역(가장자리 HUD만 안쪽으로 — CSS 여백은 화면을 0.94배로 줄여 되돌렸음) · 몬스터 Lv 표시가 HUD '포식 0/20'과 겹침 ④ (예전 목록) 그림 시안 채택분 `dev/proposals/` · 옛 보스 조각 `src/scene/bosses/legacy.js` 정리 |
 | 결정 대기(개발자) | DEC-01 공개 게임을 다시 배포할지(카드 제목은 v152지만 지금 `main`은 v155) · DEC-02 eco-reviewer 기준표 2개 추가(v155 게임 오버는 ①'픽셀 해상도' 원칙을 미리 따랐음) · DEC-03 대표 그림 방식 |
 | 역할별 할 일 | 작업 카드 `docs/tasks/` — `python3 tools/tasks.py --owner implementer --status todo`(할 일) · `--owner developer`(결정 대기) |
 | 동시 작업 | `docs/WORKING.md` (구현은 한 번에 한 대화) |
@@ -52,6 +52,7 @@ archive/                  옛 패치(dev/vNNN)·일회성 스크립트·DEVLOG v
 | `wTip(x, y, 글, 색, re, 대상, dy)` · `wTipX` · `flBusy` · `flPlace` | `src/scene/floor.js` | 물체 위 첫 설명 글(한 번에 하나, 화면 안쪽 8px, 오른쪽 아래 터치 버튼 자리 피함, 대상을 따라감) · 떠오르는 글끼리 겹치지 않게 비켜 놓기 |
 | `ST()` 최소 12px | `src/core/config.js` | 12px보다 작은 글자는 만들지 않는다. 흐린 글은 `#a39bbd`(4.5:1 이상), 더 흐린 글은 `#958cb2` |
 | `this.znT` | `src/scene/core.js` `nextZone` | 구역 소개 띠가 떠 있는 동안: 생태 관찰을 기록하지 않음, 화면 위 관찰 줄 미룸 |
+| `inMode()` · `window.__vpIn` | `src/scene/ui_title.js` · `src/boot.js` | 마지막 입력 방식 'kb'·'touch'·'pad'. 조작 안내 글은 `{touch:…, pad:…, kb:…}[this.inMode()]`로. `device.input.touch`로 고르지 말 것 |
 | `window.__vpDev` | 일시정지 | 개발용 '⌨ 코드'(보스 바로 플레이) 단추는 이 값이 있을 때만 |
 
 ### 시험할 때 주의
@@ -82,7 +83,7 @@ archive/                  옛 패치(dev/vNNN)·일회성 스크립트·DEVLOG v
 
 ```
 공허 기생충 게임 작업을 이어서 하자. 너는 게임 총괄이야. GitHub tjdwns6958-a11y/void-parasite 저장소의
-HANDOFF.md와 docs/CODEMAP.md를 먼저 읽어 줘. 코드는 v155(main)야.
-남은 작업 카드(python3 tools/tasks.py --owner implementer --status todo)를 R08·R10·R12부터 이어서 하고,
+HANDOFF.md와 docs/CODEMAP.md를 먼저 읽어 줘. 코드는 v157(main)야.
+남은 작업 카드(python3 tools/tasks.py --owner implementer --status todo)를 R09·R15부터 이어서 하고,
 검토 반영·시험·머지까지 직접 해. 결정이 필요한 DEC 카드만 나한테 물어봐.
 ```

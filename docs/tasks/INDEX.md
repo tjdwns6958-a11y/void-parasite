@@ -5,9 +5,7 @@
 | DEC-01 | P0 | needs-decision | developer | - | - | 공개 게임을 v152로 다시 배포할지 |
 | DEC-02 | P0 | needs-decision | developer | - | - | eco-reviewer 기준표에 2개 추가할지 |
 | DEC-03 | P0 | needs-decision | developer | - | - | 대표 그림(R16) 만드는 방식 |
-| ART-R08 | P1 | todo | implementer | ux-reviewer,eco-reviewer | - | 탈피(진화) 창: 단계 사다리 + 몸 미리보기 |
 | ART-R09 | P1 | todo | implementer | eco-reviewer,ux-reviewer | ART-R02 | 엔딩 선택 화면 연출 |
-| ART-R12 | P1 | todo | implementer | ux-reviewer | - | 입력 방식별 안내 |
 | ART-R15 | P1 | todo | implementer | eco-reviewer,ux-reviewer | - | 최종 보스 방에 생명감 |
 | ART-R16 | P1 | todo | implementer | eco-reviewer,ux-reviewer | DEC-03 | 제목 화면 대표 그림(키 아트) |
 | ART-R17 | P2 | todo | implementer | eco-reviewer | - | 독 늪·광맥 청록 채도 −20% |
@@ -27,4 +25,6 @@
 | ART-R05 | P0 | done | implementer | ux-reviewer | - | 최소 글자 12px · 대비 4.5:1 |
 | ART-R06 | P0 | done | implementer | ux-reviewer | - | 터치 영역 높이 40px 이상 · 안전 영역 |
 | ART-R07 | P1 | done | implementer | ux-reviewer,eco-reviewer | ART-R02 | 게임 오버 화면 새로 |
+| ART-R08 | P1 | done | implementer | ux-reviewer,eco-reviewer | - | 탈피(진화) 창: 단계 사다리 + 몸 미리보기 |
 | ART-R11 | P1 | done | implementer | ux-reviewer | - | 되돌릴 수 없는 버튼 확인 |
+| ART-R12 | P1 | done | implementer | ux-reviewer | - | 입력 방식별 안내 |

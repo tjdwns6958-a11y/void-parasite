@@ -288,17 +288,20 @@
     M.cv[i].forEach((o, j) => {
       const n = 4 - j;
       o.setTexture(key == 'p0c0v0' ? (n ? 'ws' + n : 'wh') : n ? 'ws' + n + '_' + key : 'wh_' + key)
-        .setPosition(cx + 16 - n * 9, by)
+        .setPosition(cx + 16 - n * 9, (o.by = by))
         .setScale(1.25)
         .setAlpha(lk ? 0.45 : 1);
     });
-    M.cl[i].setPosition(cp ? x0 + 74 : cx, cp ? y0 + h - 14 : Math.min(by + 24, 326)).setText(L[k] >= 3 ? '계통 완성' : lk ? '지금은 고를 수 없음' : sel ? '이 모습으로 탈피' : '고르면 이 모습으로').setColor(sel ? '#ffe066' : '#a39bbd');
+    M.cl[i].setPosition(cp ? x0 + 74 : cx, cp ? y0 + h - 14 : Math.min(by + 24, 326)).setText(L[k] >= 3 ? '계통 완성' : lk ? '지금은 고를 수 없음' : MPART[k][L[k]]).setColor(sel ? '#ffe066' : '#a39bbd');
   }
   // 탈피 창 조작(키보드)·미리보기 몸
   moltU(t) {
     const M = this.molt,
       k = this.k,
-      J = Phaser.Input.Keyboard.JustDown;
+      J = Phaser.Input.Keyboard.JustDown,
+      si = LK.indexOf(M.sel);
+    // 고른 카드의 몸만 숨쉬듯 흔들림(나머지는 정지 → 고른 카드가 두드러짐)
+    if (si >= 0) M.cv[si].forEach((o, j) => o.setY(o.by + Math.sin(t / 200 + 4 - j) * 1.5));
     const bs = 1.5 * (M.bs || 1),
       fl = (M.sel ? { ...this.lin, [M.sel]: this.lin[M.sel] + 1 } : this.lin).v >= 3 ? 1.3 : 1;
     M.pv.forEach((o, i) => {
