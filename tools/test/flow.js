@@ -22,6 +22,7 @@ await S(()=>{const s=GAME.scene.scenes[0];const m=s.cur.en.find(e=>e.k=='sw');if
 for(let i=0;i<40&&!r.over;i++){await W(1000);r=await S(()=>{const s=GAME.scene.scenes[0];return {over:!!s.over,cine:!!s.cine}})}
 await W(3000);await st('엔딩 선택');await p.screenshot({path:`${OUT}/flow_${K}_5.png`});
 await p.mouse.click(K=='v'?622:178,180);await W(4000);await st('엔딩 고름 → 기록 카드');await p.screenshot({path:`${OUT}/flow_${K}_6.png`});
-const btn=await S(()=>{const s=GAME.scene.scenes[0];const t=s.children.list.find(o=>o.type==='Text'&&/처음부터|다시/.test(o.text||''));return t?[t.x,t.y,t.text]:null});log.push('다시 버튼 '+JSON.stringify(btn));
+// 기록 카드 단추는 연출 뒤에 나타나므로 최대 5초 동안 0.25초마다 찾는다
+let btn=null;for(let i=0;i<20&&!btn;i++){btn=await S(()=>{const s=GAME.scene.scenes[0];const t=s.children.list.find(o=>o.type==='Text'&&o.visible!==false&&o.active!==false&&/처음부터|다시/.test(o.text||''));return t?[t.x,t.y,t.text]:null});if(!btn)await W(250)}log.push('다시 버튼 '+JSON.stringify(btn));
 if(btn){await p.mouse.click(btn[0],btn[1]);await W(5000);await st('처음부터')}
 console.log(K,log.join('\n'),'\nerrs',errs);await b.close()})();

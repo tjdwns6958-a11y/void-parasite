@@ -8,7 +8,7 @@
 |---|---|
 | 게임 | 「공허 기생충」 — Phaser 3.80.1 로그라이크. 결과물은 `index.html` 한 파일. 비상업 연습 프로젝트 |
 | 공개된 게임 | **v151** — https://claude.ai/artifact/RZmtXTGqQ3PD3PVqK8bLTG (slug `c6eecabb-06ef-4ea9-86f0-7f1e2915759f`, public) |
-| 코드 | **v153 (검토 중, 아직 공개 안 함)** = 아트팀 v152(포자 풀숲 테두리) + 구현 v152(유생 끼임·칠성장어 배고픔·진드기 재생·땅울음 알림·개구리 재생) + v153(2구역 먹이 관계 8개 → 22개, 도감 1/2구역 탭). 설계서 `docs/v153/DESIGN.md` |
+| 코드 | **v153 (검토 중, 아직 공개 안 함)** = v152(아트: 포자 풀숲 테두리) + v152(생태: 유생 끼임·칠성장어 배고픔·진드기 재생·땅울음 알림·개구리 재생) + v153(2구역 먹이 관계 8개 → 22개, 도감 1/2구역 탭). 설계서 `docs/v153/DESIGN.md` |
 | 다음 할 일 | ① v152·v153 검토 마무리 ② v154: 그림 시안 채택분(`dev/proposals/` — 감시자 B · 산호 2차 A · 빛 포자 A · 유생 B · 산호충 A, 생성 스크립트 `tools/v116_sdf/v154_*.py`) + 생태 소리 ③ 옛 보스 조각 `src/scene/bosses/legacy.js` 정리 |
 | 역할별 할 일 | 작업 카드 `docs/tasks/` — `python3 tools/tasks.py --owner implementer --status todo`(할 일) · `--owner developer`(결정 대기) |
 | 동시 작업 | `docs/WORKING.md` (구현은 한 번에 한 대화) |
@@ -44,7 +44,7 @@ archive/                  옛 패치(dev/vNNN)·일회성 스크립트·DEVLOG v
 
 ## 4. 공개 · 커밋
 
-- **공개는 머지한 뒤 `main`에서만.** `mcp__claude-artifacts__publish_files` — slug 위 값, `base_version`은 `get_artifact`로 확인한 최신 버전 id, `shared_live:"public"`, `artifact_title`은 현재 제목, `title` "공허 기생충 vNNN", files `[{as:"index.html", path:<빌드한 index.html 절대 경로>}]`.
+- **공개는 머지한 뒤 `main`에서만.** `mcp__claude-artifacts__publish_files` — slug 위 값, `base_version`은 `get_artifact`로 확인한 최신 버전 id, `shared_live:"public"`, `artifact_title`은 현재 제목, `title` "공허 기생충 vNNN", files `[{as:"index.html", path:<dist/index.html 절대 경로>}]` — 공개할 파일은 `python3 tools/build.py --min`으로 만든 `dist/index.html`(줄 앞 공백·주석 줄 제거, 약 1.0MB). 시험은 보통 빌드(`index.html`)로 한다.
 - 세션이 정해 준 작업 브랜치에 커밋 → 초안 PR → 개발자가 `main`에 머지. PR은 작게.
 - 커밋 메시지 끝 줄은 그 세션의 안내를 따른다.
 

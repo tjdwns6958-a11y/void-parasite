@@ -18,6 +18,7 @@
 | 하는 일 | 명령 |
 |---|---|
 | 빌드 | `python3 tools/build.py` (버전 올리기: `--ver v154`) |
+| 배포용 빌드 | `python3 tools/build.py --min` → `dist/index.html`(공개할 때만) |
 | 표준 시험 | `tools/test/run.sh` (빌드 + 방 훑기 + 흐름 p/c/v, `ECO=1`이면 생태 10분) |
 | 봇 전체 플레이 | `ASSIST=1 node tools/test/fullx.js 태그 p 2 1501 0` → `$OUT/rounds/태그/*.json` |
 | 생태 시뮬레이션 | `node tools/test/ecosim.js index.html 시드 구역 분` |
