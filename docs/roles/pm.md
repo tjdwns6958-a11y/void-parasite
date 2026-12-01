@@ -19,13 +19,11 @@
 - **문서**: `CLAUDE.md`(모든 대화가 자동으로 읽으니 짧게) · `docs/roles/*.md` · `docs/CODEMAP.md`(`python3 tools/codemap.py`로 다시 만듦) · `docs/tasks/README.md` · `README.md`. DEVLOG가 길어지면 오래된 절을 `archive/DEVLOG_*.md`로 옮기고 요약표만 남긴다.
 - **일 흐름**: 역할 사이의 요청은 모두 작업 카드(`docs/tasks/`). 다른 곳(이슈·브랜치 안 문서)에 온 요청은 카드로 옮겨 적는다. 버전 번호 겹침·WORKING.md 줄 남음 같은 꼬임을 정리한다.
 - **정리할 때 에이전트 순서는 `docs/AGENT_USE.md` 4절**: 진단(`doc-economy-reviewer`·`code-structure-reviewer`) → 계획 → 정리 → **머지 전 `doc-fidelity-reviewer`로 내용 보존 검증**(빠지거나 약해진 규칙·처음 읽기 시험).
-- **코드를 정리할 때**(동작 그대로): WORKING.md에 줄을 적고 시작, 정리 전후를 문법 트리로 비교하거나 `ECO=1 tools/test/run.sh`로 확인. 메서드를 지울 때는 살아 있는 진입점에서 닿지 않는 것만.
+- **코드를 정리할 때**(동작 그대로): WORKING.md에 줄을 적고 시작, 정리 전후를 문법 트리로 비교(`python3 tools/astdiff.py 기준커밋 HEAD`)하거나 `ECO=1 tools/test/run.sh`로 확인. 메서드를 지울 때는 살아 있는 진입점에서 닿지 않는 것만.
 - PM이 낸 PR(문서·도구)은 충돌 없음·`tasks.py --check` 통과를 확인하고 PM이 머지한다(2026-12-01 개발자 결정: 개발자 개입은 최소로). `src/`를 바꾼 PR은 `tools/test/run.sh` 통과 뒤.
 
 ## 지금 상태 (2026-12-01 마감 — 다음 PM 대화가 여기서 시작)
-- **할 일: `python3 tools/tasks.py --inbox pm` → PM-01(문서 정리 1단계) · PM-02(대화 마무리 규칙) · PM-03(`tools/astdiff.py`)** 순서. 각 카드 `--owner pm --full`에 spec·acceptance가 있다.
-- 정리 순서는 `docs/AGENT_USE.md` 4절: 진단은 이미 끝남(2026-12-01 `doc-economy-reviewer`·`code-structure-reviewer` 결과가 카드 spec에 들어 있음 — 다시 부르지 말 것) → 정리 → **머지 전 `doc-fidelity-reviewer`**.
-- 넘긴 일: 코드 정리 PM-04(옛 보스 코드)·PM-05(큰 파일 나누기)·PM-06(거대 메서드) → 구현(`implementer`), 아트 문서 PM-07 → 아트팀. 상태는 `python3 tools/tasks.py --from pm`.
-- 개발자 미확정(추천안으로 카드에 적음): 마무리 기준 약 30턴 · 아트 문서는 아트팀 몫 · 코드 정리는 구현 몫. 바꾸라고 하면 카드를 고친다.
-- 그 밖의 후보: `docs/v27`~`docs/v112`·`docs/sim`·`docs/tests`(약 58MB)를 `archive/`로 — 개발자에게 물어볼 것.
-- 지난 일(자세한 건 DEVLOG 140·146절): 코드 정리(PR #24·#26) · 역할별 인수인계서(#39) · 비평 에이전트 3종(#41·#42) · `docs/AGENT_USE.md`(#42).
+- **끝낸 일**: PM-01(문서 정리 1단계 — CLAUDE.md 3KB·`docs/PLUGINS.md`·`implementer_ref.md`·CODEMAP 색인·`[훅:]` 표시, PR #46) · PM-02(대화 마무리 규칙, PR #46) · PM-03(`tools/astdiff.py`). 기록 DEVLOG 149절.
+- **할 일**: `--inbox pm`은 비었다. 넘긴 일 PM-04(옛 보스 코드)·PM-05(큰 파일 나누기, 이제 PM-03 끝나 시작 가능 — 검증은 `astdiff.py`)·PM-06 → 구현, PM-07(아트 문서) → 아트팀. 상태는 `python3 tools/tasks.py --from pm`.
+- **개발자 미확정(추천안으로 적음)**: 마무리 기준 약 30턴(`CLAUDE.md`·`HANDOFF.md` 두 곳) · 아트 문서는 아트팀 몫 · 코드 정리는 구현 몫. 그 밖의 후보: `docs/v27`~`docs/v112`·`docs/sim`·`docs/tests`(약 58MB)를 `archive/`로 — 개발자에게 물어볼 것. 옛 '다음 할 일' 목록(DEVLOG 142절 뒤, v154 무렵에서 멈춤)의 개발자 확인 항목 정리도 후보.
+- 지난 일(자세한 건 DEVLOG 140·146·148·149절): 코드 정리(PR #24·#26) · 역할별 인수인계서(#39) · 비평 에이전트 3종(#41·#42) · `docs/AGENT_USE.md`(#42) · 문서 정리 1단계(#46).
