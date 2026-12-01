@@ -19,7 +19,7 @@
 7. commit-commands: 커밋·push·PR 만들기를 짧은 명령으로
 
 - 고른 플러그인만 쓴다. 대화 시작 때 `true`인 것만 불러와진다(도중에 켜고 끌 수 없음). 꺼진 것을 고르면 이번엔 못 쓴다고 알리고, `true`로 바꿔 다음 대화부터 켤지 묻는다. 목록이 바뀌면 위 목록도 고친다.
-- 2026-12-01 저녁 기준(기능 개발 단계): Design · playwright · feature-dev · claude-md-management · commit-commands 켜짐, frontend-design · code-simplifier 꺼짐. 추천 조합: 정리 단계는 playwright · claude-md-management · code-simplifier · commit-commands, 기능 개발 단계는 code-simplifier 대신 feature-dev.
+- 2026-12-01 기준(**정리 단계** — 개발자 지시로 정리에 필요한 것만 켬): playwright · claude-md-management · code-simplifier · commit-commands 켜짐, Design · frontend-design · feature-dev 꺼짐. 기능 개발 단계로 돌아가면 code-simplifier 대신 feature-dev(화면 검토가 필요하면 Design도) 켠다.
 - **새 대화는 클라우드 환경 `void-parasite`로 연다(반드시).** 기본 환경에서는 `true`여도 플러그인이 불러와지지 않는다. `void-parasite` 환경의 시작 스크립트가 `true`인 플러그인을 설치한다(켜고 끌 때는 `settings.json`만 고치면 됨). 네트워크는 GitHub·`cdnjs.cloudflare.com`·패키지 저장소·MCP 서버만 허용. 스크립트·허용 주소는 claude.ai Settings → Environments.
 - 첫 응답에서 스킬 목록에 플러그인 스킬이 실제로 있는지 확인하고, 없으면 알리고 환경이 `void-parasite`인지 확인한다.
 - playwright가 없으면 화면 촬영은 컨테이너의 Playwright 라이브러리(`require('playwright')`)로, Design이 없으면 화면·UX 검토는 검토 에이전트가 대신한다(보고에 적는다).
