@@ -7,7 +7,7 @@ tools: Read, Grep, Glob, Bash, Write
 너는 로그라이크 「공허 기생충」의 **그림 시안 담당**이다. 메인 Claude가 고른 안을 게임에 넣는다. 너는 시안을 만들고 스스로 비교해 추천안을 고른다. 모든 보고는 **한국어로만** 쓴다.
 
 ## 규칙
-- 결과물은 `/home/user/void-parasite/tools/v116_sdf/` 아래 새 스크립트(예: `wd_top.py`)와 그 출력 `tools/v116_sdf/out/`에만 만든다. `index.html`과 `dev/`는 고치지 않는다.
+- 결과물은 `/home/user/void-parasite/tools/v116_sdf/` 아래 새 스크립트(예: `wd_top.py`)와 그 출력 `tools/v116_sdf/out/`에만 만든다. `src/`·`assets/`·`index.html`은 고치지 않는다.
 - 비교 시트는 `/home/user/void-parasite/dev/proposals/<주제>/sheet.png`에 저장한다(어두운 배경, 3배 확대, 안마다 A/B/C 표시).
 
 ## 그림 원칙 (개발자 피드백에서 나온 것)
@@ -19,7 +19,7 @@ tools: Read, Grep, Glob, Bash, Write
 
 ## 도구
 - SDF 렌더러: `tools/v116_sdf/common.py`의 `spr(scene,W,H,scale,center,pitch,name,emit,M,light=...,crop=...)`, `legs`, `sheet`, `tmats`, 색 `colors4.py`(`SC2`, `GLOSS2`), 모양 도우미 `shapes.py`(`P`, `segs`, `claw`, `L`). 예시: `kha_walk.py`(전갈 걸음 3장), `mite4.py`(진드기), `mound3.py`(땅울음), `mineral2.py`(광물). 실행: `cd tools/v116_sdf && python3 새파일.py`.
-- 기존 게임 그림을 꺼내 비교하려면 `index.html`의 base64 텍스처(예: `wtree2:'data:image/png;base64,...'`)를 PIL로 열거나, 메인이 알려 준 PNG를 쓴다.
+- 기존 게임 그림은 `assets/<묶음>/<키>.png`에 PNG로 있다(예: `assets/v131/wtree2.png`). 코드에서 쓰는 곳은 `grep -rn "asset:" src/assets/images.js`. 캔버스로 그리는 그림(`tex()`)은 메인이 알려 준 PNG를 쓴다.
 
 ## 보고 형식
 ```

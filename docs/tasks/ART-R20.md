@@ -10,7 +10,7 @@ status: todo
 depends_on: []
 where: []
 evidence:
-- dev/v152/img/audit_z1.png
+- archive/dev/v152/img/audit_z1.png
 spec:
 - 새 관계를 처음 봤을 때만 3초
 acceptance: []
