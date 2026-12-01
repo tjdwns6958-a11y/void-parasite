@@ -1,6 +1,6 @@
 # 인수인계 (HANDOFF)
 
-마지막 갱신: 2026-12-01 (v157 머지, 총괄 대화). 예전 인수인계서(v33~v152 버전 표, 개발자가 고른 것)는 `archive/HANDOFF_v153이전.md`.
+마지막 갱신: 2026-12-01 (v158 머지, 총괄 대화). 예전 인수인계서(v33~v152 버전 표, 개발자가 고른 것)는 `archive/HANDOFF_v153이전.md`.
 
 ## 1. 지금 상태
 
@@ -8,8 +8,8 @@
 |---|---|
 | 게임 | 「공허 기생충」 — Phaser 3.80.1 로그라이크. 결과물은 `index.html` 한 파일. 비상업 연습 프로젝트 |
 | 공개된 게임 | **v151** — https://claude.ai/artifact/RZmtXTGqQ3PD3PVqK8bLTG (slug `c6eecabb-06ef-4ea9-86f0-7f1e2915759f`, public) |
-| 코드 | **v157 (`main`, 아직 공개 안 함)**. v154 = 출시 UI P0 카드 ART-R01~R06(PR #29), v155 = ART-R07 게임 오버 · R11 확인 창(PR #30), v156 = [아트팀] R10 출구 금색·R13·R14(PR #31), v157 = R08 탈피 창 사다리·몸 미리보기 · R12 입력 방식별 안내. 기록 DEVLOG 141~144절, 그림 `docs/v154/`·`docs/v155/`·`docs/v157/` |
-| 다음 할 일 | ① 남은 P1 카드 R09(엔딩)·R15(최종 보스 방). R10·R13·R14는 status review(아트팀 v156 적용분 — 검토 받아 done으로). R16은 DEC-03 결정 뒤. 미룸: 공허 계통 '마디 사이 빛 틈' 그림(R08 eco 지적) ② P2 카드 R17~R22 ③ 미룬 것: 가로 안전 영역(가장자리 HUD만 안쪽으로 — CSS 여백은 화면을 0.94배로 줄여 되돌렸음) · 몬스터 Lv 표시가 HUD '포식 0/20'과 겹침 ④ (예전 목록) 그림 시안 채택분 `dev/proposals/` · 옛 보스 조각 `src/scene/bosses/legacy.js` 정리 |
+| 코드 | **v158 (`main`, 아직 공개 안 함)**. v154 = 출시 UI P0 카드 ART-R01~R06(PR #29), v155 = ART-R07 게임 오버 · R11 확인 창(PR #30), v156 = [아트팀] R10 출구 금색·R13·R14(PR #31), v157 = R08 탈피 창 사다리·몸 미리보기 · R12 입력 방식별 안내(PR #35), v158 = R09 엔딩 선택 연출. 기록 DEVLOG 141~145절, 그림 `docs/v154/`·`v155/`·`v157/`·`v158/` |
+| 다음 할 일 | ① 남은 P1 카드 R15(최종 보스 방 — 아트팀 소품 4안·추천 B+C 있음, `docs/art/r15/`). R10·R13·R14는 status review(아트팀 v156 적용분 — 검토 받아 done으로). R16은 DEC-03 결정 뒤. 미룸: 공허 계통 '마디 사이 빛 틈' 그림(R08 eco 지적) ② P2 카드 R17~R22 ③ 미룬 것: 가로 안전 영역(가장자리 HUD만 안쪽으로 — CSS 여백은 화면을 0.94배로 줄여 되돌렸음) · 몬스터 Lv 표시가 HUD '포식 0/20'과 겹침 ④ (예전 목록) 그림 시안 채택분 `dev/proposals/` · 옛 보스 조각 `src/scene/bosses/legacy.js` 정리 |
 | 결정 대기(개발자) | DEC-01 공개 게임을 다시 배포할지(카드 제목은 v152지만 지금 `main`은 v155) · DEC-02 eco-reviewer 기준표 2개 추가(v155 게임 오버는 ①'픽셀 해상도' 원칙을 미리 따랐음) · DEC-03 대표 그림 방식 |
 | 역할별 할 일 | 작업 카드 `docs/tasks/` — `python3 tools/tasks.py --owner implementer --status todo`(할 일) · `--owner developer`(결정 대기) |
 | 동시 작업 | `docs/WORKING.md` (구현은 한 번에 한 대화) |
@@ -83,7 +83,7 @@ archive/                  옛 패치(dev/vNNN)·일회성 스크립트·DEVLOG v
 
 ```
 공허 기생충 게임 작업을 이어서 하자. 너는 게임 총괄이야. GitHub tjdwns6958-a11y/void-parasite 저장소의
-HANDOFF.md와 docs/CODEMAP.md를 먼저 읽어 줘. 코드는 v157(main)야.
-남은 작업 카드(python3 tools/tasks.py --owner implementer --status todo)를 R09·R15부터 이어서 하고,
+HANDOFF.md와 docs/CODEMAP.md를 먼저 읽어 줘. 코드는 v158(main)야.
+남은 작업 카드(python3 tools/tasks.py --owner implementer --status todo)를 R15부터 이어서 하고,
 검토 반영·시험·머지까지 직접 해. 결정이 필요한 DEC 카드만 나한테 물어봐.
 ```
