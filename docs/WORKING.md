@@ -5,7 +5,7 @@
 
 | 대화 주제 | 브랜치 | 예약 버전 | 건드리는 메서드·영역 | 시작 |
 |---|---|---|---|---|
-| 코드 정리(PM) — `docs/handoff/CLEANUP_REQUEST.md` | `ccr-84c3f22c-uycxzn` | v153 유지(동작 변경 없음) | `index.html` 전체 → `src/` 분리·빌드, `dev/`·`tools/` 이동, 문서 | 2026-12-01 |
+| 생태 검토 묶음 마무리 + 그림·생태 소리(구현) | `ccr-f7e25b8b-06o06t` | v154 | `src/gfx/zone2.js`·`src/scene/monsters/{gna,zone2}.js`·`src/sys/sound.js`·`src/hooks/`·`assets/` (감시자·산호·빛 포자·유생·산호충 그림, 생태 행동 소리) | 2026-12-01 |
 
 ## 구현하지 않는 대화 (점검·시안·문서만)
 - 아트 디렉터 대화 — `docs/art/` 문서·그림만 고침. 인계서 `docs/art/IMPL_HANDOFF.md`.
