@@ -132,6 +132,8 @@
     this.input.keyboard.off('keydown-ESC');
     this.input.keyboard.on('keydown-P', () => this.pz());
     this.input.keyboard.on('keydown-ESC', () => {
+      // 확인 창이 떠 있으면 Esc는 확인 창만 닫음(닫기는 확인 창이 직접 처리)
+      if (this.askO || Date.now() - (this.askT || 0) < 50) return;
       if (!this.molt) this.pz();
     });
     this.vig = null;
@@ -1409,56 +1411,83 @@
       cy = 92;
     this.add.rectangle(400, 180, 800, 360, 0x07040e, 0.97).setDepth(D);
     const g = this.add.graphics().setDepth(D + 0.5);
-    // 쓰러진 몸: 지금 몸의 그림(진화 모양 그대로)을 회색으로, 꼬리 두 마디는 꺾이고 마디 사이가 벌어짐
+    // 바닥 얼룩: 2px 계단으로 몸 아래에 깔린 어두운 자국 + 젖은 자국 3개
+    g.fillStyle(0x1a1424, 0.6);
+    for (let r = 0; r < 5; r++) {
+      const w = [56, 76, 88, 80, 60][r];
+      g.fillRect(Math.round(cx - 22 - w / 2), cy + 2 + r * 2, w, 2);
+    }
+    g.fillStyle(0x2a2238, 0.7);
+    for (const [x, y, w] of [
+      [cx - 70, cy + 10, 6],
+      [cx + 30, cy + 12, 4],
+      [cx - 6, cy + 14, 8]
+    ])
+      g.fillRect(x, y, w, 2);
+    // 쓰러진 몸: 지금 몸의 그림(진화 모양 그대로)을 흑백으로(채도 약 15%), 꼬리 두 마디는 꺾이고 마디 사이가 벌어짐
     const sk = (this.sg || []).map(o => o.texture.key),
       hk = this.hd ? this.hd.texture.key : 'wh',
       SEG = [
-        [-14, 0, 0],
-        [-29, 1, -4],
-        [-45, 3, -15],
-        [-61, 8, -25]
-      ];
+        [-14, 2, -4],
+        [-29, 4, -8],
+        [-45, 8, -20],
+        [-61, 15, -30]
+      ],
+      dead = im => {
+        if (im.preFX) im.preFX.addColorMatrix().grayscale(0.85);
+        return im.setTint(im.preFX ? 0xa8a0b4 : 0x7a7088).setDepth(D + 1);
+      };
     sk.slice(0, 4).forEach((k, i) =>
-      this.add
-        .image(cx + 26 + SEG[i][0] * 1.4, cy + SEG[i][1] * 1.4, k)
-        .setScale(1.4)
-        .setAngle(SEG[i][2])
-        .setTint(0x7a7088)
-        .setDepth(D + 1)
+      dead(
+        this.add
+          .image(cx + 26 + SEG[i][0] * 1.4, cy + SEG[i][1], k)
+          .setScale(1.4)
+          .setAngle(SEG[i][2])
+      )
     );
-    this.add
-      .image(cx + 26, cy + 1, hk)
-      .setScale(1.4)
-      .setAngle(9)
-      .setTint(0x7a7088)
-      .setDepth(D + 1.1);
-    // 균사 실 3가닥: 2px 픽셀 계단으로 몸에서 아래로 번짐
-    g.fillStyle(0xd8d0e0, 0.55);
-    for (const [x0, y0, n, dx] of [
-      [cx - 50, cy + 8, 9, -1],
-      [cx - 18, cy + 9, 7, 1],
-      [cx + 16, cy + 9, 10, 1]
-    ]) {
-      let x = x0,
-        y = y0;
-      for (let k = 0; k < n; k++) {
-        g.fillRect(Math.round(x), Math.round(y), 2, 2);
-        y += 2;
-        if (k % 3 == 1) x += dx * 2;
+    dead(this.add.image(cx + 26, cy - 2, hk).setScale(1.4).setAngle(22)).setDepth(D + 1.1);
+    // 균사 실 4가닥: 마디 가장자리에서 나와 바닥을 따라 옆으로 퍼짐(2px 계단), 가지 하나씩, 끝에 1px 점. 한 가닥은 마디 위를 덮음
+    const thread = (x, y, steps, al) => {
+      g.fillStyle(0xd8d0e0, al);
+      for (const [dx, dy] of steps) {
+        x += dx;
+        y += dy;
+        g.fillRect(x, y, 2, 2);
       }
-    }
-    // 공허 입자 8개: 몸에서 피어올라 사라짐(반복)
+      g.fillRect(x + (steps[steps.length - 1][0] > 0 ? 2 : -1), y + 2, 1, 1);
+      return [x, y];
+    };
+    const R = [2, 0],
+      L = [-2, 0],
+      Dn = [0, 2],
+      RD = [2, 2],
+      LD = [-2, 2];
+    let e = thread(cx - 58, cy + 12, [Dn, LD, L, L, L, LD, L, L], 0.55);
+    thread(e[0] + 6, e[1], [Dn, LD, L], 0.45);
+    e = thread(cx - 26, cy + 10, [Dn, Dn, RD, R, R, R, RD, R], 0.55);
+    thread(e[0] - 4, e[1], [Dn, RD], 0.45);
+    e = thread(cx + 18, cy + 8, [Dn, RD, R, R, R, RD, R, R, R], 0.55);
+    thread(e[0] - 6, e[1], [Dn, Dn, R], 0.45);
+    // 마디 위를 덮는 실(몸 위에 그리도록 따로)
+    const g2 = this.add.graphics().setDepth(D + 1.15);
+    g2.fillStyle(0xd8d0e0, 0.5);
+    for (let k = 0; k < 6; k++) g2.fillRect(cx - 40 + k * 4, cy + 2 + (k % 2) * 2, 2, 2);
+    // 공허 입자 8개: 몸에서 피어올라 사라짐(다시 솟을 때마다 자리를 새로 뽑음)
     for (let i = 0; i < 8; i++) {
-      const d = this.add
-        .rectangle(cx - 60 + Math.random() * 100, cy - 4 + Math.random() * 10, 2, 2, 0xb08cff, 0.8)
-        .setDepth(D + 1.2);
+      const d = this.add.rectangle(0, 0, 2, 2, 0xb08cff, 0.8).setDepth(D + 1.2),
+        put = () => d.setPosition(Math.round(cx - 62 + Math.random() * 100), Math.round(cy - 2 + Math.random() * 10));
+      put();
       this.tweens.add({
         targets: d,
-        y: d.y - 22 - Math.random() * 18,
+        y: '-=' + Math.round(22 + Math.random() * 18),
         alpha: 0,
         delay: Math.random() * 900,
         duration: 1600 + Math.random() * 900,
-        repeat: -1
+        repeat: -1,
+        onRepeat: () => {
+          put();
+          d.setAlpha(0.8);
+        }
       });
     }
     this.add
@@ -1542,8 +1571,10 @@
     this.add
       .graphics()
       .setDepth(D + 2.1)
-      .lineStyle(2, 0x7a5ab4, 1)
+      .lineStyle(1, 0x5a4a80, 1)
       .strokeRect(b2.x - b2.width / 2, b2.y - b2.height / 2, b2.width, b2.height);
+    // 키보드: Enter = 다시 시작
+    this.input.keyboard.once('keydown-ENTER', () => this.over && this.scene.restart());
   }
 
   // Phaser 매 프레임 진입점: upd()를 오류 보호 안에서 부름

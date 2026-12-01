@@ -256,18 +256,15 @@
     ['ONE', 'TWO', 'THREE'].forEach((key, i) => {
       if (J(k[key])) this.moltTap(24 + i * 254 + 100, 200);
     });
-    if (M.cf) {
-      if (J(k.ENTER)) this.moltDone();
-      else if (J(k.ESC)) this.moltAskX();
-      return;
-    }
+    // 확인 창이 떠 있으면 키보드는 확인 창이 받음
+    if (M.cf || Date.now() - (this.askT || 0) < 300) return;
     if (J(k.ENTER)) this.moltDone();
     else if (J(k.ESC)) this.moltClose();
   }
   // 탈피 창 터치 처리
   moltTap(x, y) {
     const M = this.molt;
-    if (!M || M.cf) return;
+    if (!M || M.cf || Date.now() - (this.askT || 0) < 200) return;
     if (Math.abs(x - 705) < 65 && Math.abs(y - 36) < 20) return this.moltDone();
     if (Math.abs(x - 580) < 48 && Math.abs(y - 36) < 20) return this.moltClose();
     if (y > 72 && y < 344) {
@@ -308,13 +305,16 @@
     }
     // 처음 누르면 확인 창, 확인 창에서 한 번 더(탈피 단추·Enter·패드)면 확정
     if (!M.cf && !ok) {
-      const k = M.sel;
+      const k = M.sel,
+        kb = !this.sys.game.device.input.touch,
+        nm = ND[k][this.lin[k]][0],
+        jo = (nm.charCodeAt(nm.length - 1) - 0xac00) % 28;
       M.cf = this.askBox(
         410,
-        LN[k] + ' 계통 ' + (this.lin[k] + 1) + '단계로 탈피할까?',
+        LN[k] + ' ' + (this.lin[k] + 1) + '단계 · ' + nm + (jo > 0 && jo != 8 ? '으로' : '로') + ' 탈피할까?',
         '재료를 쓰고 되돌릴 수 없다',
-        '탈피',
-        '다시 고르기',
+        kb ? '탈피 (Enter)' : '탈피',
+        kb ? '다시 고르기 (Esc)' : '다시 고르기',
         () => {
           M.cf = null;
           this.moltDone(1);
@@ -322,6 +322,11 @@
         () => (M.cf = null),
         1
       );
+      return;
+    }
+    // 패드로 확인 창에서 한 번 더 누르면 확정(뜬 지 0.25초 안의 연타는 무시)
+    if (M.cf && !ok) {
+      M.cf.yes();
       return;
     }
     this.moltAskX();

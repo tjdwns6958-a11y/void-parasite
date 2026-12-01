@@ -3663,6 +3663,8 @@ class G extends Phaser.Scene {
     this.input.keyboard.off('keydown-ESC');
     this.input.keyboard.on('keydown-P', () => this.pz());
     this.input.keyboard.on('keydown-ESC', () => {
+      // 확인 창이 떠 있으면 Esc는 확인 창만 닫음(닫기는 확인 창이 직접 처리)
+      if (this.askO || Date.now() - (this.askT || 0) < 50) return;
       if (!this.molt) this.pz();
     });
     this.vig = null;
@@ -4940,56 +4942,83 @@ class G extends Phaser.Scene {
       cy = 92;
     this.add.rectangle(400, 180, 800, 360, 0x07040e, 0.97).setDepth(D);
     const g = this.add.graphics().setDepth(D + 0.5);
-    // 쓰러진 몸: 지금 몸의 그림(진화 모양 그대로)을 회색으로, 꼬리 두 마디는 꺾이고 마디 사이가 벌어짐
+    // 바닥 얼룩: 2px 계단으로 몸 아래에 깔린 어두운 자국 + 젖은 자국 3개
+    g.fillStyle(0x1a1424, 0.6);
+    for (let r = 0; r < 5; r++) {
+      const w = [56, 76, 88, 80, 60][r];
+      g.fillRect(Math.round(cx - 22 - w / 2), cy + 2 + r * 2, w, 2);
+    }
+    g.fillStyle(0x2a2238, 0.7);
+    for (const [x, y, w] of [
+      [cx - 70, cy + 10, 6],
+      [cx + 30, cy + 12, 4],
+      [cx - 6, cy + 14, 8]
+    ])
+      g.fillRect(x, y, w, 2);
+    // 쓰러진 몸: 지금 몸의 그림(진화 모양 그대로)을 흑백으로(채도 약 15%), 꼬리 두 마디는 꺾이고 마디 사이가 벌어짐
     const sk = (this.sg || []).map(o => o.texture.key),
       hk = this.hd ? this.hd.texture.key : 'wh',
       SEG = [
-        [-14, 0, 0],
-        [-29, 1, -4],
-        [-45, 3, -15],
-        [-61, 8, -25]
-      ];
+        [-14, 2, -4],
+        [-29, 4, -8],
+        [-45, 8, -20],
+        [-61, 15, -30]
+      ],
+      dead = im => {
+        if (im.preFX) im.preFX.addColorMatrix().grayscale(0.85);
+        return im.setTint(im.preFX ? 0xa8a0b4 : 0x7a7088).setDepth(D + 1);
+      };
     sk.slice(0, 4).forEach((k, i) =>
-      this.add
-        .image(cx + 26 + SEG[i][0] * 1.4, cy + SEG[i][1] * 1.4, k)
-        .setScale(1.4)
-        .setAngle(SEG[i][2])
-        .setTint(0x7a7088)
-        .setDepth(D + 1)
+      dead(
+        this.add
+          .image(cx + 26 + SEG[i][0] * 1.4, cy + SEG[i][1], k)
+          .setScale(1.4)
+          .setAngle(SEG[i][2])
+      )
     );
-    this.add
-      .image(cx + 26, cy + 1, hk)
-      .setScale(1.4)
-      .setAngle(9)
-      .setTint(0x7a7088)
-      .setDepth(D + 1.1);
-    // 균사 실 3가닥: 2px 픽셀 계단으로 몸에서 아래로 번짐
-    g.fillStyle(0xd8d0e0, 0.55);
-    for (const [x0, y0, n, dx] of [
-      [cx - 50, cy + 8, 9, -1],
-      [cx - 18, cy + 9, 7, 1],
-      [cx + 16, cy + 9, 10, 1]
-    ]) {
-      let x = x0,
-        y = y0;
-      for (let k = 0; k < n; k++) {
-        g.fillRect(Math.round(x), Math.round(y), 2, 2);
-        y += 2;
-        if (k % 3 == 1) x += dx * 2;
+    dead(this.add.image(cx + 26, cy - 2, hk).setScale(1.4).setAngle(22)).setDepth(D + 1.1);
+    // 균사 실 4가닥: 마디 가장자리에서 나와 바닥을 따라 옆으로 퍼짐(2px 계단), 가지 하나씩, 끝에 1px 점. 한 가닥은 마디 위를 덮음
+    const thread = (x, y, steps, al) => {
+      g.fillStyle(0xd8d0e0, al);
+      for (const [dx, dy] of steps) {
+        x += dx;
+        y += dy;
+        g.fillRect(x, y, 2, 2);
       }
-    }
-    // 공허 입자 8개: 몸에서 피어올라 사라짐(반복)
+      g.fillRect(x + (steps[steps.length - 1][0] > 0 ? 2 : -1), y + 2, 1, 1);
+      return [x, y];
+    };
+    const R = [2, 0],
+      L = [-2, 0],
+      Dn = [0, 2],
+      RD = [2, 2],
+      LD = [-2, 2];
+    let e = thread(cx - 58, cy + 12, [Dn, LD, L, L, L, LD, L, L], 0.55);
+    thread(e[0] + 6, e[1], [Dn, LD, L], 0.45);
+    e = thread(cx - 26, cy + 10, [Dn, Dn, RD, R, R, R, RD, R], 0.55);
+    thread(e[0] - 4, e[1], [Dn, RD], 0.45);
+    e = thread(cx + 18, cy + 8, [Dn, RD, R, R, R, RD, R, R, R], 0.55);
+    thread(e[0] - 6, e[1], [Dn, Dn, R], 0.45);
+    // 마디 위를 덮는 실(몸 위에 그리도록 따로)
+    const g2 = this.add.graphics().setDepth(D + 1.15);
+    g2.fillStyle(0xd8d0e0, 0.5);
+    for (let k = 0; k < 6; k++) g2.fillRect(cx - 40 + k * 4, cy + 2 + (k % 2) * 2, 2, 2);
+    // 공허 입자 8개: 몸에서 피어올라 사라짐(다시 솟을 때마다 자리를 새로 뽑음)
     for (let i = 0; i < 8; i++) {
-      const d = this.add
-        .rectangle(cx - 60 + Math.random() * 100, cy - 4 + Math.random() * 10, 2, 2, 0xb08cff, 0.8)
-        .setDepth(D + 1.2);
+      const d = this.add.rectangle(0, 0, 2, 2, 0xb08cff, 0.8).setDepth(D + 1.2),
+        put = () => d.setPosition(Math.round(cx - 62 + Math.random() * 100), Math.round(cy - 2 + Math.random() * 10));
+      put();
       this.tweens.add({
         targets: d,
-        y: d.y - 22 - Math.random() * 18,
+        y: '-=' + Math.round(22 + Math.random() * 18),
         alpha: 0,
         delay: Math.random() * 900,
         duration: 1600 + Math.random() * 900,
-        repeat: -1
+        repeat: -1,
+        onRepeat: () => {
+          put();
+          d.setAlpha(0.8);
+        }
       });
     }
     this.add
@@ -5073,8 +5102,10 @@ class G extends Phaser.Scene {
     this.add
       .graphics()
       .setDepth(D + 2.1)
-      .lineStyle(2, 0x7a5ab4, 1)
+      .lineStyle(1, 0x5a4a80, 1)
       .strokeRect(b2.x - b2.width / 2, b2.y - b2.height / 2, b2.width, b2.height);
+    // 키보드: Enter = 다시 시작
+    this.input.keyboard.once('keydown-ENTER', () => this.over && this.scene.restart());
   }
 
   // Phaser 매 프레임 진입점: upd()를 오류 보호 안에서 부름
@@ -8054,18 +8085,15 @@ class G extends Phaser.Scene {
     ['ONE', 'TWO', 'THREE'].forEach((key, i) => {
       if (J(k[key])) this.moltTap(24 + i * 254 + 100, 200);
     });
-    if (M.cf) {
-      if (J(k.ENTER)) this.moltDone();
-      else if (J(k.ESC)) this.moltAskX();
-      return;
-    }
+    // 확인 창이 떠 있으면 키보드는 확인 창이 받음
+    if (M.cf || Date.now() - (this.askT || 0) < 300) return;
     if (J(k.ENTER)) this.moltDone();
     else if (J(k.ESC)) this.moltClose();
   }
   // 탈피 창 터치 처리
   moltTap(x, y) {
     const M = this.molt;
-    if (!M || M.cf) return;
+    if (!M || M.cf || Date.now() - (this.askT || 0) < 200) return;
     if (Math.abs(x - 705) < 65 && Math.abs(y - 36) < 20) return this.moltDone();
     if (Math.abs(x - 580) < 48 && Math.abs(y - 36) < 20) return this.moltClose();
     if (y > 72 && y < 344) {
@@ -8106,13 +8134,16 @@ class G extends Phaser.Scene {
     }
     // 처음 누르면 확인 창, 확인 창에서 한 번 더(탈피 단추·Enter·패드)면 확정
     if (!M.cf && !ok) {
-      const k = M.sel;
+      const k = M.sel,
+        kb = !this.sys.game.device.input.touch,
+        nm = ND[k][this.lin[k]][0],
+        jo = (nm.charCodeAt(nm.length - 1) - 0xac00) % 28;
       M.cf = this.askBox(
         410,
-        LN[k] + ' 계통 ' + (this.lin[k] + 1) + '단계로 탈피할까?',
+        LN[k] + ' ' + (this.lin[k] + 1) + '단계 · ' + nm + (jo > 0 && jo != 8 ? '으로' : '로') + ' 탈피할까?',
         '재료를 쓰고 되돌릴 수 없다',
-        '탈피',
-        '다시 고르기',
+        kb ? '탈피 (Enter)' : '탈피',
+        kb ? '다시 고르기 (Esc)' : '다시 고르기',
         () => {
           M.cf = null;
           this.moltDone(1);
@@ -8120,6 +8151,11 @@ class G extends Phaser.Scene {
         () => (M.cf = null),
         1
       );
+      return;
+    }
+    // 패드로 확인 창에서 한 번 더 누르면 확정(뜬 지 0.25초 안의 연타는 무시)
+    if (M.cf && !ok) {
+      M.cf.yes();
       return;
     }
     this.moltAskX();
@@ -10066,12 +10102,40 @@ class G extends Phaser.Scene {
     o.input.customHitArea = true;
     return o;
   }
-  // 확인 창(되돌릴 수 없는 동작 전에): 막·판·질문·설명·[예][아니오]. 닫으면 o를 모두 지움. 키보드는 부른 쪽이 처리
+  // 확인 창(되돌릴 수 없는 동작 전에): 막·판·질문·설명·[아니오][예]. Enter = 예, Esc = 아니오. 닫으면 o를 모두 지움.
+  // yesPri: 1 = 실행 단추가 주 단추(보라), 0 = 실행이 위험한 쪽(어두운 장미색). 닫힌 직후 0.2초는 askT로 아래 창의 터치를 막음
   askBox(dep, q, sub, yes, no, onYes, onNo, yesPri) {
     const o = [],
       A = x => (o.push(x), x),
-      close = () => o.forEach(x => x.scene && x.destroy());
-    A(this.add.rectangle(400, 180, 800, 360, 0x05030a, 0.6).setDepth(dep).setInteractive());
+      box = { o, t: Date.now() },
+      KB = this.input.keyboard,
+      close = () => {
+        if (box.dead) return;
+        box.dead = 1;
+        o.forEach(x => x.scene && x.destroy());
+        KB.off('keydown-ENTER', kYes);
+        KB.off('keydown-ESC', kNo);
+        this.askT = Date.now();
+        if (this.askO === box) this.askO = null;
+      },
+      // 키보드: Enter = 실행, Esc = 취소(창이 뜬 지 0.25초 안의 Enter는 무시해 연타로 바로 확정되지 않게)
+      kYes = () => {
+        if (box.dead || Date.now() - box.t < 250) return;
+        close();
+        onYes && onYes();
+      },
+      kNo = () => {
+        if (box.dead) return;
+        close();
+        onNo && onNo();
+      };
+    box.close = close;
+    box.yes = kYes;
+    box.no = kNo;
+    this.askO = box;
+    KB.on('keydown-ENTER', kYes);
+    KB.on('keydown-ESC', kNo);
+    A(this.add.rectangle(400, 180, 800, 360, 0x05030a, 0.8).setDepth(dep).setInteractive());
     const g = A(this.add.graphics().setDepth(dep + 0.1));
     g.fillStyle(0x16102a, 1).fillRoundedRect(220, 104, 360, 152, 12);
     g.lineStyle(2, 0x7a5ab4, 1).strokeRoundedRect(220, 104, 360, 152, 12);
@@ -10082,7 +10146,7 @@ class G extends Phaser.Scene {
         .setOrigin(0.5)
         .setDepth(dep + 1)
     );
-    const bt = (x, lb, pri, fn) =>
+    const bt = (x, lb, pri, fn, dz) =>
       this.tapPad(
         A(
           this.add
@@ -10093,10 +10157,10 @@ class G extends Phaser.Scene {
               ST({
                 fontSize: '14px',
                 fontStyle: 'bold',
-                color: pri ? '#12091f' : '#ece6f7',
-                backgroundColor: pri ? '#a65cff' : '#3a2f57',
+                color: pri ? '#12091f' : dz ? '#ff9fb2' : '#ece6f7',
+                backgroundColor: pri ? '#a65cff' : dz ? '#3a1a26' : '#3a2f57',
                 padding: { x: 18, y: 9 },
-                fixedWidth: 130,
+                fixedWidth: 150,
                 align: 'center'
               })
             )
@@ -10104,15 +10168,16 @@ class G extends Phaser.Scene {
             .setDepth(dep + 1)
             .setInteractive({ useHandCursor: true })
             .on('pointerdown', () => {
+              if (box.dead) return;
               VPS.sfx('ui');
               close();
               fn && fn();
             })
         )
       );
-    bt(325, no, !yesPri, onNo);
-    bt(475, yes, !!yesPri, onYes);
-    return { o, close };
+    bt(315, no, !yesPri, onNo);
+    bt(485, yes, !!yesPri, onYes, !yesPri);
+    return box;
   }
   // 설정 창
   setOpen() {
@@ -10688,17 +10753,16 @@ class G extends Phaser.Scene {
         .setDepth(301)
         .setInteractive()
         .on('pointerdown', () => this.pz());
-      // 처음부터: 아래로 떼어 작게, 누르면 확인 창(한 번 잘못 눌러서 판이 사라지지 않게)
+      // 처음부터: 왼쪽 아래 구석에 작게(장미색 글·1px 테두리), 누르면 확인 창(한 번 잘못 눌러서 판이 사라지지 않게)
       const b2 = this.add
         .text(
-          400,
-          292,
+          62,
+          326,
           '처음부터',
           ST({
             fontSize: '13px',
-            color: '#c9c0de',
-            backgroundColor: '#241c38',
-            padding: { x: 16, y: 7 }
+            color: '#e7a0b0',
+            padding: { x: 14, y: 7 }
           })
         )
         .setOrigin(0.5)
@@ -10722,6 +10786,13 @@ class G extends Phaser.Scene {
           o.push(...bx.o);
         });
       this.tapPad(b2);
+      o.push(
+        this.add
+          .graphics()
+          .setDepth(301)
+          .lineStyle(1, 0x6a4a5a, 1)
+          .strokeRect(b2.x - b2.width / 2, b2.y - b2.height / 2, b2.width, b2.height)
+      );
       const b3 = this.add
         .text(
           480,
@@ -27985,7 +28056,7 @@ const VPPAD = (() => {
           const n = R ? (i < 0 ? 0 : (i + 1) % 3) : i < 0 ? 2 : (i + 2) % 3;
           s.moltTap(24 + n * 254 + 100, 200);
         } else if (jd(0)) s.moltDone();
-        else if (jd(1)) s.moltClose();
+        else if (jd(1)) M.cf ? s.moltAskX() : s.moltClose();
       } else if (s.rsO) {
         if (jd(0)) tap('Enter');
         else if (jd(1)) {

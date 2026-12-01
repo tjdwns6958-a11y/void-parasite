@@ -312,7 +312,7 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `ttlOpen()` — v143 제목 화면 · 설정 · 기록
 - `ttlClose()` — 제목 화면 닫기
 - `tapPad(o, h = 40, w = 0)` — 버튼 모양은 그대로 두고 누르는 범위만 최소 h×w px로 넓힘(터치 40px 기준)
-- `askBox(dep, q, sub, yes, no, onYes, onNo, yesPri)` — 확인 창(되돌릴 수 없는 동작 전에): 막·판·질문·설명·[예][아니오]. 닫으면 o를 모두 지움. 키보드는 부른 쪽이 처리
+- `askBox(dep, q, sub, yes, no, onYes, onNo, yesPri)` — yesPri: 1 = 실행 단추가 주 단추(보라), 0 = 실행이 위험한 쪽(어두운 장미색). 닫힌 직후 0.2초는 askT로 아래 창의 터치를 막음
 - `setOpen()` — 설정 창
 - `setClose()` — 설정 창 닫기
 - `recList()` — 기록 목록

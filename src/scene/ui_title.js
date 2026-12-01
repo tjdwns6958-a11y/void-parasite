@@ -1370,12 +1370,40 @@
     o.input.customHitArea = true;
     return o;
   }
-  // 확인 창(되돌릴 수 없는 동작 전에): 막·판·질문·설명·[예][아니오]. 닫으면 o를 모두 지움. 키보드는 부른 쪽이 처리
+  // 확인 창(되돌릴 수 없는 동작 전에): 막·판·질문·설명·[아니오][예]. Enter = 예, Esc = 아니오. 닫으면 o를 모두 지움.
+  // yesPri: 1 = 실행 단추가 주 단추(보라), 0 = 실행이 위험한 쪽(어두운 장미색). 닫힌 직후 0.2초는 askT로 아래 창의 터치를 막음
   askBox(dep, q, sub, yes, no, onYes, onNo, yesPri) {
     const o = [],
       A = x => (o.push(x), x),
-      close = () => o.forEach(x => x.scene && x.destroy());
-    A(this.add.rectangle(400, 180, 800, 360, 0x05030a, 0.6).setDepth(dep).setInteractive());
+      box = { o, t: Date.now() },
+      KB = this.input.keyboard,
+      close = () => {
+        if (box.dead) return;
+        box.dead = 1;
+        o.forEach(x => x.scene && x.destroy());
+        KB.off('keydown-ENTER', kYes);
+        KB.off('keydown-ESC', kNo);
+        this.askT = Date.now();
+        if (this.askO === box) this.askO = null;
+      },
+      // 키보드: Enter = 실행, Esc = 취소(창이 뜬 지 0.25초 안의 Enter는 무시해 연타로 바로 확정되지 않게)
+      kYes = () => {
+        if (box.dead || Date.now() - box.t < 250) return;
+        close();
+        onYes && onYes();
+      },
+      kNo = () => {
+        if (box.dead) return;
+        close();
+        onNo && onNo();
+      };
+    box.close = close;
+    box.yes = kYes;
+    box.no = kNo;
+    this.askO = box;
+    KB.on('keydown-ENTER', kYes);
+    KB.on('keydown-ESC', kNo);
+    A(this.add.rectangle(400, 180, 800, 360, 0x05030a, 0.8).setDepth(dep).setInteractive());
     const g = A(this.add.graphics().setDepth(dep + 0.1));
     g.fillStyle(0x16102a, 1).fillRoundedRect(220, 104, 360, 152, 12);
     g.lineStyle(2, 0x7a5ab4, 1).strokeRoundedRect(220, 104, 360, 152, 12);
@@ -1386,7 +1414,7 @@
         .setOrigin(0.5)
         .setDepth(dep + 1)
     );
-    const bt = (x, lb, pri, fn) =>
+    const bt = (x, lb, pri, fn, dz) =>
       this.tapPad(
         A(
           this.add
@@ -1397,10 +1425,10 @@
               ST({
                 fontSize: '14px',
                 fontStyle: 'bold',
-                color: pri ? '#12091f' : '#ece6f7',
-                backgroundColor: pri ? '#a65cff' : '#3a2f57',
+                color: pri ? '#12091f' : dz ? '#ff9fb2' : '#ece6f7',
+                backgroundColor: pri ? '#a65cff' : dz ? '#3a1a26' : '#3a2f57',
                 padding: { x: 18, y: 9 },
-                fixedWidth: 130,
+                fixedWidth: 150,
                 align: 'center'
               })
             )
@@ -1408,15 +1436,16 @@
             .setDepth(dep + 1)
             .setInteractive({ useHandCursor: true })
             .on('pointerdown', () => {
+              if (box.dead) return;
               VPS.sfx('ui');
               close();
               fn && fn();
             })
         )
       );
-    bt(325, no, !yesPri, onNo);
-    bt(475, yes, !!yesPri, onYes);
-    return { o, close };
+    bt(315, no, !yesPri, onNo);
+    bt(485, yes, !!yesPri, onYes, !yesPri);
+    return box;
   }
   // 설정 창
   setOpen() {
@@ -1992,17 +2021,16 @@
         .setDepth(301)
         .setInteractive()
         .on('pointerdown', () => this.pz());
-      // 처음부터: 아래로 떼어 작게, 누르면 확인 창(한 번 잘못 눌러서 판이 사라지지 않게)
+      // 처음부터: 왼쪽 아래 구석에 작게(장미색 글·1px 테두리), 누르면 확인 창(한 번 잘못 눌러서 판이 사라지지 않게)
       const b2 = this.add
         .text(
-          400,
-          292,
+          62,
+          326,
           '처음부터',
           ST({
             fontSize: '13px',
-            color: '#c9c0de',
-            backgroundColor: '#241c38',
-            padding: { x: 16, y: 7 }
+            color: '#e7a0b0',
+            padding: { x: 14, y: 7 }
           })
         )
         .setOrigin(0.5)
@@ -2026,6 +2054,13 @@
           o.push(...bx.o);
         });
       this.tapPad(b2);
+      o.push(
+        this.add
+          .graphics()
+          .setDepth(301)
+          .lineStyle(1, 0x6a4a5a, 1)
+          .strokeRect(b2.x - b2.width / 2, b2.y - b2.height / 2, b2.width, b2.height)
+      );
       const b3 = this.add
         .text(
           480,
