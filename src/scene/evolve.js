@@ -121,18 +121,19 @@
     this.eat = null;
     A(this.add.rectangle(400, 180, 800, 360, 0x0d0818, 0.97).setDepth(400));
     A(this.add.text(24, 12, '탈피 — 진화 계통', ST({ fontSize: '22px', fontStyle: 'bold' })).setDepth(401));
-    M.sub = A(this.add.text(24, 50, '', ST({ fontSize: '12px', color: '#a99fc2' })).setDepth(401));
-    A(this.add.rectangle(705, 36, 130, 32, 0xa65cff).setDepth(401));
-    A(
+    M.sub = A(this.add.text(24, 56, '', ST({ fontSize: '12px', color: '#a99fc2' })).setDepth(401));
+    // 닫기(534~630)와 진화 확정(646~776) 사이 16px, 높이 44px. 확정은 계통을 고르기 전엔 꺼진 색
+    M.okR = A(this.add.rectangle(711, 30, 130, 44, 0xa65cff).setDepth(401));
+    M.okT = A(
       this.add
-        .text(705, 36, '진화 확정', ST({ fontSize: '15px', color: '#12091f', fontStyle: 'bold' }))
+        .text(711, 30, '진화 확정', ST({ fontSize: '15px', color: '#12091f', fontStyle: 'bold' }))
         .setOrigin(0.5)
         .setDepth(402)
     );
-    A(this.add.rectangle(580, 36, 96, 32, 0x3a2f57).setDepth(401));
+    A(this.add.rectangle(582, 30, 96, 44, 0x3a2f57).setDepth(401));
     A(
       this.add
-        .text(580, 36, '닫기', ST({ fontSize: '14px' }))
+        .text(582, 30, '닫기', ST({ fontSize: '14px' }))
         .setOrigin(0.5)
         .setDepth(402)
     );
@@ -168,6 +169,15 @@
         )
       );
     });
+    // 카드 아래: 1·2·3단계 사다리 번호와 '고르면 바뀔 몸' 미리보기
+    M.ln = LK.map(() => [0, 1, 2].map(t => A(this.add.text(0, 0, String(t + 1), ST({ fontSize: '12px', fontStyle: 'bold' })).setOrigin(0.5).setDepth(402))));
+    M.cv = LK.map(() => {
+      const a = [];
+      for (let i = 4; i >= 1; i--) a.push(A(this.add.image(0, 0, 'ws' + i).setDepth(402)));
+      a.push(A(this.add.image(0, 0, 'wh').setDepth(403)));
+      return a;
+    });
+    M.cl = LK.map(() => A(this.add.text(0, 0, '', ST({ fontSize: '12px', color: '#a39bbd' })).setOrigin(0.5).setDepth(402)));
     M.pv = [];
     for (let i = 4; i >= 1; i--) M.pv.push(A(this.add.image(0, 0, 'ws' + i).setDepth(402)));
     M.pv.push(A(this.add.image(0, 0, 'wh').setDepth(403)));
@@ -204,7 +214,7 @@
         sel = M.sel == k,
         lk = this.nodeLock(k);
       g.fillStyle(sel ? 0x2a2040 : 0x1d1726, 1).fillRoundedRect(x0, 72, 246, 272, 8);
-      g.lineStyle(sel ? 3 : 1, sel ? LCN[k] : 0x3a2f57, 1).strokeRoundedRect(x0, 72, 246, 272, 8);
+      g.lineStyle(sel ? 2 : 1, sel ? LCN[k] : 0x3a2f57, 1).strokeRoundedRect(x0, 72, 246, 272, 8);
       M.tt[i].setText(LN[k] + ' 계통  ·  ' + LRS[k]);
       let yy = 106;
       for (let t = 0; t < 3; t++) {
@@ -231,7 +241,10 @@
         }
         yy += tx.height + 12;
       }
+      this.moltLadder(i, k, x0, Math.max(yy, 248), sel, lk);
     });
+    M.okR.setFillStyle(M.sel ? 0xa65cff : 0x1d1726).setStrokeStyle(M.sel ? 0 : 1, 0x5a4a7a); // 꺼짐 = 테두리만
+    M.okT.setColor(M.sel ? '#12091f' : '#958cb2');
     const pl = M.sel ? { ...L, [M.sel]: L[M.sel] + 1 } : L,
       key = this.skinKey(pl);
     if (key != 'p0c0v0') skinTex(this, key, pl);
@@ -242,11 +255,53 @@
     M.pvT.setText(M.sel ? '진화 후 모습' : '지금 모습');
     M.bs = 1 + 0.04 * (this.feast || 0) + (pl.p >= 3 ? 0.08 : 0) + (pl.c >= 3 ? 0.06 : 0);
   }
+  // 탈피 창 카드 아래 칸: 단계 사다리(지난 단계 = 계통 색, 다음 단계 = 고리) + 그 계통으로 탈피했을 때의 몸
+  moltLadder(i, k, x0, y0, sel, lk) {
+    const M = this.molt,
+      g = M.g,
+      L = this.lin,
+      c = LCN[k],
+      h = 336 - y0,
+      cp = h < 90, // 칸이 좁으면 사다리(왼쪽)와 몸(오른쪽)을 한 줄로
+      ny = y0 + (cp ? 14 : 16),
+      sx = cp ? 40 : 75;
+    g.fillStyle(0x16102a, 1).fillRoundedRect(x0 + 12, y0, 222, h, 8);
+    for (let t = 0; t < 3; t++) {
+      const nx = x0 + (cp ? 34 : 48) + t * sx,
+        done = t < L[k],
+        nxt = t == L[k] && !lk;
+      // 이음선: 둘 다 지난 단계면 계통 색, 다음 단계로 이어지는 선은 고르면 진하게
+      const sg = t + 1 < L[k] ? 1 : t + 1 == L[k] && !lk ? (sel ? 1 : 0.4) : 0;
+      if (t < 2) g.lineStyle(2, sg ? c : 0x3a2f57, sg || 0.8).lineBetween(nx + 11, ny, nx + sx - 11, ny);
+      if (done) g.fillStyle(c, 1).fillCircle(nx, ny, 10);
+      else if (nxt) {
+        g.fillStyle(c, sel ? 0.9 : 0.25).fillCircle(nx, ny, 10);
+        g.lineStyle(2, c, 1).strokeCircle(nx, ny, 10);
+      } else g.fillStyle(0x2a2342, 1).fillCircle(nx, ny, 10);
+      M.ln[i][t].setPosition(nx, ny).setColor(done || (nxt && sel) ? '#12091f' : nxt ? '#ece6f7' : '#958cb2');
+    }
+    const nl = lk ? L : { ...L, [k]: L[k] + 1 },
+      key = this.skinKey(nl),
+      by = cp ? y0 + h / 2 : y0 + Math.min(48, h - 40),
+      cx = x0 + (cp ? 180 : 123);
+    if (key != 'p0c0v0') skinTex(this, key, nl);
+    M.cv[i].forEach((o, j) => {
+      const n = 4 - j;
+      o.setTexture(key == 'p0c0v0' ? (n ? 'ws' + n : 'wh') : n ? 'ws' + n + '_' + key : 'wh_' + key)
+        .setPosition(cx + 16 - n * 9, (o.by = by))
+        .setScale(1.25)
+        .setAlpha(lk ? 0.45 : 1);
+    });
+    M.cl[i].setPosition(cp ? x0 + 74 : cx, cp ? y0 + h - 14 : Math.min(by + 24, 326)).setText(L[k] >= 3 ? '계통 완성' : lk ? '지금은 고를 수 없음' : MPART[k][L[k]]).setColor(sel ? '#ffe066' : '#a39bbd');
+  }
   // 탈피 창 조작(키보드)·미리보기 몸
   moltU(t) {
     const M = this.molt,
       k = this.k,
-      J = Phaser.Input.Keyboard.JustDown;
+      J = Phaser.Input.Keyboard.JustDown,
+      si = LK.indexOf(M.sel);
+    // 고른 카드의 몸만 숨쉬듯 흔들림(나머지는 정지 → 고른 카드가 두드러짐)
+    if (si >= 0) M.cv[si].forEach((o, j) => o.setY(o.by + Math.sin(t / 200 + 4 - j) * 1.5));
     const bs = 1.5 * (M.bs || 1),
       fl = (M.sel ? { ...this.lin, [M.sel]: this.lin[M.sel] + 1 } : this.lin).v >= 3 ? 1.3 : 1;
     M.pv.forEach((o, i) => {
@@ -265,8 +320,8 @@
   moltTap(x, y) {
     const M = this.molt;
     if (!M || M.cf || Date.now() - (this.askT || 0) < 200) return;
-    if (Math.abs(x - 705) < 65 && Math.abs(y - 36) < 20) return this.moltDone();
-    if (Math.abs(x - 580) < 48 && Math.abs(y - 36) < 20) return this.moltClose();
+    if (Math.abs(x - 711) < 65 && Math.abs(y - 30) < 22) return this.moltDone();
+    if (Math.abs(x - 582) < 48 && Math.abs(y - 30) < 22) return this.moltClose();
     if (y > 72 && y < 344) {
       const i = Math.floor((x - 24) / 254);
       if (i < 0 || i > 2) return;
@@ -306,15 +361,16 @@
     // 처음 누르면 확인 창, 확인 창에서 한 번 더(탈피 단추·Enter·패드)면 확정
     if (!M.cf && !ok) {
       const k = M.sel,
-        kb = !this.sys.game.device.input.touch,
+        im = this.inMode(),
+        kb = im == 'kb',
         nm = ND[k][this.lin[k]][0],
         jo = (nm.charCodeAt(nm.length - 1) - 0xac00) % 28;
       M.cf = this.askBox(
         410,
         LN[k] + ' ' + (this.lin[k] + 1) + '단계 · ' + nm + (jo > 0 && jo != 8 ? '으로' : '로') + ' 탈피할까?',
         '재료를 쓰고 되돌릴 수 없다',
-        kb ? '탈피 (Enter)' : '탈피',
-        kb ? '다시 고르기 (Esc)' : '다시 고르기',
+        kb ? '탈피 (Enter)' : im == 'pad' ? '탈피 (A)' : '탈피',
+        kb ? '다시 고르기 (Esc)' : im == 'pad' ? '다시 고르기 (B)' : '다시 고르기',
         () => {
           M.cf = null;
           this.moltDone(1);

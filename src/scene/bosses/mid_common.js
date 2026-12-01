@@ -951,7 +951,7 @@
             '」을 얻었다\n' +
             Q.sd +
             '\n' +
-            (this.sys.game.device.input.touch ? '오른쪽 위 작은 스킬 버튼' : 'E 키 · 오른쪽 스킬 버튼') +
+            { touch: '오른쪽 위 작은 스킬 버튼', pad: 'Y 버튼', kb: 'E 키 · 오른쪽 스킬 버튼' }[this.inMode()] +
             '으로 쓴다',
           ST({
             fontSize: '13px',

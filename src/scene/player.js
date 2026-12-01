@@ -1072,7 +1072,7 @@
         .beginPath()
         .arc(x, y, r - 2, -Math.PI / 2, -Math.PI / 2 + 6.283 * (1 - cd / DSHCD), false)
         .strokePath();
-    const t = this.sys.game.device.input.touch ? '대시' : '대시\nR';
+    const t = { touch: '대시', pad: '대시\nB', kb: '대시\nR' }[this.inMode()];
     if (this.dshTx.text !== t) this.dshTx.setText(t);
     this.dshTx.setAlpha(rd ? 1 : 0.55);
   }
