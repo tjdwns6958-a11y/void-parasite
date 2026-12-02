@@ -109,7 +109,7 @@
 | `wd` | 감시자(2구역) | `wdAI` (`src/scene/monsters/zone2.js`) | charge cool fire idle pchg phunt tail track |
 | `hcr` | 중간 보스 · 허기의 왕관(포식) | `hcrAI` (`src/scene/bosses/hcr.js`) | aim clamp crown fallW go hold inhale inhaleW intro jrain land lunge rSky rUp rest ring scatter sky spin spinW up |
 | `gdk` | 중간 보스 · 정동 집게왕(갑각) | `gdkAI` (`src/scene/bosses/gdk.js`) | bub call ch chW held idle intro plW ret rip roll sl slW stag stun swW swp thW |
-| `obs` | 중간 보스 · 틈 너머의 관찰자 → 공허 앵무조개(공허) | `obsAI` (`src/scene/bosses/obs.js`) | — |
+| `obs` | 중간 보스 · 틈 너머의 관찰자 → 공허 앵무조개(공허) | `obsAI` (`src/scene/bosses/obs_gap.js`) | back intro pulled sweep sweepW watch |
 | `sw` | 최종 보스 · 한 몸의 무리 | `swAI` (`src/scene/bosses/sw.js`) | dead expose idle intro sk trans |
 
 ## 생태

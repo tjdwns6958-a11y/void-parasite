@@ -89,7 +89,7 @@ MONSTERS = [  # 키, 이름, AI 메서드, 파일
     ('wd', '감시자(2구역)', 'wdAI', 'scene/monsters/zone2.js'),
     ('hcr', '중간 보스 · 허기의 왕관(포식)', 'hcrAI', 'scene/bosses/hcr.js'),
     ('gdk', '중간 보스 · 정동 집게왕(갑각)', 'gdkAI', 'scene/bosses/gdk.js'),
-    ('obs', '중간 보스 · 틈 너머의 관찰자 → 공허 앵무조개(공허)', 'obsAI', 'scene/bosses/obs.js'),
+    ('obs', '중간 보스 · 틈 너머의 관찰자 → 공허 앵무조개(공허)', 'obsAI', 'scene/bosses/obs_gap.js'),
     ('sw', '최종 보스 · 한 몸의 무리', 'swAI', 'scene/bosses/sw.js'),
 ]
 

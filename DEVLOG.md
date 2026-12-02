@@ -378,3 +378,9 @@
 - 살린 것: `emo` 그림(가장자리 눈의 빛살, obs가 씀)만 `emoTex()`로 옮김(그림 그대로). `emPull`은 hcr·obs·sw가 쓰므로 유지.
 - 남김(후속): `fullbot.js`에 kzb·qnb·wdb 전용 회피 줄이 남음(해당 보스가 없어 실행 안 됨) · `player.js` `spk` 되받아치기(탄이 항상 그림 이름을 가져 실행 안 됨) · `mbShot`의 기본 그림 `qsp`(그림은 지웠고 호출이 항상 그림 이름을 넘기므로 안전하지만 기본값 문구는 남음).
 - 확인: `audit.py --gate --base 2a7bdab --allow-gone …`(문법 트리 비교에서 지운 것 + `emoTex` 신설 말고 같음) · `ECO=1 tools/test/run.sh` 전부 통과.
+
+## 153. [PM] v161 — 큰 파일 나누기 (PM-05) (2026-12-02)
+- 기준 커밋 `6585b89`. 메서드 경계에서만 잘라 옮김(본문 변경 0): 주석·빈 줄을 뺀 빌드 결과가 이전과 완전히 같음. 2,000줄 넘는 파일 5 → 0, 1,200줄 넘는 파일 3 → 0(최대 `sw.js` 1,154줄).
+- 나눔: `sw` → sw·sw_palm·sw_late·sw_hand · `ui_title` → ui_help·ui_ending·ui_title · `core` → core·core_zone·core_save·core_upd · `gdk` → gdk·gdk_bub · `player` → player·player_skill·player_jaw · `floor` → floor·floor_bg · `eco` → eco·eco_trait · `obs` → obs·obs_gap. 각 새 파일 둘째 줄에 내용 한 줄.
+- 이름 바꿈(빌드 순서 그대로): 훅 `01_v142`~`08_v153` → sound_link·shake_setting·hitstop_end·loading_fade·pad_buzz·easy_mode·eco_dex_hook·flee_hook · `scene/dex.js` → dex_screen · `sys/dex.js` → dex_store. 경로를 쓰던 `codemap.py`·`implementer_ref.md`는 고침(`CODEMAP.md`는 재생성).
+- 확인: `audit.py --gate --base 6585b89`(astdiff '바뀜'은 버전 표기 2곳뿐) · `ECO=1 tools/test/run.sh` 전부 통과.
