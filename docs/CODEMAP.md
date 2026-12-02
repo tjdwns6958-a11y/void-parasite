@@ -36,12 +36,11 @@
 - `src/scene/monsters/lmp.js` — G 메서드 2개: lmpAI lmpBite
 - `src/scene/monsters/vdl.js` — G 메서드 1개: vdlAI
 - `src/scene/monsters/zone2.js` — G 메서드 19개: eshot eprjU spnAI spnLos lspAI qnAI …
-- `src/scene/bosses/mid_common.js` — G 메서드 22개: bossStart mbTex mbBushNear mbLos mqStart mqRift …
+- `src/scene/bosses/mid_common.js` — G 메서드 23개: bossStart emoTex mbTex mbBushNear mbLos mqStart …
 - `src/scene/bosses/hcr.js` — G 메서드 14개: hcrAI hcClamp hcLunge hcPair hcCross hcTeeth …
 - `src/scene/bosses/gdk.js` — G 메서드 46개: gdkShardFly gdkTex gdkKb gdkAI gdkCharge gdkSlam …
 - `src/scene/bosses/obs.js` — G 메서드 22개: obsNTex obsNOff obsN2 obsNBeam vdOrbTex obsEyeSet …
 - `src/scene/bosses/sw.js` — G 메서드 79개: swTex swTex0 swCaps swInPalm swPalmPts swHitPalm …
-- `src/scene/bosses/legacy.js` — G 메서드 14개: qnBreak atlGap atCut rwNoise rwBar rwDie …
 - `src/sys/sound.js` — 소리 VPS: 외부 파일 없이 WebAudio로 합성(효과음·배경음·잔향·음량)
 - `src/hooks/01_v142.js` — 훅 — 감싸는 메서드: bite, pprjU, slamF, orbShoot, kill, mbDie, hurt, dshFx, consume, feed, gulp, gainXp, moltDone, revive, fire, eshot, enter, mbEnter, swStart, end, ending, v141U
 - `src/hooks/02_v142.js` — 훅 — 감싸는 메서드: bsClose, create
@@ -528,9 +527,10 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `qnIdle(m, dt, d)` — 씹는 동안은 감지 180px, 들키면 0.6초 뒤 '!'. 한 번 먹으면 14~20초 쉼
 - `v153Tongue(f, q)` — 개구리 혀: 앉은 개구리 50px 안으로 떠 온 빛 포자를 낚아챔
 
-### `src/scene/bosses/mid_common.js` — G 메서드 22개
+### `src/scene/bosses/mid_common.js` — G 메서드 23개
 
 - `bossStart()` — 최종 보스 시작(swStart로)
+- `emoTex()` — 가장자리 눈의 빛살 탄(obs.js)의 그림 — 옛 emTex에서 살아 있던 것만
 - `mbTex()` — v29: 분화 3단계 특수 퀘스트 · 중간 보스 · 특수 스킬
 - `mbBushNear(x, y, R)` — 풀숲 가까이인지
 - `mbLos(x1, y1, x2, y2)` — 보스용 시야 확인(촘촘하게)
@@ -726,23 +726,6 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `sw_hole(m, dt, p, K)` — 패턴: 블랙홀
 - `swImplode(m, x, y, s, P)` — v39 엔딩 직전: 빨려 드는 정적 (E1) — 무리가 여왕 한 점으로 빨려 들고, 빛이 꺼진 뒤 그 한 점에서 끝난다
 
-### `src/scene/bosses/legacy.js` — G 메서드 14개
-
-- `qnBreak(m, q)` — 이 보스들은 지금 만들어지지 않는다(AI·패턴은 정리 때 지움). 살아 있는 코드가 이름으로 부르는 것만 남았고, 그 자리는 k 검사로 막혀 실행되지 않는다.
-- `atlGap(m, a)` — 숨 쉬는 산호 환초
-- `atCut(m, q)` — (옛 산호 환초) 줄기 끊기
-- `rwNoise()` — (옛 공허를 걷는 자) 소리에 반응 — rw가 없어 바로 끝남
-- `rwBar(g, m)` — (옛 공허를 걷는 자) 체력바
-- `rwDie(m)` — (옛 공허를 걷는 자) 쓰러짐
-- `emTex()` — 보스: 라벤더 아래의 여제 (v28)
-- `emBar(g, m)` — (옛 여제) 체력바
-- `emSwitch(m)` — (옛 여제) 자리 바꾸기
-- `emTrans(m)` — (옛 여제) 2페이즈 변신
-- `emMirOn()` — (옛 여제) 거울 속 나 켜기
-- `emMirBite(fx, fy)` — (옛 여제) 거울 물기 — em이 없어 0
-- `emMirSpit()` — (옛 여제) 거울 뱉기 — em이 없어 바로 끝남
-- `emDie(m)` — (옛 여제) 쓰러짐
-
 ### `src/sys/sound.js`
 
 소리 VPS: 외부 파일 없이 WebAudio로 합성(효과음·배경음·잔향·음량)
@@ -798,4 +781,4 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 부팅: Phaser.Game 만들기 · 화면 배율 감시
 
 ---
-G 메서드 469개 · 설명 없는 메서드 0개
+G 메서드 456개 · 설명 없는 메서드 0개

@@ -3,9 +3,17 @@
   bossStart() {
     return this.swStart();
   }
+  // 가장자리 눈의 빛살 탄(obs.js)의 그림 — 옛 emTex에서 살아 있던 것만
+  emoTex() {
+    if (this.textures.exists('emo')) return;
+    tex(this, 'emo', 8, 8, 2, x => {
+      disc(x, 4, 4, 3.5, '#ff9af4');
+      disc(x, 4, 4, 2.4, '#fff0ff');
+    });
+  }
   // ===== v29: 분화 3단계 특수 퀘스트 · 중간 보스 · 특수 스킬 =====
   mbTex() {
-    this.emTex();
+    this.emoTex();
     if (this.textures.exists('kzb')) return;
     const BAY = [
       [0, 8, 2, 10],
@@ -1085,29 +1093,8 @@
   // 중간 보스 탄 이동·명중
   mbbU(dt, p) {
     if (!this.mbb || !this.mbb.length) return;
-    const qn = this.cur.en.find(e => e.on && e.k == 'qnb');
     for (const q of this.mbb) {
       q.t -= dt;
-      if (q.ref && qn) {
-        const tg = (qn.pl || [])
-            .filter(o => o.on)
-            .sort((a, b) => Math.hypot(a.x - q.x, a.y - q.y) - Math.hypot(b.x - q.x, b.y - q.y))[0] || {
-            x: qn.x,
-            y: qn.y,
-            body: 1
-          },
-          a = Math.atan2(tg.y - q.y, tg.x - q.x),
-          v = 330;
-        q.vx = Math.cos(a) * v;
-        q.vy = Math.sin(a) * v;
-        if (Math.hypot(tg.x - q.x, tg.y - q.y) < 16) {
-          q.t = 0;
-          if (tg.body) {
-            this.dmgM(qn, 24 * (qn.ex > 0 ? 1.5 : 1), 1);
-            this.dtx(qn.x, qn.y - 40, '되받아친 가시!', '#9fd8ff');
-          } else this.qnBreak(qn, tg);
-        }
-      }
       if (q.av) {
         const qa = Math.atan2(q.vy, q.vx) + q.av * dt,
           qv = Math.hypot(q.vx, q.vy);
@@ -1240,7 +1227,7 @@
   }
   // ===== v30: 중간 보스 교체 (허기의 왕관 · 숨 쉬는 산호 환초 · 틈 너머의 관찰자) =====
   mb30Tex() {
-    this.emTex();
+    this.emoTex();
     if (this.textures.exists('hcrH')) return;
     const BAY = [
       [0, 8, 2, 10],
@@ -1535,20 +1522,6 @@
           this.dtx(p.x, p.y - 26, '턱이 막고 있다 — 흩어질 때 물 것', '#ffb0d0');
         }
       }
-      if (m.k == 'atl' && m.po)
-        for (const q of m.po)
-          if (q.on) {
-            const dx = q.x - p.x,
-              dy = q.y - p.y,
-              d = Math.hypot(dx, dy);
-            if (d < R && (dx * fx + dy * fy) / (d || 1) > 0.2) {
-              q.hp--;
-              hit = 1;
-              q.o.setTintFill(0xffffff);
-              this.time.delayedCall(80, () => q.o.clearTint());
-              if (q.hp <= 0) this.atCut(m, q);
-            }
-          }
       if (m.k == 'gdk' && m.eggs && this.gdkBite(m, fx, fy)) hit = 1;
       if (m.k == 'gdk' && this.gdkBubBite(m, fx, fy)) hit = 1;
       if (m.k == 'obs' && m.ph == 2 && this.obsNBite(m, fx, fy)) hit = 1;
