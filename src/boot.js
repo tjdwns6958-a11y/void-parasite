@@ -1,6 +1,6 @@
 // 멈춤 대책: 오류 보고 · 루프 보호 · 감시견 · 전체 화면 · 렌더링 배율 (Phaser보다 먼저 실행)
 // ===== 멈춤 대책: 오류 보고 · 루프 보호 · 감시견 (v33) =====
-window.VP_VER = 'v162';
+window.VP_VER = 'v163';
 // 전체 화면 (v41)
 window.vpFS = {
   ok() {
@@ -35,7 +35,7 @@ window.vpFS = {
     }
   }
 };
-// 렌더링 배율: 화면의 실제 픽셀 수에 맞춰 캔버스를 키운다 (0.5 단위, 1~3). 테스트에서 window.__vpZ로 고정 가능
+// 렌더링 배율: 화면의 실제 픽셀 수에 맞춰 캔버스를 키운다 (0.5 단위). 화질 'hi' 선명하게 ≤3 · 'auto' 균형(기본) ≤2 · 'lo' 절약 ≤1.5 + 30프레임(IMP-01: 발열은 GPU가 그리는 픽셀 양이 주원인). 테스트에서 window.__vpZ로 고정 가능
 window.__vpQ0 = (() => {
   try {
     return localStorage.getItem('vp_q') || 'auto';
@@ -48,7 +48,7 @@ window.VZ =
   Math.max(
     1,
     Math.min(
-      window.__vpQ0 == 'lo' ? 1.5 : 3,
+      window.__vpQ0 == 'lo' ? 1.5 : window.__vpQ0 == 'hi' ? 3 : 2,
       Math.ceil(
         ((Math.max(screen.width, screen.height, innerWidth, innerHeight) * (window.devicePixelRatio || 1)) /
           800) *
@@ -56,6 +56,8 @@ window.VZ =
       ) / 2
     )
   );
+// 프레임 상한: 절약 화질은 30, 그 밖은 60
+window.__vpFps = window.__vpQ0 == 'lo' ? 30 : 60;
 window.vpErr = function (e, where) {
   try {
     const n = (window.__vpErrN = (window.__vpErrN || 0) + 1);
