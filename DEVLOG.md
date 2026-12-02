@@ -362,3 +362,9 @@
 - PM-02: CLAUDE.md '대화 마무리'(카드·PR 끝 / 약 30턴 / 자동 요약 / 큰 파일 많이 읽음 → 지금 상태·카드·WORKING·PR·새 대화 안내).
 - 검증: `doc-fidelity-reviewer` 2회 — 사라짐·바뀜 0, 약해짐 4건 모두 되돌림.
 - PM-03: `tools/astdiff.py 전 후`(커밋 또는 index.html) — class G 메서드 이름별·최상위 문장별 본문 비교(주석·공백 무시). PM-05·06(옮기기만 한 정리) 검증용.
+
+## 150. [PM] 정리 시스템 — 숫자는 도구, 판단은 에이전트 (2026-12-02)
+- 개발자 지시(2026-12-02): 정리는 PM이 점검·에이전트 피드백·실행까지. 코드 정리 카드 PM-04~06 담당 implementer → pm.
+- `tools/audit.py`(토큰 0, 0.3초): 역할별 시작 읽기·CLAUDE.md·깨진 경로·낡은 버전·규칙 중복·큰 파일·긴 메서드·죽은 메서드(호출 그래프). `--gate`(막음 항목 + tasks/codemap/dupcheck + 빌드 최신 + `--base`면 astdiff) · `--base REF` 전후 표 · `--if-removed` 함께 고아가 되는 메서드. `astdiff.py --allow-gone`.
+- `docs/AGENT_USE.md` 4절: 계측 → 경고만 판단 에이전트 → 계획(기준 커밋) → 실행 → 확인(관문·보존 검증은 바뀐 파일만) → `--base` 표. 진단 에이전트 정의는 audit 출력부터(다시 재지 않음), 표본 15 → 5.
+- 실측(같은 종류 1회): `code-structure-reviewer` 약 9.6만 → 2.8만 토큰, `doc-fidelity-reviewer` 약 4.8만 → 2.8만. 지적 반영: 죽은 코드를 이름 횟수 → 호출 그래프, 관문에 빌드 최신·astdiff, pm.md 담당 모순 2건.

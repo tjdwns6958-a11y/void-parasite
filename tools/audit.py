@@ -2,9 +2,11 @@
 """정리 계측 — 문서·코드의 '읽는 비용'과 정리 후보를 숫자로 잰다(LLM 토큰 0, 수 초).
 진단 에이전트(doc-economy-reviewer·code-structure-reviewer)는 이 출력을 받아 '판단'만 한다(다시 재지 않음).
 사용: python3 tools/audit.py              요약(경고만 자세히, 약 30줄)
-      python3 tools/audit.py --gate       관문: 아래 '막음' 항목 + tasks/codemap/dupcheck 검사. 실패면 종료 코드 1
+      python3 tools/audit.py --gate       관문: '막음' 항목 + tasks/codemap/dupcheck + index.html이 src 빌드와 같은지. 실패면 종료 코드 1
+      python3 tools/audit.py --gate --base REF [--allow-gone 이름…]   + astdiff(REF ↔ 지금): 지운다고 적은 이름 말고는 '같음'이어야 통과
       python3 tools/audit.py --base REF   REF(커밋·브랜치) 대비 전→후 숫자(정리 PR 설명에 붙임)
       python3 tools/audit.py --full       후보 목록을 자르지 않고 모두
+      python3 tools/audit.py --if-removed 이름…   그 메서드들을 지우면(부르는 분기도 지운다고 보고) 함께 고아가 되는 메서드
 예산은 BUDGET 표 하나에서 고친다. '막음'은 넘으면 --gate 실패, '경고'는 알리기만.
 """
 import os, re, subprocess, sys, tempfile
@@ -133,19 +135,35 @@ def collect(root):
     corpus = ''.join(rd(root, f) for f in files)
     for d, _, fs in os.walk(os.path.join(root, 'tools', 'test')):
         corpus += ''.join(rd(root, os.path.relpath(os.path.join(d, x), root)) for x in fs if x.endswith('.js'))
-    dead = []
-    cnt = Counter(re.findall(r'[A-Za-z_$][\w$]*', corpus))
+    # 호출 그래프: 산 뿌리(생명주기·동적 호출 규칙·클래스 밖 코드·훅·tools/test에 이름이 나옴)에서 닿지 않는 메서드
+    names = {n for n, *_ in meth}
+    body = {}
     for n, f, s, ln in meth:
-        if n in LIFE or n.endswith('AI') or n.endswith('AI2') or n.startswith('sw_'): continue
-        if cnt[n] <= 1:
-            dead.append(f'{n} ({f}:{s}, {ln}줄)')
+        L = rd(root, f).split('\n')
+        body[n] = body.get(n, '') + '\n'.join(L[s:s + ln - 1])
+    ident = re.compile(r'[A-Za-z_$][\w$]*')
+    outside = ''.join(rd(root, f) for f, inside in od if not inside) + rd(root, 'src/boot.js') + corpus[len(''.join(rd(root, f) for f in files)):]
+    roots = {n for n in names if n in LIFE or n.endswith('AI') or n.endswith('AI2') or n.startswith('sw_')}
+    roots |= names & set(ident.findall(outside))
+    edges = {n: names & set(ident.findall(b)) for n, b in body.items()}
+    def reach(cut=frozenset()):
+        seen = set(roots) - cut; stack = list(seen)
+        while stack:
+            for m in edges.get(stack.pop(), ()):
+                if m not in seen and m not in cut: seen.add(m); stack.append(m)
+        return seen
+    seen = reach()
+    r['_reach'] = (reach, names)
+    dead = [f'{n} ({f}:{s}, {ln}줄)' for n, f, s, ln in meth if n not in seen]
     r['죽은 메서드 후보'] = dead
+    r['죽은 코드 줄 수(후보 합)'] = sum(ln for n, f, s, ln in meth if n not in seen)
     lg = [x for x in meth if x[1].endswith('bosses/legacy.js')]
     r['legacy.js'] = f'{lines.get("src/scene/bosses/legacy.js", 0)}줄 · 메서드 {len(lg)}개'
     return r
 
 
 def show(r, full):
+    r = {k: v for k, v in r.items() if not k.startswith('_')}
     def val(v): return len(v) if isinstance(v, list) else v
     warn = []
     for k, v in r.items():
@@ -171,7 +189,7 @@ def run(cmd):
 
 def main():
     a = sys.argv[1:]
-    if '--base' in a:
+    if '--base' in a and '--gate' not in a:
         ref = a[a.index('--base') + 1]
         tmp = tempfile.mkdtemp(prefix='vp-audit-')
         subprocess.run(['git', 'worktree', 'add', '--detach', '-q', tmp, ref], cwd=ROOT, check=True)
@@ -185,12 +203,26 @@ def main():
             c = len(c) if isinstance(c, list) else c
             if b != c: print(f'| {k} | {b} | {c} |')
         return
+    if '--if-removed' in a:
+        reach, names = collect(ROOT)['_reach']
+        cut = set(a[a.index('--if-removed') + 1:])
+        unknown = cut - names
+        orphan = sorted(reach() - reach(frozenset(cut)) - cut)
+        if unknown: print('없는 메서드: ' + ' '.join(sorted(unknown)))
+        print(f'함께 고아가 되는 메서드 {len(orphan)}개: ' + (' '.join(orphan) or '없음'))
+        return
     warn = show(collect(ROOT), '--full' in a)
     if '--gate' in a:
         bad = [k for k, t in warn if t == '막음']
-        for cmd in (['python3', 'tools/tasks.py', '--check'], ['python3', 'tools/codemap.py', '--check'], ['python3', 'tools/dupcheck.py']):
+        cmds = [['python3', 'tools/tasks.py', '--check'], ['python3', 'tools/codemap.py', '--check'], ['python3', 'tools/dupcheck.py']]
+        # 빌드 최신: 지금 src로 빌드한 결과가 커밋된 index.html과 같아야 함(빌드 안 하고 src만 고친 PR 막기)
+        cmds.append(['bash', '-c', 'python3 tools/build.py >/dev/null && git diff --quiet -- index.html && echo "index.html 최신" || { echo "index.html이 src와 다름 — 빌드 결과를 커밋할 것"; exit 1; }'])
+        if '--base' in a:
+            cmds.append(['python3', 'tools/astdiff.py', a[a.index('--base') + 1], 'index.html'] + (['--allow-gone'] + a[a.index('--allow-gone') + 1:] if '--allow-gone' in a else []))
+        for cmd in cmds:
             rc, last = run(cmd)
-            print(f'{"통과" if rc == 0 else "실패"}  {" ".join(cmd[1:])}: {last[0][:120]}')
+            label = '빌드 최신' if cmd[0] == 'bash' else ' '.join(cmd[1:3])
+            print(f'{"통과" if rc == 0 else "실패"}  {label}: {last[0][:120]}')
             if rc: bad.append(cmd[1])
         print('== 관문 통과' if not bad else '== 관문 실패: ' + ', '.join(bad))
         sys.exit(1 if bad else 0)
