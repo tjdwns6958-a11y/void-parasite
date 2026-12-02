@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # 정리 전후 '게임이 똑같이 도는가' 평가: 기준 커밋과 지금을 같은 시드로 돌려 결과를 글자 단위로 비교한다.
 # 사용: [ECO=1] tools/test/compare.sh 기준커밋      (예: tools/test/compare.sh $(git merge-base HEAD origin/main))
-# 순서: 호출 해결(callcheck) → 흐름 p·c·v·HUD 스냅숏(기준·지금 글자 비교) → 방 훑기·(ECO=1이면) 생태 10분(지금 빌드 오류 여부만). 흐름은 시드 고정이라 같은 코드면 결과가 같다.
+# 순서: 호출 해결(callcheck) → 흐름 p·c·v·HUD 스냅숏·보스 AI 4종(기준·지금 글자 비교) → 방 훑기·(ECO=1이면) 생태 10분(지금 빌드 오류 여부만). 흐름은 시드 고정이라 같은 코드면 결과가 같다.
 # 다르면 첫 차이를 보여 준다 → 의도한 동작 변경이 아니면 정리가 동작을 바꾼 것.
-# 한계: 흐름 시험은 보스 체력을 0으로 만들어 보스 AI를 안 돌린다 → AI 메서드를 건드렸으면 qa-runner로 fullx.js를 두 버전 같은 시드로 비교.
+# 보스 AI는 aisim.js(루프를 멈추고 update를 직접 돌림)가, HUD는 hudsnap.js가 본다. 몬스터 AI는 흐름 시험에서 시드 고정으로 같이 돈다.
 set -u
 cd "$(dirname "$0")/../.."
 BASE="${1:?기준 커밋을 적으세요}"
@@ -32,6 +32,8 @@ for t in 1 2 3; do
   diff -q <(norm "$OUT/a/hudsnap.txt") <(norm "$OUT/b/hudsnap.txt") >/dev/null && break
 done
 names="$names hudsnap"
+# 보스 AI(aisim.js): 코드 플레이로 보스 방에 들어간 뒤 루프를 멈추고 update를 직접 돌려 상태를 비교(흐름 시험은 보스 체력을 0으로 만들어 AI를 못 본다).
+for b in p c v sw; do n=2400; [ $b = sw ] && n=4000; pair ai_$b tools/test/aisim.js $b $n; names="$names ai_$b"; done
 pair roomscan tools/test/roomscan.js
 if tail -1 "$OUT/b/roomscan.txt" | grep -q 'vpErr 0 errs \[\]'; then echo "통과  방 훑기(오류 없음)"; else echo "실패  방 훑기: $(tail -1 "$OUT/b/roomscan.txt" | cut -c1-200)"; fail=1; fi
 if [ "${ECO:-0}" = 1 ]; then
