@@ -14,12 +14,12 @@
     }
   },
   "enabledPlugins": {
-    "design@knowledge-work-plugins": false,
+    "design@knowledge-work-plugins": true,
     "playwright@claude-plugins-official": false,
     "frontend-design@claude-plugins-official": false,
     "feature-dev@claude-plugins-official": false,
-    "claude-md-management@claude-plugins-official": true,
-    "code-simplifier@claude-plugins-official": true,
+    "claude-md-management@claude-plugins-official": false,
+    "code-simplifier@claude-plugins-official": false,
     "commit-commands@claude-plugins-official": false
   }
 }
