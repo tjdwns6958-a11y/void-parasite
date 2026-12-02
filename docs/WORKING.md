@@ -5,6 +5,7 @@
 
 | 대화 주제 | 브랜치 | 예약 버전 | 건드리는 메서드·영역 | 시작 |
 |---|---|---|---|---|
+| [PM] PM-05 큰 파일 나누기(옮기기만) | ccr-9b49d57b-kav591 | v161 | scene/bosses/sw·ui_title·core·gdk·player·floor·eco·obs.js · src/order.txt | 2026-12-02 |
 
 ## 구현하지 않는 대화 (점검·시안·문서만)
 - 아트 디렉터 대화 — `docs/art/`·작업 카드만 고침(`docs/art/RULES_ART.md`).
