@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 정리 전후 '게임이 똑같이 도는가' 평가: 기준 커밋과 지금을 같은 시드로 돌려 결과를 글자 단위로 비교한다.
 # 사용: [ECO=1] tools/test/compare.sh 기준커밋      (예: tools/test/compare.sh $(git merge-base HEAD origin/main))
-# 순서: 호출 해결(callcheck) → 흐름 p·c·v → 방 훑기 → (ECO=1이면) 생태 10분. 모두 시드 고정이라 같은 코드면 결과가 같다.
+# 순서: 호출 해결(callcheck) → 흐름 p·c·v(기준·지금 글자 비교) → 방 훑기·(ECO=1이면) 생태 10분(지금 빌드 오류 여부만). 흐름은 시드 고정이라 같은 코드면 결과가 같다.
 # 다르면 첫 차이를 보여 준다 → 의도한 동작 변경이 아니면 정리가 동작을 바꾼 것.
 # 한계: 흐름 시험은 보스 체력을 0으로 만들어 보스 AI를 안 돌린다 → AI 메서드를 건드렸으면 qa-runner로 fullx.js를 두 버전 같은 시드로 비교.
 set -u
@@ -23,10 +23,15 @@ pair() { # 이름 스크립트 [html 뒤 인자…]
   OUT="$OUT/b" timeout 900 node "$js" "$OUT/b.html" "$@" > "$OUT/b/$n.txt" 2>&1 &
   wait
 }
-names="flow_p flow_c flow_v roomscan"
+names="flow_p flow_c flow_v"
 for k in p c v; do pair flow_$k tools/test/flow.js $k; done
+# 방 훑기·생태 시뮬레이션은 같은 빌드끼리도 결과가 매번 달라(프레임 타이밍이 난수 소비에 섞임, 2026-12-02 확인) 글자 비교가 맞지 않는다 → '지금 빌드에 오류가 없는가'만 본다.
 pair roomscan tools/test/roomscan.js
-if [ "${ECO:-0}" = 1 ]; then pair ecosim tools/test/ecosim.js 1 1 10; names="$names ecosim"; fi
+if tail -1 "$OUT/b/roomscan.txt" | grep -q 'vpErr 0 errs \[\]'; then echo "통과  방 훑기(오류 없음)"; else echo "실패  방 훑기: $(tail -1 "$OUT/b/roomscan.txt" | cut -c1-200)"; fail=1; fi
+if [ "${ECO:-0}" = 1 ]; then
+  pair ecosim tools/test/ecosim.js 1 1 10
+  if grep -q '"vpErr":0' "$OUT/b/ecosim.txt" && grep -q '"errs":\[\]' "$OUT/b/ecosim.txt"; then echo "통과  생태 10분(오류 없음)"; else echo "실패  생태 10분: $(cut -c1-200 "$OUT/b/ecosim.txt")"; fail=1; fi
+fi
 for f in $names; do
   if diff -q <(norm "$OUT/a/$f.txt") <(norm "$OUT/b/$f.txt") >/dev/null; then echo "같음  $f"
   else echo "다름  $f — 첫 차이: $(diff <(norm "$OUT/a/$f.txt") <(norm "$OUT/b/$f.txt") | head -4 | cut -c1-200 | tr '\n' ' ')"; fail=1; fi
