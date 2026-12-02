@@ -4,6 +4,7 @@ class G의 메서드는 이름별로, 그 밖의 최상위 문장은 이름(cons
 주석·공백을 뺀 본문을 비교한다. 메서드가 다른 파일로 옮겨져도 본문이 같으면 같다고 본다.
 사용: python3 tools/astdiff.py 전 후
       전·후 = index.html 경로 또는 git 커밋(그 커밋의 index.html). 예: python3 tools/astdiff.py main HEAD
+      python3 tools/astdiff.py 전 후 --allow-gone 이름…   지운다고 계획한 이름(G.이름 또는 이름)은 '없어짐'이어도 통과
 출력: '같음 …' 한 줄(종료 코드 0) 또는 다른 이름 목록(종료 코드 1). 파이썬만 씀(노드 불필요).
 """
 import hashlib, os, re, subprocess, sys
@@ -153,13 +154,20 @@ def analyze(html):
 
 
 def main():
-    if len(sys.argv) != 3:
+    av = sys.argv[1:]
+    allow = set()
+    if '--allow-gone' in av:
+        i = av.index('--allow-gone'); allow = {x if '.' in x or ':' in x else 'G.' + x for x in av[i + 1:]}; av = av[:i]
+    if len(av) != 2:
         sys.exit(__doc__)
-    a, b = analyze(load(sys.argv[1])), analyze(load(sys.argv[2]))
-    gone = sorted(set(a) - set(b)); new = sorted(set(b) - set(a))
+    a, b = analyze(load(av[0])), analyze(load(av[1]))
+    gone = sorted(set(a) - set(b) - allow); new = sorted(set(b) - set(a))
+    missing = sorted(allow - (set(a) - set(b)))
+    if missing: print('허용했지만 없어지지 않음: ' + ' '.join(missing))
     diff = sorted(k for k in set(a) & set(b) if a[k] != b[k])
     nm = sum(1 for k in a if k.startswith('G.'))
-    if not (gone or new or diff):
+    if not (gone or new or diff or missing):
+        if allow: print(f'지운 것 {len(allow)}개 말고 같음'); return
         print(f'같음 · G 메서드 {nm}개 · 최상위 문장 {len(a) - nm}개'); return
     for t, l in (('바뀜', diff), ('없어짐', gone), ('새로 생김', new)):
         if l: print(f'{t} {len(l)}: ' + ' '.join(l))

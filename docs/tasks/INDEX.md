@@ -6,7 +6,7 @@
 | DEC-02 | P0 | needs-decision | developer | - | - | eco-reviewer 기준표에 2개 추가할지 |
 | DEC-03 | P0 | needs-decision | developer | - | - | 대표 그림(R16) 만드는 방식 |
 | ART-R16 | P1 | todo | implementer | eco-reviewer,ux-reviewer | DEC-03 | 제목 화면 대표 그림(키 아트) |
-| PM-04 | P1 | todo | implementer | - | - | 실행되지 않는 옛 보스 코드 지우기(legacy.js 696줄 + 분기) |
+| PM-04 | P1 | todo | pm | - | - | 실행되지 않는 옛 보스 코드 지우기(legacy.js 696줄 + 분기) |
 | PM-07 | P1 | todo | art-director | - | - | [아트팀 문서] HANDOFF_ART·PIPELINE 필수/참고 나누기 · 낡은 내용 고치기 |
 | ART-R17 | P2 | todo | implementer | eco-reviewer | - | 독 늪·광맥 청록 채도 −20% |
 | ART-R18 | P2 | todo | implementer | ux-reviewer | - | 4:3 화면의 위아래 검은 띠 |
@@ -14,8 +14,8 @@
 | ART-R20 | P2 | todo | implementer | eco-reviewer | - | 생태 관찰 줄 상시 표시 줄이기 |
 | ART-R21 | P2 | todo | implementer | eco-reviewer,ux-reviewer | - | 기록 빈 상태 · 생태 성과 |
 | ART-R22 | P2 | todo | implementer | ux-reviewer | - | 설정 접근성 옵션 |
-| PM-05 | P2 | todo | implementer | - | PM-03 | 큰 파일 나누기(옮기기만, 본문 그대로) |
-| PM-06 | P2 | todo | implementer | - | PM-05 | 거대 메서드를 상태별로 나누기 |
+| PM-05 | P2 | todo | pm | - | PM-03 | 큰 파일 나누기(옮기기만, 본문 그대로) |
+| PM-06 | P2 | todo | pm | - | PM-05 | 거대 메서드를 상태별로 나누기 |
 | ART-R10 | P1 | review | implementer | eco-reviewer,ux-reviewer | - | 출구 색: 분홍빨강 → 금색 (빨강은 피해·피에만) |
 | ART-R13 | P1 | review | implementer | eco-reviewer | - | 공허 산호 반복 줄이기 |
 | ART-R14 | P1 | review | implementer | eco-reviewer | - | 정동 집게왕 결정 기둥 |

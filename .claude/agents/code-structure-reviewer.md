@@ -13,14 +13,11 @@ model: sonnet
 - `docs/CODEMAP.md`는 `python3 tools/codemap.py`가 메서드 위 한 줄 주석에서 만든다.
 - **AI는 메서드 위치를 grep으로 찾고 그 파일을 Read로 읽는다** → 파일이 크면 한 메서드를 고치려고 수천 줄을 읽게 된다. 이것이 가장 큰 낭비다.
 
-## 먼저 재기 (Bash, 읽기만)
-- 파일별 줄 수·크기: `wc -l src/**/*.js`(큰 순). 2,000줄 넘는 파일, 50줄 미만 파일.
-- 메서드 길이: `src/scene/**`에서 `^  이름(…) {` ~ `^  }` 줄 수. 300줄 넘는 메서드 목록.
-- 죽은 코드 후보: 정의는 있는데 다른 곳에서 이름이 안 나오는 메서드(동적 호출 규칙 `AI`·`sw_`·`W('…')`·`tools/test/*.js` 사용은 산 것으로 친다). `src/scene/bosses/legacy.js`를 부르는 자리.
-- 주석 정확성: 표본 15개 메서드를 골라 위 한 줄 설명과 본문이 맞는지 확인. `python3 tools/codemap.py --check`.
-- 영역 나눔: 파일 이름과 안의 메서드가 맞는지(예: `floor.js`에 일시정지 같은 엉뚱한 것).
-- 도구 출력: `python3 tools/build.py` · `python3 tools/dupcheck.py` · `python3 tools/tasks.py --inbox implementer`의 출력 크기(바이트). `tools/test/run.sh`는 오래 걸리니 돌리지 말고 스크립트만 읽는다.
-- 저장소 덩치: `du -sh src assets tools archive docs dev`.
+## 먼저 재기 (Bash, 읽기만) — 도구 한 번, 다시 재지 않는다
+- `python3 tools/audit.py --full` 한 번. 파일별 줄 수(2,000·1,200줄 넘는 것)·300줄 넘는 메서드·150~300줄 메서드 수·죽은 메서드 후보(동적 호출 `AI`·`sw_`·훅·`tools/test` 사용은 산 것으로 침)·`legacy.js` 크기·codemap/dupcheck 결과가 나온다. **이 숫자를 그대로 쓰고 다시 재지 않는다.**
+- 부탁받은 범위(경고 항목·파일·메서드)가 있으면 그것만 읽는다. 큰 파일은 통째로 Read하지 말고 `grep -n "^  이름(" 파일`로 줄을 찾아 그 범위만(offset·limit).
+- 직접 볼 것은 숫자로 안 나오는 판단뿐: 나눌 자리(상태·영역 경계), 표본 메서드 5개의 설명과 본문이 맞는지, 파일 이름과 안의 메서드가 맞는지, 죽은 후보가 정말 안 불리는지(문자열로 이름을 만들어 부르는 곳 grep).
+- `tools/test/run.sh`는 오래 걸리니 돌리지 않는다. `du`·도구 출력 크기는 묻지 않으면 재지 않는다.
 
 ## 기준표
 | # | 기준 | 좋음 | 나쁨 |
