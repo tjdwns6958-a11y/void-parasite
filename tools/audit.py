@@ -217,7 +217,7 @@ def main():
     warn = show(collect(ROOT), '--full' in a)
     if '--gate' in a:
         bad = [k for k, t in warn if t == '막음']
-        cmds = [['python3', 'tools/tasks.py', '--check'], ['python3', 'tools/codemap.py', '--check'], ['python3', 'tools/dupcheck.py']]
+        cmds = [['python3', 'tools/tasks.py', '--check'], ['python3', 'tools/codemap.py', '--check'], ['python3', 'tools/dupcheck.py'], ['python3', 'tools/callcheck.py']]
         # 빌드 최신: 지금 src로 빌드한 결과가 커밋된 index.html과 같아야 함(빌드 안 하고 src만 고친 PR 막기)
         cmds.append(['bash', '-c', 'python3 tools/build.py >/dev/null && git diff --quiet -- index.html && echo "index.html 최신" || { echo "index.html이 src와 다름 — 빌드 결과를 커밋할 것"; exit 1; }'])
         if '--base' in a:

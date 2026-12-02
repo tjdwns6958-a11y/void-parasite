@@ -20,7 +20,7 @@
 - **문서**: `CLAUDE.md`(모든 대화가 자동으로 읽으니 짧게) · `docs/roles/*.md` · `docs/CODEMAP.md`(`python3 tools/codemap.py`로 다시 만듦) · `docs/tasks/README.md` · `README.md`. DEVLOG가 길어지면 오래된 절을 `archive/DEVLOG_*.md`로 옮기고 요약표만 남긴다.
 - **일 흐름**: 역할 사이의 요청은 모두 작업 카드(`docs/tasks/`). 다른 곳(이슈·브랜치 안 문서)에 온 요청은 카드로 옮겨 적는다. 버전 번호 겹침·WORKING.md 줄 남음 같은 꼬임을 정리한다.
 - **정리는 PM이 점검·에이전트 피드백·실행까지 스스로 한다**(2026-12-02 개발자 지시 — 코드 정리 카드 PM-04~06도 PM 몫). 순서는 `docs/AGENT_USE.md` 4절: `audit.py` 계측 → 경고 항목만 진단 에이전트 → 계획(기준 커밋) → 실행 → **머지 전 확인**(`audit.py --gate` + 문서는 `doc-fidelity-reviewer`, 코드는 `astdiff.py`·`tools/test/run.sh`) → PR에 `audit.py --base` 표.
-- **코드를 정리할 때**(동작 그대로): WORKING.md에 줄을 적고 시작, 정리 전후를 문법 트리로 비교(`python3 tools/astdiff.py 기준커밋 HEAD`)하거나 `ECO=1 tools/test/run.sh`로 확인. 메서드를 지울 때는 살아 있는 진입점에서 닿지 않는 것만.
+- **코드를 정리할 때**(동작 그대로): WORKING.md에 줄을 적고 시작, 정리 전후를 문법 트리로 비교(`python3 tools/astdiff.py 기준커밋 HEAD`)하고 `tools/test/compare.sh 기준커밋`으로 게임이 같은지 평가(AGENT_USE 4절). 메서드를 지울 때는 살아 있는 진입점에서 닿지 않는 것만.
 - PM이 낸 PR(문서·도구)은 충돌 없음·`audit.py --gate` 통과를 확인하고 PM이 머지한다(2026-12-01 개발자 결정: 개발자 개입은 최소로). `src/`를 바꾼 PR은 `tools/test/run.sh` 통과 뒤.
 
 ## 지금 상태 (2026-12-02 · 덮어쓰기 — 다음 PM 대화가 여기서 시작)
