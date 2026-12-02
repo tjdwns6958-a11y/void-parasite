@@ -103,13 +103,10 @@
     this.wallT = 0;
     this.emb = [];
     this.emPull = null;
-    this.emMir = 0;
     this.rfl = null;
     this.rgL = null;
-    this.rwNm = null;
     this.sil = 0;
     this.boss = false;
-    this.rwo = [];
     this.swOn = null;
     this.swNm = null;
     this.rec = { m: [], mb: null, food: 0, swT: null };
@@ -981,19 +978,13 @@
       e.st = e.st == 'idle' ? 'idle' : 'fight';
       e.spr = this.add.image(e.x, e.y, 'qn').setDepth(9);
     } else if (e.mb) {
-      const tk = { hcr: 'hcrH', atl: 'atlM', obs: 'obsE', gdk: 'gdkA0' }[e.k];
+      const tk = { hcr: 'hcrH', obs: 'obsE', gdk: 'gdkA0' }[e.k];
       e.spr = this.add
-        .image(e.x, e.y, tk || (e.k == 'rkb' && e.st == 'under' ? 'rkbm' : e.k))
+        .image(e.x, e.y, tk || e.k)
         .setDepth({ hcr: 1.2, obs: 3.05 }[e.k] || 9);
       e.lvT.setVisible(false);
     } else if (e.k == 'sw') {
       e.spr = this.add.image(e.x, e.y, 'swQ').setDepth(9).setScale(1.2);
-      e.lvT.setVisible(false);
-    } else if (e.k == 'em') {
-      e.spr = this.add.image(e.x, e.y, 'emS').setDepth(1.3).setAlpha(0.85);
-      e.lvT.setVisible(false);
-    } else if (e.k == 'rw') {
-      e.spr = this.add.image(e.x, e.y, 'rw').setDepth(9).setAlpha(0).setScale(1.2);
       e.lvT.setVisible(false);
     } else if (e.k == 'wd') {
       e.st = e.st == 'idle' ? 'idle' : 'track';
@@ -1025,7 +1016,7 @@
       this.xpL
     ]
       .concat(Object.values(this.lqT || {}))
-      .concat(this.rgT || [], [this.rgL, this.rwNm, this.swNm, this.skG, this.skT, this.mqT])
+      .concat(this.rgT || [], [this.rgL, this.swNm, this.skG, this.skT, this.mqT])
       .forEach(o => {
         if (o) o.setVisible(v);
       });

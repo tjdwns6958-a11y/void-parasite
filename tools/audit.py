@@ -157,8 +157,6 @@ def collect(root):
     dead = [f'{n} ({f}:{s}, {ln}줄)' for n, f, s, ln in meth if n not in seen]
     r['죽은 메서드 후보'] = dead
     r['죽은 코드 줄 수(후보 합)'] = sum(ln for n, f, s, ln in meth if n not in seen)
-    lg = [x for x in meth if x[1].endswith('bosses/legacy.js')]
-    r['legacy.js'] = f'{lines.get("src/scene/bosses/legacy.js", 0)}줄 · 메서드 {len(lg)}개'
     return r
 
 

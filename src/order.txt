@@ -36,7 +36,6 @@ scene/bosses/hcr.js
 scene/bosses/gdk.js
 scene/bosses/obs.js
 scene/bosses/sw.js
-scene/bosses/legacy.js
 !end
 sys/sound.js
 hooks/01_v142.js

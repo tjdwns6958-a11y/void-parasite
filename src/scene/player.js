@@ -98,8 +98,7 @@
         this.time.delayedCall(250, () => {
           this.wallR = 0;
         });
-        if (m.k == 'em' && m.ph == 2) this.dmgM(m, d * 0.8, 1);
-        else this.dmgM(m, d);
+        this.dmgM(m, d);
         this.dtx(m.x, m.y - 18, '방벽 반사 ' + Math.round(d), '#9fd8ff');
       }
       return;
@@ -121,7 +120,7 @@
     this.cameras.main.shake(70, 0.0015);
     if (L.c >= 1 && m && m.on && dd > 0) {
       const rd = (dd / cb) * (L.c >= 3 ? 0.75 : 0.4),
-        kd = m.k == 'em' && m.ph == 2 ? this.dmgM(m, rd * 0.8, 1) : this.dmgM(m, rd);
+        kd = this.dmgM(m, rd);
       this.dtx(m.x, m.y - 18, '반사 ' + Math.round(rd), '#9fd8ff');
       if (kd && L.c >= 3 && this.cry < CRM) this.cry++;
     }
@@ -143,9 +142,7 @@
         })
       );
     }
-    if (m.k == 'em') return this.emDie(m);
     if (m.k == 'sw') return this.swDie(m);
-    if (m.k == 'rw') return this.rwDie(m);
     m.on = 0;
     this.kc = (this.kc || 0) + 1;
     const x = m.x,
@@ -257,20 +254,6 @@
       this.dtx(p.x, p.y - 24, '침묵 — 물 수 없다', '#b0a0d0');
       return;
     }
-    this.rwNoise();
-    for (const q of this.rwo || [])
-      if (q.on) {
-        const dx = q.x - p.x,
-          dy = q.y - p.y,
-          d = Math.hypot(dx, dy);
-        if (d < C.BITE.range && (dx * fx + dy * fy) / (d || 1) > 0.2) {
-          q.on = 0;
-          q.o.destroy();
-          this.en = Math.min(this.emax, this.en + 6);
-          this.dtx(q.x, q.y - 14, '무(無)를 삼켰다 · 체력 +6', '#c8b8ff');
-          hit = 1;
-        }
-      }
     for (const q of this.mbb || [])
       if (!q.ref && q.k == 'spk') {
         const dx = q.x - p.x,
@@ -300,7 +283,7 @@
             dy,
             fx,
             fy,
-            m.mb ? m.br || 0 : m.k == 'rw' || m.k == 'em' ? 40 : m.k == 'sw' ? 18 : 0
+            m.mb ? m.br || 0 : m.k == 'sw' ? 18 : 0
           ) &&
           !m.gone &&
           !(m.k == 'rek' && (m.st == 'under' || m.st == 'warn'))
@@ -338,7 +321,7 @@
                       ? m.ex
                         ? 0.06
                         : -1
-                      : m.k == 'rw' || m.k == 'em' || m.mb
+                      : m.mb
                         ? 0.06
                         : 0.25)
             ) {
@@ -369,7 +352,6 @@
           }
         }
       }
-    if (this.emMir && this.emMirBite(fx, fy)) hit = 1;
     {
       let bo = null,
         bq = C.BITE.range;
@@ -786,7 +768,6 @@
   // 공허 계통 구체 뱉기
   spit() {
     if (this.spitCd > 0 || this.sil > 0) return;
-    this.rwNoise();
     const p = this.pl;
     let b = null,
       bd = 200;
@@ -802,10 +783,7 @@
           b = m;
         }
       }
-    if (!b) {
-      if (this.emMir) this.emMirSpit();
-      return;
-    }
+    if (!b) return;
     this.spitCd = 1.5;
     const a = Math.atan2(b.y - p.y, b.x - p.x);
     this.ang = a;
@@ -847,7 +825,7 @@
             this.dmgM(
               m,
               q.dmg != null
-                ? q.dmg * (m.mb || m.k == 'sw' || m.k == 'em' || m.k == 'rw' ? 0.5 : 1)
+                ? q.dmg * (m.mb || m.k == 'sw' ? 0.5 : 1)
                 : (m.k == 'sw' ? (this.lin.v >= 3 ? 1.6 : 1.4) : 1) * this.sdmg(),
               q.mir
             );
@@ -944,11 +922,6 @@
         this.dtx(m.x, m.y - 30, '무리가 여왕을 감싸고 있다 — 흩어질 때 물 것', '#c8b8ff');
       }
       return bt ? (m.ex ? (this.lin.c >= 3 ? 1.6 : 1.25) : 0) : m.ex ? 1.2 : this.lin.c >= 2 ? 1.15 : 0.8;
-    }
-    if (m.k == 'em') return m.gone ? 0 : m.st == 'breach' ? 1.2 : 1;
-    if (m.k == 'rw') {
-      if (m.gone) return 0;
-      return m.st == 'tired' ? 1.6 : 1;
     }
     if (m.k == 'spn' && m.st == 'hide') return 0.5;
     if (m.k == 'wd') {
@@ -1288,8 +1261,6 @@
         !m.spr.visible ||
         m.mb ||
         m.k == 'sw' ||
-        m.k == 'rw' ||
-        m.k == 'em' ||
         (m.k == 'rek' && (m.st == 'under' || m.st == 'warn'))
       )
         continue;

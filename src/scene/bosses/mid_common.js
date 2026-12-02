@@ -3,375 +3,15 @@
   bossStart() {
     return this.swStart();
   }
-  // ===== v29: 분화 3단계 특수 퀘스트 · 중간 보스 · 특수 스킬 =====
-  mbTex() {
-    this.emTex();
-    if (this.textures.exists('kzb')) return;
-    const BAY = [
-      [0, 8, 2, 10],
-      [12, 4, 14, 6],
-      [3, 11, 1, 9],
-      [15, 7, 13, 5]
-    ];
-    const P = (x, X, Y, c, a) => {
-      x.globalAlpha = a ?? 1;
-      x.fillStyle = c;
-      x.fillRect(Math.round(X), Math.round(Y), 1, 1);
-      x.globalAlpha = 1;
-    };
-    const sell = (x, cx, cy, rx, ry, pal, ol, a) => {
-      const pts = [];
-      for (let y = Math.floor(cy - ry) - 1; y <= cy + ry + 1; y++)
-        for (let i = Math.floor(cx - rx) - 1; i <= cx + rx + 1; i++) {
-          const nx = (i + 0.5 - cx) / rx,
-            ny = (y + 0.5 - cy) / ry,
-            d = nx * nx + ny * ny;
-          if (d <= 1) {
-            const v = (nx * 0.55 + ny * 0.83) * 0.55 + Math.sqrt(1 - d) * 0.55,
-              t = v + (BAY[((y % 4) + 4) % 4][((i % 4) + 4) % 4] / 16 - 0.5) * 0.18;
-            pts.push([i, y, pal[t < 0.12 ? 0 : t < 0.45 ? 1 : t < 0.78 ? 2 : 3]]);
-          }
-        }
-      if (ol) {
-        const S = new Set(pts.map(q => q[0] + ',' + q[1]));
-        for (const [i, y] of pts)
-          for (const [u, v] of [
-            [1, 0],
-            [-1, 0],
-            [0, 1],
-            [0, -1]
-          ])
-            if (!S.has(i + u + ',' + (y + v))) P(x, i + u, y + v, ol, a);
-      }
-      for (const [i, y, c] of pts) P(x, i, y, c, a);
-    };
-    const poly = (x, pts, c, a) => {
-      x.globalAlpha = a ?? 1;
-      x.fillStyle = c;
-      x.beginPath();
-      x.moveTo(pts[0][0], pts[0][1]);
-      for (const q of pts.slice(1)) x.lineTo(q[0], q[1]);
-      x.closePath();
-      x.fill();
-      x.globalAlpha = 1;
-    };
-    const line = (x, x0, y0, x1, y1, c, a) => {
-      const n = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))) + 1;
-      for (let i = 0; i <= n; i++) P(x, x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n, c, a);
-    };
-    const bez = (p, t) => {
-      while (p.length > 1) {
-        const q = [];
-        for (let i = 0; i < p.length - 1; i++)
-          q.push([p[i][0] + (p[i + 1][0] - p[i][0]) * t, p[i][1] + (p[i + 1][1] - p[i][1]) * t]);
-        p = q;
-      }
-      return p[0];
-    };
-    const glow = (x, cx, cy, r, c, a) => {
-      const g = x.createRadialGradient(cx, cy, 0, cx, cy, r);
-      g.addColorStop(0, c);
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      x.globalAlpha = a;
-      x.globalCompositeOperation = 'lighter';
-      x.fillStyle = g;
-      x.fillRect(cx - r, cy - r, r * 2, r * 2);
-      x.globalCompositeOperation = 'source-over';
-      x.globalAlpha = 1;
-    };
-    const KZ = ['#5a1438', '#a8306a', '#e0508e', '#ffa0c8'],
-      RK = ['#2a1448', '#4a2a7a', '#7a50b8', '#b090e8'],
-      QN = ['#2a1048', '#4a2280', '#7a44c0', '#b088f0'],
-      WD = ['#160f26', '#30254a', '#584a80', '#9a8ac8'],
-      CY = ['#1a4a6a', '#3a8ac0', '#8ad8ff', '#e8faff'];
-    // 각성한 낫그늘 (머리가 위쪽)
-    tex(this, 'kzb', 56, 58, 2, x => {
-      const cx = 28,
-        cy = 36,
-        S = 0.66;
-      for (const s of [-1, 1]) {
-        const w = [
-          [cx + s * 4 * S, cy - 2 * S],
-          [cx + s * 30 * S, cy - 16 * S],
-          [cx + s * 40 * S, cy + 4 * S],
-          [cx + s * 22 * S, cy + 14 * S],
-          [cx + s * 6 * S, cy + 8 * S]
-        ];
-        poly(x, w, '#4a1a5a', 0.6);
-        for (let i = 0; i < 5; i++) {
-          const a = w[i],
-            b = w[(i + 1) % 5];
-          line(x, a[0], a[1], b[0], b[1], '#ffb0e0', 0.8);
-        }
-        for (let k = 0; k < 4; k++)
-          line(
-            x,
-            cx + s * 5 * S,
-            cy + 2 * S,
-            cx + s * (16 + k * 7) * S,
-            cy + (-12 + k * 7) * S,
-            '#ff9ad0',
-            0.5
-          );
-      }
-      for (const s of [-1, 1])
-        poly(
-          x,
-          [
-            [cx + s * 7 * S, cy + 12 * S],
-            [cx + s * 16 * S, cy + 22 * S],
-            [cx + s * 12 * S, cy + 24 * S],
-            [cx + s * 5 * S, cy + 16 * S]
-          ],
-          KZ[1]
-        );
-      sell(x, cx, cy + 4 * S, 9 * S, 14 * S, KZ, '#1a0610');
-      sell(x, cx, cy - 12 * S, 7 * S, 6 * S, KZ, '#1a0610');
-      for (let k = 0; k < 4; k++)
-        line(x, cx - 6 * S, cy + (k * 5 - 2) * S, cx + 6 * S, cy + (k * 5 - 2) * S, KZ[0], 0.6);
-      for (const s of [-1, 1]) {
-        const sx = cx + s * 6 * S,
-          sy = cy - 9 * S,
-          ex = cx + s * 17 * S,
-          ey = cy - 24 * S;
-        poly(
-          x,
-          [
-            [sx - 2 * S, sy + 2 * S],
-            [sx + 2 * S, sy - 2 * S],
-            [ex + s * 2 * S, ey - 1 * S],
-            [ex - s * 2 * S, ey + 2 * S]
-          ],
-          KZ[2]
-        );
-        const o = [];
-        for (let t = 0; t <= 16; t++)
-          o.push(
-            bez(
-              [
-                [ex, ey],
-                [ex + s * 14 * S, ey - 3 * S],
-                [ex + s * 14 * S, ey - 17 * S],
-                [ex + s * 1 * S, ey - 23 * S]
-              ],
-              t / 16
-            )
-          );
-        const inn = [];
-        for (let i = 0; i <= 16; i++) {
-          const t = i / 16,
-            w = 4.2 * S * Math.sin(Math.PI * Math.min(1, t * 1.15)) + 0.6,
-            nx = o[Math.min(16, i + 1)][0] - o[Math.max(0, i - 1)][0],
-            ny = o[Math.min(16, i + 1)][1] - o[Math.max(0, i - 1)][1],
-            L = Math.hypot(nx, ny) || 1;
-          inn.push([o[i][0] + ((s * ny) / L) * w, o[i][1] - ((s * nx) / L) * w]);
-        }
-        poly(x, o.concat(inn.slice().reverse()), '#ffd0e4');
-        for (let i = 0; i < 16; i++) line(x, o[i][0], o[i][1], o[i + 1][0], o[i + 1][1], '#ffffff', 0.9);
-        for (let i = 3; i < 15; i += 2)
-          line(x, inn[i][0], inn[i][1], inn[i][0] + (cx - inn[i][0]) * 0.1, inn[i][1] + 2, '#5a1438');
-      }
-      for (const s of [-1, 1]) {
-        const X = cx + s * 3 * S,
-          Y = cy - 13 * S;
-        P(x, X, Y, '#ffe066');
-        P(x, X + s, Y, '#000000');
-        glow(x, X, Y, 4, '#ffd040', 0.8);
-        line(x, cx + s * 2 * S, cy - 17 * S, cx + s * 8 * S, cy - 28 * S, KZ[3]);
-      }
-      for (const [a, b, c, d] of [
-        [-3, -2, 2, 8],
-        [2, 8, -2, 15],
-        [4, 0, 7, 6]
-      ])
-        line(x, cx + a * S, cy + b * S, cx + c * S, cy + d * S, '#ffe0ff');
-      glow(x, cx, cy + 4 * S, 10, '#ff3fd0', 0.5);
-    });
-    // 각성한 땅울음 (솟은 모습 / 땅속 둔덕)
-    tex(this, 'rkb', 62, 54, 2, x => {
-      const cx = 31,
-        cy = 34,
-        S = 1.15,
-        rx = 22 * S,
-        ry = 14 * S;
-      sell(x, cx, cy, rx, ry, RK, '#12061e');
-      for (let k = -3; k <= 3; k++) {
-        const y = cy + (k * ry) / 4,
-          w = rx * Math.sqrt(Math.max(0, 1 - (k / 4) ** 2));
-        line(x, cx - w + 2, y, cx + w - 2, y, k % 2 ? RK[0] : RK[3], 0.7);
-      }
-      for (let k = -5; k <= 5; k++) {
-        const X = cx + (k * rx) / 6,
-          Y = cy - ry * Math.sqrt(Math.max(0, 1 - (k / 6) ** 2));
-        line(x, X, Y, X + k * 0.7 * S, Y - 6 * S, '#e8d8ff');
-        P(x, X + k * 0.7 * S, Y - 6 * S, '#ffffff');
-      }
-      const my = cy + ry * 0.55;
-      poly(
-        x,
-        [
-          [cx - rx * 0.42, my],
-          [cx, my - ry * 0.28],
-          [cx + rx * 0.42, my],
-          [cx, my + ry * 0.28]
-        ],
-        '#0a0210'
-      );
-      for (let k = -4; k <= 4; k++) {
-        line(x, cx + k * rx * 0.09, my - ry * 0.2, cx + k * rx * 0.08, my - ry * 0.04, '#f4e8ff');
-        line(x, cx + k * rx * 0.09, my + ry * 0.2, cx + k * rx * 0.08, my + ry * 0.04, '#f4e8ff');
-      }
-      glow(x, cx, my, 8, '#ff3f8a', 0.6);
-      for (const s of [-1, 1]) {
-        line(x, cx + s * 5 * S, cy - ry, cx + s * 8 * S, cy - ry - 11 * S, '#f0e080');
-        line(x, cx + s * 6 * S, cy - ry, cx + s * 9 * S, cy - ry - 11 * S, '#d0b040');
-      }
-      sell(x, cx, cy - ry + 1, 2 * S, 2.5 * S, ['#801040', '#ff4f8a', '#ff8ab0', '#ffd0e0']);
-    });
-    tex(this, 'rkbm', 52, 26, 2, x => {
-      sell(x, 26, 16, 22, 9, ['#140a20', '#24163a', '#3a2856', '#54407a'], '#08040e');
-      for (let k = -4; k <= 4; k++) {
-        const X = 26 + k * 4.5;
-        line(
-          x,
-          X,
-          16 - 8 * Math.sqrt(Math.max(0, 1 - (k / 5) ** 2)),
-          X + k * 0.5,
-          10 - 8 * Math.sqrt(Math.max(0, 1 - (k / 5) ** 2)),
-          '#c8b8f0'
-        );
-      }
-      for (let i = 0; i < 6; i++) {
-        const a = (i / 6) * 6.283;
-        line(x, 26, 16, 26 + Math.cos(a) * 24, 16 + Math.sin(a) * 10, '#000000', 0.5);
-      }
-    });
-    // 결정 여왕 (해파리 모양 치마 + 결정 왕관)
-    tex(this, 'qnb', 58, 72, 2, x => {
-      const cx = 29,
-        cy = 32,
-        QP = ['#2a0c40', '#5a1c7a', '#9a3cc0', '#e08aff'];
-      for (let k = -5; k <= 5; k++) {
-        const x0 = cx + k * 3.2,
-          y0 = cy + 10,
-          L = 18 + ((k * 7 + 11) % 9);
-        let X = x0,
-          Y = y0;
-        for (let t = 0; t < L; t++) {
-          X = x0 + Math.sin(t * 0.35 + k) * 1.5 + k * t * 0.05;
-          Y = y0 + t;
-          P(x, X, Y, t < L * 0.7 ? QP[2] : QP[3]);
-          P(x, X + 1, Y, QP[1], 0.8);
-        }
-        P(x, X, Y + 1, '#ffe0ff');
-        glow(x, X, Y, 3, '#ff6af0', 0.6);
-      }
-      for (let y = cy - 2; y < cy + 12; y++) {
-        const k = Math.max(0, (y - (cy - 2)) / 14),
-          w = 10 + 11 * Math.pow(k, 0.8);
-        for (let i = Math.round(cx - w); i <= Math.round(cx + w); i++) {
-          const t = Math.abs(i - cx) / w;
-          P(x, i, y, t > 0.9 ? QP[3] : (i + y) % 7 == 0 ? QP[2] : t > 0.55 ? QP[1] : QP[2]);
-        }
-      }
-      for (let k = -4; k <= 4; k++) line(x, cx + k * 2.4, cy, cx + k * 4.6, cy + 11, QP[0], 0.6);
-      sell(x, cx, cy - 8, 9, 9, QN, '#12041e');
-      for (const s of [-1, 1]) {
-        P(x, cx + s * 4, cy - 9, '#ffe066');
-        P(x, cx + s * 4 - s, cy - 9, '#000000');
-        glow(x, cx + s * 4, cy - 9, 4, '#ffd040', 0.8);
-      }
-      line(x, cx, cy - 6, cx, cy - 2, '#12041e');
-      for (let k = 0; k < 7; k++) {
-        const dx = -12 + k * 4,
-          h = 10 + (k % 2) * 5,
-          a = (k - 3) * 0.12;
-        for (let t = 0; t < h; t++) {
-          const X = cx + dx + Math.sin(a) * t,
-            Y = cy - 15 + Math.abs(dx) * 0.3 - t;
-          P(x, X, Y, t > h - 3 ? '#ffd0ff' : '#c060f0');
-          if (t < h * 0.5) P(x, X + 1, Y, '#8a30c0');
-        }
-        glow(x, cx + dx + Math.sin(a) * h, cy - 15 + Math.abs(dx) * 0.3 - h, 4, '#e080ff', 0.7);
-      }
-    });
-    tex(this, 'qcr', 10, 14, 2, x => {
-      poly(
-        x,
-        [
-          [5, 0],
-          [10, 6],
-          [5, 14],
-          [0, 6]
-        ],
-        CY[1]
-      );
-      poly(
-        x,
-        [
-          [5, 0],
-          [10, 6],
-          [5, 7]
-        ],
-        CY[2]
-      );
-      poly(
-        x,
-        [
-          [5, 1],
-          [7, 5],
-          [5, 6]
-        ],
-        CY[3]
-      );
-      line(x, 5, 0, 5, 14, CY[0], 0.5);
-    });
-    tex(this, 'qsp', 14, 6, 2, x => {
-      poly(
-        x,
-        [
-          [0, 1],
-          [14, 3],
-          [0, 5]
-        ],
-        '#e080ff'
-      );
-      line(x, 1, 3, 13, 3, '#fff0ff');
-      P(x, 0, 3, '#7a2a9a');
-    });
-    // 각성한 감시자 (머리가 오른쪽)
-    tex(this, 'wdb', 90, 54, 2, x => {
-      const cx = 40,
-        cy = 27,
-        S = 1,
-        n = 7;
-      for (let i = n - 1; i >= 0; i--) {
-        const u = (i - n / 2) * 7 * S,
-          r = (13 - Math.abs(i - 3) * 1.2) * S,
-          X = cx - u;
-        for (const t of [-1, 1]) {
-          line(x, X, cy + t * (r + 1), X - 2, cy + t * (r + 6), '#9a8ac8');
-          P(x, X - 2, cy + t * (r + 6), '#e0d8ff');
-        }
-        sell(x, X, cy, 4.8 * S, r, WD, '#0a0614');
-        line(x, X + 3, cy - r + 2, X + 3, cy + r - 2, '#0a0614', 0.7);
-      }
-      const hx = cx + (n / 2) * 7 * S;
-      sell(x, hx, cy, 6, 10, ['#0a0614', '#2a1c40', '#4a3a70', '#8a78b8'], '#05030a');
-      for (const t of [-1, 1]) line(x, hx + 6, cy + t * 6, hx + 12, cy + t * 2, '#e0d8ff');
-      for (let k = 0; k < 3; k++) {
-        const ly = cy + (k - 1) * 6;
-        sell(x, hx + 3, ly, 2.6, 2.6, ['#3a1408', '#c05a10', '#ffa040', '#fff0c0']);
-        glow(x, hx + 3, ly, 6, '#ff8a20', 0.8);
-      }
-      for (const t of [-1, 1]) {
-        const X = cx - (n / 2) * 7 * S - 4,
-          Y = cy + t * 4;
-        sell(x, X, Y, 1.6, 1.6, ['#806010', '#ffd040', '#fff4a0', '#ffffff']);
-        glow(x, X, Y, 5, '#ffe060', 0.8);
-      }
+  // 가장자리 눈의 빛살 탄(obs.js)의 그림 — 옛 emTex에서 살아 있던 것만
+  emoTex() {
+    if (this.textures.exists('emo')) return;
+    tex(this, 'emo', 8, 8, 2, x => {
+      disc(x, 4, 4, 3.5, '#ff9af4');
+      disc(x, 4, 4, 2.4, '#fff0ff');
     });
   }
+  // ===== v29: 분화 3단계 특수 퀘스트 · 중간 보스 · 특수 스킬 =====
   // 풀숲 가까이인지
   mbBushNear(x, y, R) {
     return (this.cur.zn || []).some(
@@ -480,12 +120,11 @@
     const k = this.mq.k,
       p = this.pl,
       Q = MBQ[k];
-    this.mbTex();
     this.mb30Tex();
     this.gdkTex();
     this.obsNTex();
     v120Tex(this);
-    for (const kk of ['kzb', 'rkb', 'qnb', 'wdb', 'hcr', 'atl', 'obs', 'gdk']) this.seenM[kk] = 1;
+    for (const kk of ['hcr', 'obs', 'gdk']) this.seenM[kk] = 1;
     if (this.mqC) {
       this.mqC.destroy();
       this.mqC = null;
@@ -739,22 +378,8 @@
     g.fillStyle(0x0d0818, 0.75).fillRoundedRect(296, y, 208, 22, 5);
     g.fillStyle(0x3a2f57).fillRect(302, y + 14, 196, 5);
     g.fillStyle(
-      m.k == 'atl' || m.k == 'gdk'
-        ? 0x9fd8ff
-        : m.k == 'obs'
-          ? 0xc8a8ff
-          : m.k == 'rkb'
-            ? 0xc070ff
-            : m.k == 'qnb'
-              ? 0x9fd8ff
-              : m.k == 'wdb'
-                ? 0xff9a4a
-                : 0xff7a9a
+      m.k == 'gdk' ? 0x9fd8ff : m.k == 'obs' ? 0xc8a8ff : 0xff7a9a
     ).fillRect(302, y + 14, 196 * r, 5);
-    if (m.k == 'qnb' && m.pl) {
-      const n = m.pl.filter(q => q.on).length;
-      for (let j = 0; j < 6; j++) g.fillStyle(j < n ? 0x8ad8ff : 0x2a3a4a).fillRect(470 + j * 5, y + 3, 4, 7);
-    }
     if (!m.nmT)
       m.nmT = this.add
         .text(400, y + 7, m.nm, ST({ fontSize: '12px', fontStyle: 'bold', color: '#ffe9f4' }))
@@ -789,7 +414,6 @@
       return 0;
     }
     if (m.k == 'hcr') return 1.25;
-    if (m.k == 'atl') return 1;
     if (m.k == 'obs') {
       const nw = this.time.now;
       if (m.ph != 2) {
@@ -808,38 +432,6 @@
         this.dtx(m.x, m.y - 70, '껍데기가 단단하다 — 멀리서 구체로 눈을 노릴 것', '#c8a8ff');
       }
       return 0.3;
-    }
-    const now = this.time.now,
-      p = this.pl;
-    if (m.k == 'kzb') return m.st == 'rest' ? 1.35 : 1;
-    if (m.k == 'qnb') {
-      if (m.pl && m.pl.some(q => q.on)) {
-        if (!(m.wkT > now)) {
-          m.wkT = now + 900;
-          this.dtx(m.x, m.y - 50, '결정 갑옷이 막는다 — 가시를 되받아칠 것', '#9fd8ff');
-        }
-        return 0.12;
-      }
-      return m.ex > 0 ? 1.35 : 1;
-    }
-    if (m.k == 'wdb') {
-      const df = Math.abs(Phaser.Math.Angle.Wrap(Math.atan2(p.y - m.y, p.x - m.x) - m.fa));
-      if (m.st == 'cool') return df > 1.9 ? 1.8 : 1.3;
-      if (df > 1.9) {
-        if (!(m.wkT > now)) {
-          m.wkT = now + 600;
-          this.dtx(m.x, m.y - 44, '약점!', '#ffb070');
-        }
-        return 1.5;
-      }
-      if (df < 0.9) {
-        if (!(m.wkT > now)) {
-          m.wkT = now + 900;
-          this.dtx(m.x, m.y - 44, '단단한 앞껍질', '#a0a0b8');
-        }
-        return 0.3;
-      }
-      return 1;
     }
     return 1;
   }
@@ -915,13 +507,9 @@
       });
     }
     this.cameras.main.shake(400, 0.008);
-    this.gainXp(m.k == 'rkb' ? 50 : 120);
+    this.gainXp(120);
     this.en = Math.min(this.emax, this.en + 25);
     this.dtx(x, y - 40, m.nm + ' 처치', '#ffe066');
-    if (m.k == 'kzb' && !m.rk) {
-      m.rk = 1;
-      this.mbRek();
-    }
     if (!this.cur.en.some(e => e.on && e.mb))
       this.time.delayedCall(900, () => {
         if (!this.over) this.mbWin();
@@ -1085,29 +673,8 @@
   // 중간 보스 탄 이동·명중
   mbbU(dt, p) {
     if (!this.mbb || !this.mbb.length) return;
-    const qn = this.cur.en.find(e => e.on && e.k == 'qnb');
     for (const q of this.mbb) {
       q.t -= dt;
-      if (q.ref && qn) {
-        const tg = (qn.pl || [])
-            .filter(o => o.on)
-            .sort((a, b) => Math.hypot(a.x - q.x, a.y - q.y) - Math.hypot(b.x - q.x, b.y - q.y))[0] || {
-            x: qn.x,
-            y: qn.y,
-            body: 1
-          },
-          a = Math.atan2(tg.y - q.y, tg.x - q.x),
-          v = 330;
-        q.vx = Math.cos(a) * v;
-        q.vy = Math.sin(a) * v;
-        if (Math.hypot(tg.x - q.x, tg.y - q.y) < 16) {
-          q.t = 0;
-          if (tg.body) {
-            this.dmgM(qn, 24 * (qn.ex > 0 ? 1.5 : 1), 1);
-            this.dtx(qn.x, qn.y - 40, '되받아친 가시!', '#9fd8ff');
-          } else this.qnBreak(qn, tg);
-        }
-      }
       if (q.av) {
         const qa = Math.atan2(q.vy, q.vx) + q.av * dt,
           qv = Math.hypot(q.vx, q.vy);
@@ -1136,52 +703,6 @@
     const q = { o, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 3, dmg, src, m, k: tx || 'spk' };
     this.mbb.push(q);
     return q;
-  }
-  // (옛 v29) 카직스가 쓰러지면 렉사이 등장 — kzb가 없어 실행 안 됨
-  mbRek() {
-    const p = this.pl,
-      x = p.x < 400 ? 680 : 120,
-      y = 250,
-      kz = this.cur.en.find(e => e.k == 'kzb'),
-      mh = Math.round((kz ? kz.mh : 500) * 0.4),
-      lv = kz ? kz.lv : this.plv + 2;
-    const e = {
-      k: 'rkb',
-      x,
-      y,
-      on: 1,
-      mh,
-      hp: mh,
-      lv,
-      df: 1 + 0.06 * (lv - 1),
-      mb: 1,
-      st: 'under',
-      cd: 1.5,
-      tm: 2,
-      gone: 1,
-      br: 34,
-      nm: '각성한 땅울음',
-      bi: 1
-    };
-    this.cur.en.push(e);
-    this.mkSpr(e);
-    this.cameras.main.shake(700, 0.012);
-    const t = this.add
-      .text(
-        400,
-        96,
-        '땅이 울린다 — 각성한 땅울음이 굴을 파고 다가온다',
-        ST({
-          fontSize: '14px',
-          fontStyle: 'bold',
-          color: '#c8a8ff',
-          backgroundColor: '#241c38',
-          padding: { x: 10, y: 5 }
-        })
-      )
-      .setOrigin(0.5)
-      .setDepth(64);
-    this.tweens.add({ targets: t, alpha: 0, delay: 2600, duration: 500, onComplete: () => t.destroy() });
   }
   // 중간 보스 방 매 프레임(예고·탄·스킬)
   mbU(dt, p) {
@@ -1240,7 +761,7 @@
   }
   // ===== v30: 중간 보스 교체 (허기의 왕관 · 숨 쉬는 산호 환초 · 틈 너머의 관찰자) =====
   mb30Tex() {
-    this.emTex();
+    this.emoTex();
     if (this.textures.exists('hcrH')) return;
     const BAY = [
       [0, 8, 2, 10],
@@ -1392,44 +913,6 @@
       P(x, cx, cy, '#ff9af4');
       glow(x, cx, cy, 6, '#ff3fd0', 0.6);
     });
-    // 환초의 가면 (감은 눈 / 뜬 눈)
-    const mask = (x, open) => {
-      const cx = 19,
-        cy = 24;
-      sell(x, cx, cy, 15, 20, MASK, '#12051a');
-      for (const s of [-1, 1]) {
-        const ex = cx + s * 6,
-          ey = cy - 5;
-        if (open) {
-          line(x, ex - 3, ey, ex + 3, ey, '#000000');
-          line(x, ex - 2, ey + 1, ex + 2, ey + 1, '#000000');
-          P(x, ex, ey, '#ff6af0');
-          glow(x, ex, ey, 5, '#ff3fd0', 0.9);
-        } else {
-          line(x, ex - 3, ey, ex + 3, ey + 1, '#1a0a2e');
-        }
-      }
-      line(x, cx, cy + 4, cx, cy + 15, '#000000');
-      line(x, cx + 1, cy + 5, cx + 1, cy + 14, '#2a0a30');
-    };
-    tex(this, 'atlM', 38, 46, 2, x => mask(x, 0));
-    tex(this, 'atlMo', 38, 46, 2, x => mask(x, 1));
-    tex(this, 'atlP', 18, 18, 2, x => {
-      sell(x, 9, 9, 5.5, 5.5, ['#3a1048', '#7a2a8a', '#c060d0', '#ffb0f0'], '#100818');
-      for (let t = 0; t < 8; t++) {
-        const a = (t / 8) * 6.283;
-        line(
-          x,
-          9 + Math.cos(a) * 5.5,
-          9 + Math.sin(a) * 5.5,
-          9 + Math.cos(a) * 8.5,
-          9 + Math.sin(a) * 8.5,
-          '#e080ff'
-        );
-      }
-      P(x, 9, 9, '#000000');
-      glow(x, 9, 9, 7, '#ff3fd0', 0.5);
-    });
     // 틈 너머의 관찰자: 큰 틈 · 눈 · 동공 · 갑주 조각 · 가장자리 작은 틈
     tex(this, 'obsR', 70, 84, 2, x => {
       const pts = [];
@@ -1535,20 +1018,6 @@
           this.dtx(p.x, p.y - 26, '턱이 막고 있다 — 흩어질 때 물 것', '#ffb0d0');
         }
       }
-      if (m.k == 'atl' && m.po)
-        for (const q of m.po)
-          if (q.on) {
-            const dx = q.x - p.x,
-              dy = q.y - p.y,
-              d = Math.hypot(dx, dy);
-            if (d < R && (dx * fx + dy * fy) / (d || 1) > 0.2) {
-              q.hp--;
-              hit = 1;
-              q.o.setTintFill(0xffffff);
-              this.time.delayedCall(80, () => q.o.clearTint());
-              if (q.hp <= 0) this.atCut(m, q);
-            }
-          }
       if (m.k == 'gdk' && m.eggs && this.gdkBite(m, fx, fy)) hit = 1;
       if (m.k == 'gdk' && this.gdkBubBite(m, fx, fy)) hit = 1;
       if (m.k == 'obs' && m.ph == 2 && this.obsNBite(m, fx, fy)) hit = 1;

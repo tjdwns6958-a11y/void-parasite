@@ -371,3 +371,10 @@
 
 ## 151. [PM] 미확정 두 가지를 PM이 정함 (2026-12-02)
 - 개발자가 "스스로 알아서"로 위임. ① 대화 마무리 기준 약 30턴 확정(다른 조건 — 카드·PR 끝·자동 요약 — 이 보통 먼저 걸림). ② `docs/v27`~`docs/v112`와 그 무렵 낱장 그림(43MB)을 `archive/docs/`로(`git mv`). `docs/sim`·`boss_designs`·`midboss_designs`·`concept`·`release`·v153 이후는 지금도 쓰여 남김. `docs/tests`(32KB, 시험 기록)는 작고 audit 경로 검사에서 기록으로 따로 다뤄 남김. README 그림 경로 고침. 이 절 위의 옛 기록(DEVLOG·archive)에 남은 `docs/vNN` 경로는 `archive/docs/vNN`으로 읽는다.
+
+## 152. [PM] v160 — 옛 보스 코드 지우기 (PM-04) (2026-12-02)
+- 기준 커밋 `2a7bdab`. 만들어지지 않는 옛 보스(em·rw·kzb·rkb·qnb·wdb·atl)의 남은 조각을 지웠다. 동작은 그대로(src 28,718 → 27,443줄, G 메서드 469 → 454).
+- 지움: `src/scene/bosses/legacy.js` 통째(696줄) · `player.js`·`hud.js`·`core.js`의 em/rw 분기 · `mid_common.js`의 `mbTex`(옛 그림 7장)·`mbRek`·atl 가면 그림·`mbBar`/`mbMul`/`mbDie`/`mbbU`/`mbBite`의 kzb·qnb·wdb·rkb·atl 분기 · `tools/test/fullbot.js`의 atl 고리 계산(`atlGap`) · `audit.py`의 legacy 줄.
+- 살린 것: `emo` 그림(가장자리 눈의 빛살, obs가 씀)만 `emoTex()`로 옮김(그림 그대로). `emPull`은 hcr·obs·sw가 쓰므로 유지.
+- 남김(후속): `fullbot.js`에 kzb·qnb·wdb 전용 회피 줄이 남음(해당 보스가 없어 실행 안 됨) · `player.js` `spk` 되받아치기(탄이 항상 그림 이름을 가져 실행 안 됨) · `mbShot`의 기본 그림 `qsp`(그림은 지웠고 호출이 항상 그림 이름을 넘기므로 안전하지만 기본값 문구는 남음).
+- 확인: `audit.py --gate --base 2a7bdab --allow-gone …`(문법 트리 비교에서 지운 것 + `emoTex` 신설 말고 같음) · `ECO=1 tools/test/run.sh` 전부 통과.

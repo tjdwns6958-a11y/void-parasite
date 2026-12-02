@@ -341,14 +341,6 @@
     for (const m of this.cur.en) if (m.lvT) m.lvT.setVisible(false);
     for (const m of this.cur.en)
       if (m.on && m.spr && !m.hid && !(m.k == 'rek' && m.st != 'up' && m.st != 'dig')) {
-        if (m.k == 'rw') {
-          this.rwBar(g, m);
-          continue;
-        }
-        if (m.k == 'em') {
-          this.emBar(g, m);
-          continue;
-        }
         if (m.k == 'sw') {
           this.swBar(g, m);
           continue;

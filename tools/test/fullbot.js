@@ -34,10 +34,8 @@ window.fullInstall=function(opt){opt=opt||{};const s=GAME.scene.getScene('G'),S=
  const segD=(px,py,x1,y1,x2,y2)=>{const ux=x2-x1,uy=y2-y1,L2=ux*ux+uy*uy||1,t=Math.max(0,Math.min(1,((px-x1)*ux+(py-y1)*uy)/L2));return Math.hypot(px-x1-ux*t,py-y1-uy*t)};
   const HU=mode=='human';const danger=(x,y,tt)=>{let D=0;const pl0=s.pl;for(const q of s.tel){if(HU){if(q._m===undefined)q._m=Math.random()<.15;if(q._m||q.t0-q.t<.3)continue}if(tt<Math.min(q.t,.5)-.06)continue;const Q=Object.assign({},q);if(Q.k=='c')Q.r+=14;else if(Q.k=='l')Q.w+=24;else if(Q.k=='s')Q.r+=16;if(s.telIn(Q,x,y))D+=q.dmg?10:6}
    for(const q of s.mbb)if(!q.ref){if(HU){if(q._m===undefined)q._m=Math.random()<.15;if(q._m||3-q.t<.25)continue}const bx=q.x+q.vx*tt,by=q.y+q.vy*tt;if(Math.hypot(x-bx,y-by)<22)D+=6}
-   const blockRing=(m,x,y)=>{if(m.k!='atl'||!m.cs)return 0;const r0=Math.hypot((pl0.x-m.x)/m.RX,(pl0.y-m.y)/m.RY),r1=Math.hypot((x-m.x)/m.RX,(y-m.y)/m.RY);if((r0<1)!=(r1<1)){const a=Math.atan2((y-m.y)/m.RY,(x-m.x)/m.RX);if(!s.atlGap(m,a))return 1}return 0};
    for(const m of s.cur.en)if(m.on){
     if(m.k=='hcr'&&m.jw){for(const j of m.jw)if(Math.hypot(x-j.x,y-j.y)<(j.st=='ring'?30:36)*(1+.13*(m.gr||0)))D+=5;if((m.st=='inhale'||m.st=='inhaleW')&&Math.hypot(x-m.x,y-m.y)<150)D+=4}
-    if(m.k=='atl'&&m.cs){if(blockRing(m,x,y))D+=6;if((m.st=='inhale'||m.st=='inhaleW')&&Math.hypot(x-m.x,y-m.y)<95)D+=5;if(m.po)for(const q of m.po)if(q.on&&(q.st=='aim'||q.st=='lunge')&&Math.hypot(x-q.x,y-q.y)<30)D+=3}
     if(m.k=='obs'&&m.ga!==undefined){const ta=Math.atan2(y-m.y,x-m.x);if(m.st=='watch'&&Math.abs(Phaser.Math.Angle.Wrap(ta-m.ga))<.36&&!m.pt.some(q=>{const ux=x-m.x,uy=y-m.y,L2=ux*ux+uy*uy||1,t=Math.max(0,Math.min(1,((q.x-m.x)*ux+(q.y-m.y)*uy)/L2));return Math.hypot(q.x-m.x-ux*t,q.y-m.y-uy*t)<20&&t>.05&&t<.97}))D+=m.gz>3?3:1;
      if(m.st=='sweep'||m.st=='sweepW'){const a=m.ga+(m.st=='sweep'?m.sd*.6*(tt+.15):0),L=s.obsBeam(m,a);if(segD(x,y,m.x,m.y,m.x+Math.cos(a)*L,m.y+Math.sin(a)*L)<26)D+=8}}
     if(m.k=='kzb'){if((m.st=='leap'||m.st=='pounce'||m.st=='leapW'||m.st=='pounceW')&&segD(x,y,m.x,m.y,m.tx,m.ty)<48)D+=10;if(m.st!='rest'&&Math.hypot(x-m.x,y-m.y)<56)D+=3}

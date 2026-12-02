@@ -248,10 +248,8 @@
     });
     this.en = Math.min(this.emax, this.en + 40);
     this.inv = 2;
-    this.rwo = [];
     this.emb = [];
     this.emPull = null;
-    this.emMir = 0;
     this.enter(room);
     if (this.rlb) {
       this.rlb.destroy();
