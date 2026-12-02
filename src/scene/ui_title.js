@@ -1092,6 +1092,26 @@
           .setOrigin(0.5)
           .setDepth(301)
       );
+      // 진단 한 줄(IMP-01): 폰에서 발열·끊김을 말할 때 숫자를 바로 읽을 수 있게(화질·실제 화면 크기·프레임)
+      o.push(
+        this.add
+          .text(
+            792,
+            352,
+            '화질 ' +
+              ({ hi: '선명하게', lo: '절약' }[window.__vpQ0] || '균형') +
+              '  ·  ' +
+              this.game.canvas.width +
+              '×' +
+              this.game.canvas.height +
+              '  ·  ' +
+              (window.__vpFrps == null ? '?' : window.__vpFrps) +
+              'fps',
+            ST({ fontSize: '12px', color: '#958cb2' })
+          )
+          .setOrigin(1, 1)
+          .setDepth(301)
+      );
       this.pzo = o;
     } else {
       this.physics.resume();
