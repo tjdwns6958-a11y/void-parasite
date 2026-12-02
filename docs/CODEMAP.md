@@ -36,7 +36,7 @@
 - `src/scene/monsters/lmp.js` — G 메서드 2개: lmpAI lmpBite
 - `src/scene/monsters/vdl.js` — G 메서드 1개: vdlAI
 - `src/scene/monsters/zone2.js` — G 메서드 19개: eshot eprjU spnAI spnLos lspAI qnAI …
-- `src/scene/bosses/mid_common.js` — G 메서드 23개: bossStart emoTex mbTex mbBushNear mbLos mqStart …
+- `src/scene/bosses/mid_common.js` — G 메서드 21개: bossStart emoTex mbBushNear mbLos mqStart mqRift …
 - `src/scene/bosses/hcr.js` — G 메서드 14개: hcrAI hcClamp hcLunge hcPair hcCross hcTeeth …
 - `src/scene/bosses/gdk.js` — G 메서드 46개: gdkShardFly gdkTex gdkKb gdkAI gdkCharge gdkSlam …
 - `src/scene/bosses/obs.js` — G 메서드 22개: obsNTex obsNOff obsN2 obsNBeam vdOrbTex obsEyeSet …
@@ -527,11 +527,10 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `qnIdle(m, dt, d)` — 씹는 동안은 감지 180px, 들키면 0.6초 뒤 '!'. 한 번 먹으면 14~20초 쉼
 - `v153Tongue(f, q)` — 개구리 혀: 앉은 개구리 50px 안으로 떠 온 빛 포자를 낚아챔
 
-### `src/scene/bosses/mid_common.js` — G 메서드 23개
+### `src/scene/bosses/mid_common.js` — G 메서드 21개
 
 - `bossStart()` — 최종 보스 시작(swStart로)
 - `emoTex()` — 가장자리 눈의 빛살 탄(obs.js)의 그림 — 옛 emTex에서 살아 있던 것만
-- `mbTex()` — v29: 분화 3단계 특수 퀘스트 · 중간 보스 · 특수 스킬
 - `mbBushNear(x, y, R)` — 풀숲 가까이인지
 - `mbLos(x1, y1, x2, y2)` — 보스용 시야 확인(촘촘하게)
 - `mqStart(k)` — ----- 퀘스트 -----
@@ -548,8 +547,7 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `telU(dt)` — 공격 예고 그리기·발동
 - `mbbU(dt, p)` — 중간 보스 탄 이동·명중
 - `mbShot(x, y, a, v, dmg, src, m, tx)` — 중간 보스 탄 쏘기
-- `mbRek()` — (옛 v29) 카직스가 쓰러지면 렉사이 등장 — kzb가 없어 실행 안 됨
-- `mbU(dt, p)` — 중간 보스 방 매 프레임(예고·탄·스킬)
+- `mbU(dt, p)` — (설명 없음)
 - `mb30Tex()` — v30: 중간 보스 교체 (허기의 왕관 · 숨 쉬는 산호 환초 · 틈 너머의 관찰자)
 - `mbBite(fx, fy)` — 중간 보스 방에서 물기 판정
 
@@ -781,4 +779,4 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 부팅: Phaser.Game 만들기 · 화면 배율 감시
 
 ---
-G 메서드 456개 · 설명 없는 메서드 0개
+G 메서드 454개 · 설명 없는 메서드 1개

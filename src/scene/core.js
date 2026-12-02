@@ -978,9 +978,9 @@
       e.st = e.st == 'idle' ? 'idle' : 'fight';
       e.spr = this.add.image(e.x, e.y, 'qn').setDepth(9);
     } else if (e.mb) {
-      const tk = { hcr: 'hcrH', atl: 'atlM', obs: 'obsE', gdk: 'gdkA0' }[e.k];
+      const tk = { hcr: 'hcrH', obs: 'obsE', gdk: 'gdkA0' }[e.k];
       e.spr = this.add
-        .image(e.x, e.y, tk || (e.k == 'rkb' && e.st == 'under' ? 'rkbm' : e.k))
+        .image(e.x, e.y, tk || e.k)
         .setDepth({ hcr: 1.2, obs: 3.05 }[e.k] || 9);
       e.lvT.setVisible(false);
     } else if (e.k == 'sw') {
