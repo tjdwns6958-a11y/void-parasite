@@ -193,236 +193,277 @@
     }
     this.hcMarkU(m, dt, g);
     this.hcTeeth(m, now);
+    const c = { now, gr, bs, D, en, g, sc };
     switch (m.st) {
       case 'crown':
-        if (m.cd <= 0) {
-          const r = Math.random();
-          m.ns = m.ns || 0;
-          if (m.ns >= 2 || (m.ns >= 1 && r < 0.5)) {
-            m.st = 'scatter';
-            m.tm = 6.5;
-            m.ns = 0;
-            this.dtx(m.x, m.y - 50, '왕관이 풀렸다 — 지금 구멍을 물 것!', '#ffe066');
-            m.pt = [0.3, 0.9, 1.5];
-            m.pn = [0, 0, 0];
-            m.cxN = 0;
-            m.jw.forEach(j => {
-              j.st = 'rest';
-              j.t = 0;
-              j.rep = 0;
-            });
-          } else if (!(m.spc > now) && r < 0.35) {
-            m.ns++;
-            m.st = 'spinW';
-            m.tm = 0.8;
-            m.spc = now + 8000;
-            const mk = this.hcMarkable() && (this.hcMarkGo(m, 1), 1);
-            this.dtx(
-              m.x,
-              m.y - 50,
-              mk ? '회전 베기 — 표식 유충을 먼저 먹을 것!' : '회전 베기 — 원 밖으로!',
-              '#ff5a7a'
-            );
-            m.jw.forEach(j => {
-              j.st = 'spin';
-            });
-          } else if (!(m.jrc > now) && r < 0.62) {
-            m.ns++;
-            this.hcRain(m, en);
-          } else {
-            m.ns++;
-            this.hcClamp(m, D, en);
-          }
-        }
+        if (this.hcrAI_crown(m, dt, p, c)) return;
         break;
       case 'jrain':
-        this.hcRainU(m, dt, D, en);
+        if (this.hcrAI_jrain(m, dt, p, c)) return;
         break;
       case 'spinW':
-        {
-          const k = 1 - m.tm / 0.8;
-          m.spR = 54 * sc;
-          const R = m.spR + 12;
-          g.lineStyle(2, 0xff3a5a, 0.35 + 0.5 * k).strokeEllipse(m.x, m.y, R * 2, R * 1.5);
-          m.srot = (m.srot || 0) + dt * (2 + 3.5 * k);
-          if (m.tm <= 0) {
-            m.st = 'spin';
-            m.tm = 4;
-          }
-        }
+        if (this.hcrAI_spinW(m, dt, p, c)) return;
         break;
       case 'spin':
-        {
-          m.srot = (m.srot || 0) + dt * 6;
-          const ph = (4 - m.tm) % 1,
-            base = 54 * sc;
-          m.spR += ((ph >= 0.7 ? base + 30 : base) - m.spR) * Math.min(1, dt * 18);
-          if (ph >= 0.45 && ph < 0.7)
-            g.lineStyle(2, 0xffffff, 0.35 + 0.5 * Math.sin(((ph - 0.45) / 0.25) * Math.PI)).strokeEllipse(
-              m.x,
-              m.y,
-              (base + 42) * 2,
-              (base + 42) * 1.5
-            );
-          const R = m.spR + 12,
-            inr = ((p.x - m.x) / R) ** 2 + ((p.y - m.y) / (R * 0.75)) ** 2 < 1;
-          g.lineStyle(2, 0xff3a5a, 0.4).strokeEllipse(m.x, m.y, R * 2, R * 1.5);
-          if (inr && !(this.dshI > 0)) {
-            const n = D(18);
-            this.en -= n * dt * (this.dmt || 1);
-            this.lastHit = { src: '허기의 회전 베기', t: now };
-            m.spT = (m.spT || 0) - dt;
-            if (m.spT <= 0) {
-              m.spT = 0.5;
-              this.dtx(p.x, p.y - 22, '-' + Math.round(n / 2), '#ff5a7a');
-              (this.bd || []).forEach(o => o.setTint(0xff6a8a));
-              this.time.delayedCall(120, () => (this.bd || []).forEach(o => o.clearTint()));
-            }
-          }
-          for (const f of this.cur.food)
-            if (
-              f.on &&
-              f.spr &&
-              (f.t == 's' || f.t == 'l') &&
-              ((f.spr.x - m.x) / R) ** 2 + ((f.spr.y - m.y) / (R * 0.75)) ** 2 < 1
-            ) {
-              if (f.hm) m.hp = Math.min(m.mh, m.hp + m.mh * 0.06);
-              f.on = 0;
-              const fs = f.spr;
-              f.spr = null;
-              this.tweens.add({
-                targets: fs,
-                x: m.x,
-                y: m.y,
-                scale: 0.2,
-                alpha: 0,
-                duration: 220,
-                ease: 'Quad.in',
-                onComplete: () => fs.destroy()
-              });
-              if ((m.gr || 0) < 3) {
-                m.gr = (m.gr || 0) + 1;
-                const rg = this.add
-                  .ellipse(m.x, m.y, 150 * bs, 104 * bs)
-                  .setStrokeStyle(3, 0xff9ac0, 0.9)
-                  .setDepth(12);
-                this.tweens.add({
-                  targets: rg,
-                  scale: 1.35,
-                  alpha: 0,
-                  duration: 420,
-                  onComplete: () => rg.destroy()
-                });
-                m.hk = 0.35;
-              }
-            }
-          if (m.tm <= 0) {
-            m.st = 'crown';
-            m.cd = 1;
-            m.spR = 0;
-            m.jw.forEach(j => {
-              j.st = 'ring';
-            });
-            for (const f of this.cur.food) f.hm = 0;
-          }
-        }
+        if (this.hcrAI_spin(m, dt, p, c)) return;
         break;
       case 'scatter':
-        if (m.pt && m.tm > 0.9)
-          for (let k = 0; k < 3; k++) {
-            m.pt[k] -= dt;
-            const A = m.jw[k],
-              B = m.jw[k + 3];
-            if (m.pt[k] <= 0 && [A, B].every(j => j.st == 'rest' && j.t <= 0 && !(j.rep > 0))) {
-              const lvl = (m.df >= 2.1 ? 2 : m.df >= 1.5 ? 1 : 0) + (m.hp < m.mh * 0.5 ? 1 : 0);
-              m.pt[k] = [2.6, 3.2, 2.8][k] * en - (k == 2 ? 0.2 * lvl : 0);
-              this.hcPair(m, k, en);
-            }
-          }
-        if (m.tm <= 0) {
-          m.st = 'crown';
-          m.cd = 1.2;
-          m.jw.forEach(j => {
-            j.rl = 0;
-            if (j.st != 'fallW' && j.st != 'land') j.st = 'ring';
-          });
-        }
+        if (this.hcrAI_scatter(m, dt, p, c)) return;
         break;
       case 'clamp':
-        if (m.tm <= 0) {
-          m.st = 'crown';
-          m.cd = 0.9 * en;
-        }
+        if (this.hcrAI_clamp(m, dt, p, c)) return;
         break;
       case 'inhaleW':
-        {
-          const k = 1 - m.tm / 0.8;
-          for (let i = 0; i < 10; i++) {
-            const a = (i / 10) * 6.283 + now / 300,
-              r = 220 - 160 * k;
-            g.fillStyle(0xff5a7a, 0.8).fillCircle(m.x + Math.cos(a) * r, m.y + Math.sin(a) * r * 0.6, 2.5);
-          }
-          if (m.tm <= 0) {
-            m.st = 'inhale';
-            m.tm = 2.2;
-            this.emPull = { x: m.x, y: m.y, v: 40 };
-          }
-        }
+        if (this.hcrAI_inhaleW(m, dt, p, c)) return;
         break;
       case 'inhale':
-        {
-          if (this.emPull) this.emPull.v = 40 + 38 * (1 - m.tm / 2.2);
-          g.lineStyle(2, 0xff5a7a, 0.5).strokeEllipse(m.x, m.y, 150 * bs, 104 * bs);
-          for (let i = 0; i < 3; i++) {
-            const a = Math.random() * 6.283,
-              r = 60 + Math.random() * 180,
-              b = this.add
-                .circle(m.x + Math.cos(a) * r, m.y + Math.sin(a) * r * 0.6, 1.5, 0xe8d8ff, 0.8)
-                .setDepth(12);
-            this.tweens.add({
-              targets: b,
-              x: m.x,
-              y: m.y,
-              alpha: 0,
-              duration: 450,
-              onComplete: () => b.destroy()
-            });
-          }
-          for (const f of this.cur.food)
-            if (f.on && f.spr) {
-              const fx = m.x - f.x,
-                fy = m.y - f.y,
-                fd = Math.hypot(fx, fy);
-              if (fd < 320) {
-                f.x += (fx / fd) * 95 * dt;
-                f.y += (fy / fd) * 95 * dt;
-                f.spr.setPosition(f.x, f.y);
-              }
-              if (((f.x - m.x) / (75 * bs)) ** 2 + ((f.y - m.y) / (52 * bs)) ** 2 < 1) {
-                f.on = 0;
-                f.spr.destroy();
-                f.spr = null;
-                m.gr = Math.min(3, gr + 1);
-                m.hp = Math.min(m.mh, m.hp + m.mh * 0.04);
-                this.dtx(m.x, m.y - 56, '유충을 삼켰다 — 턱이 커지고 체력 회복', '#ff7a9a');
-              }
-            }
-          if (m.tm <= 0) {
-            this.emPull = null;
-            if (((p.x - m.x) / (75 * bs)) ** 2 + ((p.y - m.y) / (52 * bs)) ** 2 < 1) {
-              this.hurt(D(26), '허기의 들숨', m);
-              if (!(this.dshI > 0)) {
-                m.hp = Math.min(m.mh, m.hp + m.mh * 0.08);
-                this.dtx(m.x, m.y - 56, '흡수 — 왕관의 체력 +8%', '#7be0a8');
-              }
-            }
-            if (!m.on) return;
-            m.st = 'crown';
-            m.cd = 1;
-          }
-        }
+        if (this.hcrAI_inhale(m, dt, p, c)) return;
         break;
     }
+  }
+  // 허기의 왕관 AI — 'crown' 상태(hcrAI에서 나눔)
+  hcrAI_crown(m, dt, p, c) {
+    const { now, D, en } = c;
+if (m.cd <= 0) {
+        const r = Math.random();
+        m.ns = m.ns || 0;
+        if (m.ns >= 2 || (m.ns >= 1 && r < 0.5)) {
+          m.st = 'scatter';
+          m.tm = 6.5;
+          m.ns = 0;
+          this.dtx(m.x, m.y - 50, '왕관이 풀렸다 — 지금 구멍을 물 것!', '#ffe066');
+          m.pt = [0.3, 0.9, 1.5];
+          m.pn = [0, 0, 0];
+          m.cxN = 0;
+          m.jw.forEach(j => {
+            j.st = 'rest';
+            j.t = 0;
+            j.rep = 0;
+          });
+        } else if (!(m.spc > now) && r < 0.35) {
+          m.ns++;
+          m.st = 'spinW';
+          m.tm = 0.8;
+          m.spc = now + 8000;
+          const mk = this.hcMarkable() && (this.hcMarkGo(m, 1), 1);
+          this.dtx(
+            m.x,
+            m.y - 50,
+            mk ? '회전 베기 — 표식 유충을 먼저 먹을 것!' : '회전 베기 — 원 밖으로!',
+            '#ff5a7a'
+          );
+          m.jw.forEach(j => {
+            j.st = 'spin';
+          });
+        } else if (!(m.jrc > now) && r < 0.62) {
+          m.ns++;
+          this.hcRain(m, en);
+        } else {
+          m.ns++;
+          this.hcClamp(m, D, en);
+        }
+      }
+  }
+  // 허기의 왕관 AI — 'jrain' 상태(hcrAI에서 나눔)
+  hcrAI_jrain(m, dt, p, c) {
+    const { D, en } = c;
+this.hcRainU(m, dt, D, en);
+  }
+  // 허기의 왕관 AI — 'spinW' 상태(hcrAI에서 나눔)
+  hcrAI_spinW(m, dt, p, c) {
+    const { g, sc } = c;
+{
+        const k = 1 - m.tm / 0.8;
+        m.spR = 54 * sc;
+        const R = m.spR + 12;
+        g.lineStyle(2, 0xff3a5a, 0.35 + 0.5 * k).strokeEllipse(m.x, m.y, R * 2, R * 1.5);
+        m.srot = (m.srot || 0) + dt * (2 + 3.5 * k);
+        if (m.tm <= 0) {
+          m.st = 'spin';
+          m.tm = 4;
+        }
+      }
+  }
+  // 허기의 왕관 AI — 'spin' 상태(hcrAI에서 나눔)
+  hcrAI_spin(m, dt, p, c) {
+    const { now, bs, D, g, sc } = c;
+{
+        m.srot = (m.srot || 0) + dt * 6;
+        const ph = (4 - m.tm) % 1,
+          base = 54 * sc;
+        m.spR += ((ph >= 0.7 ? base + 30 : base) - m.spR) * Math.min(1, dt * 18);
+        if (ph >= 0.45 && ph < 0.7)
+          g.lineStyle(2, 0xffffff, 0.35 + 0.5 * Math.sin(((ph - 0.45) / 0.25) * Math.PI)).strokeEllipse(
+            m.x,
+            m.y,
+            (base + 42) * 2,
+            (base + 42) * 1.5
+          );
+        const R = m.spR + 12,
+          inr = ((p.x - m.x) / R) ** 2 + ((p.y - m.y) / (R * 0.75)) ** 2 < 1;
+        g.lineStyle(2, 0xff3a5a, 0.4).strokeEllipse(m.x, m.y, R * 2, R * 1.5);
+        if (inr && !(this.dshI > 0)) {
+          const n = D(18);
+          this.en -= n * dt * (this.dmt || 1);
+          this.lastHit = { src: '허기의 회전 베기', t: now };
+          m.spT = (m.spT || 0) - dt;
+          if (m.spT <= 0) {
+            m.spT = 0.5;
+            this.dtx(p.x, p.y - 22, '-' + Math.round(n / 2), '#ff5a7a');
+            (this.bd || []).forEach(o => o.setTint(0xff6a8a));
+            this.time.delayedCall(120, () => (this.bd || []).forEach(o => o.clearTint()));
+          }
+        }
+        for (const f of this.cur.food)
+          if (
+            f.on &&
+            f.spr &&
+            (f.t == 's' || f.t == 'l') &&
+            ((f.spr.x - m.x) / R) ** 2 + ((f.spr.y - m.y) / (R * 0.75)) ** 2 < 1
+          ) {
+            if (f.hm) m.hp = Math.min(m.mh, m.hp + m.mh * 0.06);
+            f.on = 0;
+            const fs = f.spr;
+            f.spr = null;
+            this.tweens.add({
+              targets: fs,
+              x: m.x,
+              y: m.y,
+              scale: 0.2,
+              alpha: 0,
+              duration: 220,
+              ease: 'Quad.in',
+              onComplete: () => fs.destroy()
+            });
+            if ((m.gr || 0) < 3) {
+              m.gr = (m.gr || 0) + 1;
+              const rg = this.add
+                .ellipse(m.x, m.y, 150 * bs, 104 * bs)
+                .setStrokeStyle(3, 0xff9ac0, 0.9)
+                .setDepth(12);
+              this.tweens.add({
+                targets: rg,
+                scale: 1.35,
+                alpha: 0,
+                duration: 420,
+                onComplete: () => rg.destroy()
+              });
+              m.hk = 0.35;
+            }
+          }
+        if (m.tm <= 0) {
+          m.st = 'crown';
+          m.cd = 1;
+          m.spR = 0;
+          m.jw.forEach(j => {
+            j.st = 'ring';
+          });
+          for (const f of this.cur.food) f.hm = 0;
+        }
+      }
+  }
+  // 허기의 왕관 AI — 'scatter' 상태(hcrAI에서 나눔)
+  hcrAI_scatter(m, dt, p, c) {
+    const { en } = c;
+if (m.pt && m.tm > 0.9)
+        for (let k = 0; k < 3; k++) {
+          m.pt[k] -= dt;
+          const A = m.jw[k],
+            B = m.jw[k + 3];
+          if (m.pt[k] <= 0 && [A, B].every(j => j.st == 'rest' && j.t <= 0 && !(j.rep > 0))) {
+            const lvl = (m.df >= 2.1 ? 2 : m.df >= 1.5 ? 1 : 0) + (m.hp < m.mh * 0.5 ? 1 : 0);
+            m.pt[k] = [2.6, 3.2, 2.8][k] * en - (k == 2 ? 0.2 * lvl : 0);
+            this.hcPair(m, k, en);
+          }
+        }
+      if (m.tm <= 0) {
+        m.st = 'crown';
+        m.cd = 1.2;
+        m.jw.forEach(j => {
+          j.rl = 0;
+          if (j.st != 'fallW' && j.st != 'land') j.st = 'ring';
+        });
+      }
+  }
+  // 허기의 왕관 AI — 'clamp' 상태(hcrAI에서 나눔)
+  hcrAI_clamp(m, dt, p, c) {
+    const { en } = c;
+if (m.tm <= 0) {
+        m.st = 'crown';
+        m.cd = 0.9 * en;
+      }
+  }
+  // 허기의 왕관 AI — 'inhaleW' 상태(hcrAI에서 나눔)
+  hcrAI_inhaleW(m, dt, p, c) {
+    const { now, g } = c;
+{
+        const k = 1 - m.tm / 0.8;
+        for (let i = 0; i < 10; i++) {
+          const a = (i / 10) * 6.283 + now / 300,
+            r = 220 - 160 * k;
+          g.fillStyle(0xff5a7a, 0.8).fillCircle(m.x + Math.cos(a) * r, m.y + Math.sin(a) * r * 0.6, 2.5);
+        }
+        if (m.tm <= 0) {
+          m.st = 'inhale';
+          m.tm = 2.2;
+          this.emPull = { x: m.x, y: m.y, v: 40 };
+        }
+      }
+  }
+  // 허기의 왕관 AI — 'inhale' 상태(hcrAI에서 나눔)
+  hcrAI_inhale(m, dt, p, c) {
+    const { gr, bs, D, g } = c;
+{
+        if (this.emPull) this.emPull.v = 40 + 38 * (1 - m.tm / 2.2);
+        g.lineStyle(2, 0xff5a7a, 0.5).strokeEllipse(m.x, m.y, 150 * bs, 104 * bs);
+        for (let i = 0; i < 3; i++) {
+          const a = Math.random() * 6.283,
+            r = 60 + Math.random() * 180,
+            b = this.add
+              .circle(m.x + Math.cos(a) * r, m.y + Math.sin(a) * r * 0.6, 1.5, 0xe8d8ff, 0.8)
+              .setDepth(12);
+          this.tweens.add({
+            targets: b,
+            x: m.x,
+            y: m.y,
+            alpha: 0,
+            duration: 450,
+            onComplete: () => b.destroy()
+          });
+        }
+        for (const f of this.cur.food)
+          if (f.on && f.spr) {
+            const fx = m.x - f.x,
+              fy = m.y - f.y,
+              fd = Math.hypot(fx, fy);
+            if (fd < 320) {
+              f.x += (fx / fd) * 95 * dt;
+              f.y += (fy / fd) * 95 * dt;
+              f.spr.setPosition(f.x, f.y);
+            }
+            if (((f.x - m.x) / (75 * bs)) ** 2 + ((f.y - m.y) / (52 * bs)) ** 2 < 1) {
+              f.on = 0;
+              f.spr.destroy();
+              f.spr = null;
+              m.gr = Math.min(3, gr + 1);
+              m.hp = Math.min(m.mh, m.hp + m.mh * 0.04);
+              this.dtx(m.x, m.y - 56, '유충을 삼켰다 — 턱이 커지고 체력 회복', '#ff7a9a');
+            }
+          }
+        if (m.tm <= 0) {
+          this.emPull = null;
+          if (((p.x - m.x) / (75 * bs)) ** 2 + ((p.y - m.y) / (52 * bs)) ** 2 < 1) {
+            this.hurt(D(26), '허기의 들숨', m);
+            if (!(this.dshI > 0)) {
+              m.hp = Math.min(m.mh, m.hp + m.mh * 0.08);
+              this.dtx(m.x, m.y - 56, '흡수 — 왕관의 체력 +8%', '#7be0a8');
+            }
+          }
+          if (!m.on) return 1;
+          m.st = 'crown';
+          m.cd = 1;
+        }
+      }
   }
   // ===== v76: 허기의 왕관 — 맞물림 더 어렵게 (예고 0.75초, 닫힘 속도 760, 체력 60% 아래면 두 쌍이 엇갈려 닫힘 0.3초 차) =====
   hcClamp(m, D, en) {

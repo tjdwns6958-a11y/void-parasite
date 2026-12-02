@@ -12,20 +12,35 @@ const espree = req('espree'), escope = req('eslint-scope');
 const [file, name, desc, ...flags] = process.argv.slice(2);
 const dry = flags.includes('--dry');
 const src = fs.readFileSync(file, 'utf8');
-const head = 'class G {\n', pre = head.length;
+const head = 'class G extends Object {\n', pre = head.length;
 const ast = espree.parse(head + src + '\n}', { ecmaVersion: 'latest', range: true, comment: true, tokens: false });
 const R = n => [n.range[0] - pre, n.range[1] - pre];
 const cls = ast.body[0].body.body;
 const meth = cls.find(x => x.type === 'MethodDefinition' && x.key.name === name);
 if (!meth) { console.error('메서드를 못 찾음: ' + name); process.exit(1); }
+// 컨텍스트 변수 이름: 메서드 안에서 이미 쓰는 이름(지역 변수·인자·속성)과 겹치지 않는 것을 고른다
+const CX = (() => {
+  const ids = new Set();
+  (function w(n) { if (!n || typeof n.type !== 'string') return; if (n.type === 'Identifier') ids.add(n.name); for (const k in n) { if (k === 'parent') continue; const c = n[k]; if (Array.isArray(c)) c.forEach(w); else if (c && typeof c.type === 'string') w(c); } })(meth.value);
+  return ['c', 'cx', 'ctx', 'cc', '$c'].find(x => !ids.has(x));
+})();
 const body = meth.value.body.body;
-const sw = body.filter(x => x.type === 'SwitchStatement');
-if (sw.length !== 1) { console.error('최상위 switch가 ' + sw.length + '개'); process.exit(1); }
-const S = sw[0];
+const sw = [];
+(function find(n, par) {
+  if (!n || typeof n.type !== 'string') return;
+  if (/Function/.test(n.type) && n !== meth.value) return;
+  if (n.type === 'SwitchStatement') sw.push({ n, par });
+  for (const k in n) { if (k === 'parent') continue; const c = n[k]; if (Array.isArray(c)) c.forEach(x => find(x, n)); else if (c && typeof c.type === 'string') find(c, n); }
+})(meth.value.body, null);
+if (sw.length !== 1) { console.error('switch가 ' + sw.length + '개(정확히 1개여야 함)'); process.exit(1); }
+const S = sw[0].n, swPar = sw[0].par;
+const needWrap = !(swPar && (swPar.type === 'BlockStatement' || swPar.type === 'SwitchCase' || swPar.type === 'Program'));
 const params = meth.value.params.map(p => p.name);
 const scopeMgr = escope.analyze(ast, { ecmaVersion: 2022, sourceType: 'script' });
 const fscope = scopeMgr.acquire(meth.value);
-const swStart = S.range[0];
+// switch가 if/else 안에 있어 블록이 아니면: 컨텍스트 c는 그 switch를 품은 최상위 문장 앞에서 만든다(뒤쪽 코드도 c를 쓰므로)
+const T = body.find(x => x.range[0] <= S.range[0] && S.range[1] <= x.range[1]);
+const swStart = needWrap ? T.range[0] : S.range[0];
 // 메서드 지역 변수(매개변수 포함) 중 switch 앞에서 선언된 것
 const vars = fscope.variables.filter(v => v.name !== 'arguments' && (v.defs.length && (v.defs[0].type === 'Parameter' || v.defs[0].node.range[0] < swStart)));
 const isMutable = v => v.references.some(r => r.isWrite() && !r.init && r.identifier.range[0] >= swStart);
@@ -39,7 +54,7 @@ function editsIn(a, b, ownerCases) {
   for (const v of vars) if (mutable.has(v.name))
     for (const r of v.references) {
       const [s, e] = R(r.identifier);
-      if (s >= a && e <= b && s >= swStart) ed.push([s, e, 'c.' + v.name, 0]);
+      if (s >= a && e <= b && s >= swStart) ed.push([s, e, CX + '.' + v.name, 0]);
     }
   return ed;
 }
@@ -101,9 +116,9 @@ for (const g of groups) {
   // 들여쓰기: case 몸통(8칸) → 메서드 몸통(4칸)
   const ind = inner ? 4 : 2;
   const ded = lines.map(l => l.startsWith(' '.repeat(ind)) ? l.slice(ind) : l);
-  const destruct = used.size ? '    const { ' + [...used].join(', ') + ' } = c;\n' : '';
+  const destruct = used.size ? '    const { ' + [...used].join(', ') + ' } = ' + CX + ';\n' : '';
   const endsReturn = lastStmt && ['ReturnStatement', 'ThrowStatement'].includes(lastStmt.type);
-  out.push(`  // ${desc} — '${g.map(labelOf).join("'·'")}' 상태(${name}에서 나눔)\n  ${mname}(m, dt, p, c) {\n${destruct}${ded.join('\n')}\n  }`);
+  out.push(`  // ${desc} — '${g.map(labelOf).join("'·'")}' 상태(${name}에서 나눔)\n  ${mname}(m, dt, p, ${CX}) {\n${destruct}${ded.join('\n')}\n  }`);
   usedNames.add(mname);
   calls.push({ g, mname, endsReturn });
 }
@@ -115,24 +130,39 @@ for (const v of vars) {
 }
 const ctxInit = [...ctxNames].map(n => mutable.has(n) ? `${n}` : n).join(', ');
 const sIndent = '    ';
-let sw2 = `${sIndent}const c = { ${ctxInit} };\n${sIndent}switch (${slice(...R(S.discriminant))}) {\n`;
+const ctxDecl = `const ${CX} = { ${ctxInit} };`;
+let sw2 = `${needWrap ? '' : sIndent + ctxDecl + '\n'}${sIndent}switch (${slice(...R(S.discriminant))}) {\n`;
 for (const { g, mname } of calls) {
   for (const c of g) sw2 += `${sIndent}  ${c.test ? 'case ' + slice(...R(c.test)) : 'default'}:\n`;
-  sw2 += `${sIndent}    if (this.${mname}(${params.join(', ')}, c)) return;\n${sIndent}    break;\n`;
+  sw2 += `${sIndent}    if (this.${mname}(${params.join(', ')}, ${CX})) return;\n${sIndent}    break;\n`;
 }
 sw2 += `${sIndent}}`;
+
 // switch 뒤(및 switch 앞이 아닌) 코드의 mutable 참조 → c.이름
 const afterEdits = [];
 for (const v of vars) if (mutable.has(v.name))
-  for (const r of v.references) { const [s, e] = R(r.identifier); if (s >= R(S)[1]) afterEdits.push([s, e, 'c.' + v.name]); }
+  for (const r of v.references) { const [s, e] = R(r.identifier); if (s >= swStart && !(s >= R(S)[0] && s < R(S)[1])) afterEdits.push([s, e, CX + '.' + v.name]); }
 // 뒤쪽부터 적용: ① switch 뒤 참조 ② switch 교체 ③ 메서드 뒤에 새 메서드 삽입
 afterEdits.sort((x, y) => y[0] - x[0]);
 const swR = R(S);
 let rebuilt = src;
 for (const [s, e, rep] of afterEdits) rebuilt = rebuilt.slice(0, s) + rep + rebuilt.slice(e);
 rebuilt = rebuilt.slice(0, swR[0]) + sw2.replace(/^ +/, '') + rebuilt.slice(swR[1]);
+if (needWrap) { const tp = R(T)[0]; rebuilt = rebuilt.slice(0, tp) + ctxDecl + '\n    ' + rebuilt.slice(tp); }
 const mEnd = R(meth)[1] + (rebuilt.length - src.length);
 rebuilt = rebuilt.slice(0, mEnd) + '\n' + out.join('\n') + rebuilt.slice(mEnd);
+// 안전 검사: 새로 풀리지 않는 이름(변수를 빠뜨림)이 생겼는지
+{
+  const ast2 = espree.parse(head + rebuilt + '\n}', { ecmaVersion: 'latest', range: true });
+  const sm2 = escope.analyze(ast2, { ecmaVersion: 2022, sourceType: 'script' });
+  const thr = n => new Set(n.through.map(r => r.identifier.name));
+  const before = thr(fscope);
+  const cls2 = ast2.body[0].body.body.filter(x => x.type === 'MethodDefinition' && (x.key.name === name || x.key.name.startsWith(name + '_')));
+  const after = new Set();
+  for (const m2 of cls2) thr(sm2.acquire(m2.value)).forEach(x => after.add(x));
+  const extra = [...after].filter(x => !before.has(x));
+  if (extra.length) { console.error('풀리지 않는 이름이 새로 생김: ' + extra.join(', ') + ' — 중단'); process.exit(1); }
+}
 if (dry) { console.log(out.map(o => o.split('\n').slice(0, 2).join(' ')).join('\n')); console.log('새 메서드 ' + out.length + '개, 컨텍스트 c = { ' + ctxInit + ' }, 바뀌는 변수(c.): ' + [...mutable].join(',')); process.exit(0); }
 fs.writeFileSync(file, rebuilt);
 console.log(name + ' → 새 메서드 ' + out.length + '개. c = { ' + ctxInit + ' } · c.로 바뀐 변수: ' + [...mutable].join(','));

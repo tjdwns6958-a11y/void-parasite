@@ -6,6 +6,17 @@
   }
   // 장면 시작: 지난 판의 객체 정리, 구역 생성, 텍스처·입력·HUD 준비, 저장 이어하기
   create() {
+    const cx = {};
+    if (this.create_reset(cx)) return;
+    if (this.create_fields(cx)) return;
+    if (this.create_keys(cx)) return;
+    if (this.create_stats(cx)) return;
+    if (this.create_world(cx)) return;
+    if (this.create_ui(cx)) return;
+    if (this.create_input(cx)) return;
+  }
+  // 씬 생성 — reset(create에서 나눔)
+  create_reset(cx) {
     for (const k in this) {
       const v = this[k];
       if (
@@ -53,6 +64,9 @@
     this.seenM = {};
     this.mcard = null;
     this.mxS = 0;
+  }
+  // 씬 생성 — fields(create에서 나눔)
+  create_fields(cx) {
     {
       const mq = window.matchMedia('(orientation: portrait)'),
         ap = () => {
@@ -114,6 +128,9 @@
     this.recSaved = 0;
     this.codeR = 0;
     this.cdO = null;
+  }
+  // 씬 생성 — keys(create에서 나눔)
+  create_keys(cx) {
     this.input.keyboard.off('keydown-T');
     this.input.keyboard.on('keydown-T', () => {
       if (this.treeO) this.treeClose();
@@ -148,6 +165,9 @@
     this.exT = 0;
     this.lastHit = null;
     this.kc = 0;
+  }
+  // 씬 생성 — stats(create에서 나눔)
+  create_stats(cx) {
     this.t0 = this.time.now;
     this.plv = 1;
     this.xp = 0;
@@ -200,6 +220,9 @@
     this.bmD = null;
     this.bmG = null;
     this.litTx = null;
+  }
+  // 씬 생성 — world(create에서 나눔)
+  create_world(cx) {
     this.lv = gen(1);
     this.fl = this.add.tileSprite(400, 180, 800, 360, 'floor').setDepth(0);
     this.walls = this.physics.add.staticGroup();
@@ -222,6 +245,9 @@
     this.gR = this.add.graphics().setDepth(50);
     this.hA = { L: 1, R: 1 };
     this.rlb = null;
+  }
+  // 씬 생성 — ui(create에서 나눔)
+  create_ui(cx) {
     this.t1 = this.add
       .text(15, 16, '', ST({ fontSize: '12px', fontStyle: 'bold' }))
       .setOrigin(0, 0.5)
@@ -262,6 +288,9 @@
       .setOrigin(0.5)
       .setDepth(60);
     this.time.delayedCall(8000, () => this.hint && this.hint.destroy());
+  }
+  // 씬 생성 — input(create에서 나눔)
+  create_input(cx) {
     if (window.__vpCodeQ) {
       const q = window.__vpCodeQ;
       window.__vpCodeQ = null;
@@ -351,6 +380,14 @@
   }
   // 방 들어가기: 현재 방 교체, 장애물·먹이·몬스터·장식 다시 그리기
   enter(a) {
+    const cx = {};
+    if (this.enter_reset(a, cx)) return;
+    if (this.enter_clear(a, cx)) return;
+    if (this.enter_build(a, cx)) return;
+    if (this.enter_finish(a, cx)) return;
+  }
+  // 방 입장 — reset(enter에서 나눔)
+  enter_reset(a, cx) {
     this.cur = a;
     a.seen = 1;
     (this.eprj || []).forEach(q => q.o.destroy());
@@ -392,6 +429,9 @@
         .setDepth(60));
       this.tweens.add({ targets: lb, alpha: 0, delay: 1800, duration: 600, onComplete: () => lb.destroy() });
     }
+  }
+  // 방 입장 — clear(enter에서 나눔)
+  enter_clear(a, cx) {
     this.walls.clear(true, true);
     if (this.prj) {
       this.prj.forEach(q => q.o.destroy());
@@ -445,11 +485,14 @@
         e.oy = 0;
       });
     });
+  }
+  // 방 입장 — build(enter에서 나눔)
+  enter_build(a, cx) {
     this.gb = [];
     this.gts = [];
     this.rfs = [];
-    const T = C.T,
-      P = (c, r) => [(c + 0.5) * T, (r + 0.5) * T];
+    cx.T = C.T;
+    cx.P = (c, r) => [(c + 0.5) * cx.T, (r + 0.5) * cx.T];
     for (let r = 0; r < 9; r++)
       for (let c = 0; c < 20; c++) {
         if (!(r == 0 || r == 8 || c == 0 || c == 19)) continue;
@@ -461,7 +504,7 @@
             (r == 8 && tb && cv('S')) ||
             (c == 0 && lr && cv('W')) ||
             (c == 19 && lr && cv('E')),
-          [x, y] = P(c, r),
+          [x, y] = cx.P(c, r),
           kd = r == 0 ? 'N' : r == 8 ? 'S' : c == 0 ? 'W' : 'E';
         if (!door)
           this.walls
@@ -520,8 +563,8 @@
         }
       } else {
         const [hc, hr] = a.hp[k],
-          x = (hc + 0.5) * T,
-          y = (hr + 0.5) * T;
+          x = (hc + 0.5) * cx.T,
+          y = (hr + 0.5) * cx.T;
         if (ty == 'hole') {
           const im = this.add.image(x, y, 'hole').setDepth(0.7);
           this.dec.push(im);
@@ -552,6 +595,9 @@
         }
       }
     }
+  }
+  // 방 입장 — finish(enter에서 나눔)
+  enter_finish(a, cx) {
     this.minPts = [];
     this.v117Frame(a);
     this.ecoBg(a);
@@ -577,16 +623,16 @@
           w.setDisplaySize(f[2] * 2, f[3] * 2);
           w.refreshBody();
         }
-      } else this.walls.create(...P(o[0], o[1]), 'blk').setVisible(false);
+      } else this.walls.create(...cx.P(o[0], o[1]), 'blk').setVisible(false);
       if (!grp.has(o[3])) grp.set(o[3], []);
       grp.get(o[3]).push(o);
     });
     grp.forEach((cs, g) => {
       const [, , w, , si, ac, ar] = cs[0];
-      if (w == 2) this.minBig((ac + 1) * T, (ar + 2) * T - 2, g);
-      else if (w == 1) cs.forEach(([c, r], i) => this.minSmall((c + 0.5) * T, (r + 1) * T - 2, g, i, r));
+      if (w == 2) this.minBig((ac + 1) * cx.T, (ar + 2) * cx.T - 2, g);
+      else if (w == 1) cs.forEach(([c, r], i) => this.minSmall((c + 0.5) * cx.T, (r + 1) * cx.T - 2, g, i, r));
       else if (w == 3) {
-        this.dec.push(this.add.image((ac + 0.5) * T, (ar + 0.5) * T + 4, 'lamp').setDepth(9.5));
+        this.dec.push(this.add.image((ac + 0.5) * cx.T, (ar + 0.5) * cx.T + 4, 'lamp').setDepth(9.5));
       } else {
         const key = 'rkc' + g;
         if (!this.textures.exists(key))
@@ -598,7 +644,7 @@
           );
         this.dec.push(
           this.add
-            .image(ac * T, ar * T, key)
+            .image(ac * cx.T, ar * cx.T, key)
             .setOrigin(0)
             .setDepth(2)
             .setTint([0xffffff, 0xf0eeff, 0xe6f0ff, 0xfff2f8, 0xeef8ff][g % 5])
@@ -626,8 +672,8 @@
     a.food.forEach(f => {
       if (f.on) {
         if (f.x === undefined) {
-          f.x = P(f.c, f.r)[0];
-          f.y = P(f.c, f.r)[1];
+          f.x = cx.P(f.c, f.r)[0];
+          f.y = cx.P(f.c, f.r)[1];
         }
         f.spr = this.add.image(f.x, f.y, this.fTex(f)).setDepth(5);
         if (f.t == 'h')

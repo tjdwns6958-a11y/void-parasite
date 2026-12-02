@@ -11,15 +11,28 @@
   }
   // 매 프레임 본체: 입력·이동·전투·몬스터·생태·HUD 갱신
   upd(t, ms) {
-    if (this.over || this.paused) return;
+    const ctx = {};
+    if (this.upd_pre(t, ms, ctx)) return;
+    if (this.upd_input(t, ms, ctx)) return;
+    if (this.upd_move(t, ms, ctx)) return;
+    if (this.upd_world(t, ms, ctx)) return;
+    if (this.upd_room(t, ms, ctx)) return;
+    if (this.upd_eat(t, ms, ctx)) return;
+    if (this.upd_systems(t, ms, ctx)) return;
+    if (this.upd_death(t, ms, ctx)) return;
+    if (this.upd_finish(t, ms, ctx)) return;
+  }
+  // 매 프레임 갱신 — pre(upd에서 나눔)
+  upd_pre(t, ms, ctx) {
+    if (this.over || this.paused) return 1;
     if (this.slowMo > 0) this.slowMo -= ms / 1000;
-    const dt = Math.min(ms / 1000, 0.05) * (this.slowMo > 0 ? 0.35 : 1),
-      p = this.pl,
-      a = this.cur,
-      k = this.k,
-      L = this.lv;
+    ctx.dt = Math.min(ms / 1000, 0.05) * (this.slowMo > 0 ? 0.35 : 1);
+    ctx.p = this.pl;
+    ctx.a = this.cur;
+    ctx.k = this.k;
+    ctx.L = this.lv;
     this.fxLow = this.children.list.length > 520;
-    this.hkT = (this.hkT || 0) - dt;
+    this.hkT = (this.hkT || 0) - ctx.dt;
     if (this.hkT <= 0) {
       this.hkT = 5;
       this.dec = this.dec.filter(o => o && o.scene);
@@ -27,27 +40,30 @@
       if (this.svN % 3 == 0) this.saveG();
     }
     if (this.cine) {
-      this.cineU(dt);
-      return;
+      this.cineU(ctx.dt);
+      return 1;
     }
     if (this.tr) {
-      this.tunnel(dt);
-      return;
+      this.tunnel(ctx.dt);
+      return 1;
     }
     if (this.molt) {
       this.moltU(t);
-      return;
+      return 1;
     }
-    if (Phaser.Input.Keyboard.JustDown(k.F)) {
+    if (Phaser.Input.Keyboard.JustDown(ctx.k.F)) {
       if (this.moltSafe()) this.moltOpen();
       else if (!(this.msT > this.time.now)) {
         this.msT = this.time.now + 1200;
         this.pop('주변에 적이 있어 탈피할 수 없다', this.pl.x, this.pl.y);
       }
     }
-    let ix = 0,
-      iy = 0,
-      fr = 0;
+  }
+  // 매 프레임 갱신 — input(upd에서 나눔)
+  upd_input(t, ms, ctx) {
+    ctx.ix = 0;
+    ctx.iy = 0;
+    ctx.fr = 0;
     const J0 = this.joy,
       J = J0 && { x: J0.x / VZ, y: J0.y / VZ, isDown: J0.isDown };
     if (J && J.isDown) {
@@ -63,35 +79,34 @@
         vy = J.y - o.y;
         l = 58;
       }
-      fr = Math.min(1, Math.max(0, (l - 6) / 40));
+      ctx.fr = Math.min(1, Math.max(0, (l - 6) / 40));
       if (l > 0) {
-        ix = vx / l;
-        iy = vy / l;
+        ctx.ix = vx / l;
+        ctx.iy = vy / l;
       }
     }
-    const kx = k.RIGHT.isDown - k.LEFT.isDown,
-      ky = k.DOWN.isDown - k.UP.isDown;
+    const kx = ctx.k.RIGHT.isDown - ctx.k.LEFT.isDown,
+      ky = ctx.k.DOWN.isDown - ctx.k.UP.isDown;
     if (kx || ky) {
       const l = Math.hypot(kx, ky);
-      ix = kx / l;
-      iy = ky / l;
-      fr = k.SHIFT.isDown ? Math.min(1, 60 / (this.spd * C.T)) : 1;
+      ctx.ix = kx / l;
+      ctx.iy = ky / l;
+      ctx.fr = ctx.k.SHIFT.isDown ? Math.min(1, 60 / (this.spd * C.T)) : 1;
     }
     // 가속/감속
-    this.slow = (this.slow || 0) - dt;
+    this.slow = (this.slow || 0) - ctx.dt;
     if (this.slow > 0 && Math.random() < 0.2) {
-      const b = this.add.circle(p.x + (Math.random() - 0.5) * 20, p.y, 1.8, 0xc070ff, 0.7).setDepth(12);
-      this.tweens.add({ targets: b, y: p.y + 14, alpha: 0, duration: 400, onComplete: () => b.destroy() });
+      const b = this.add.circle(ctx.p.x + (Math.random() - 0.5) * 20, ctx.p.y, 1.8, 0xc070ff, 0.7).setDepth(12);
+      this.tweens.add({ targets: b, y: ctx.p.y + 14, alpha: 0, duration: 400, onComplete: () => b.destroy() });
     }
-    const sp =
-      this.spd *
+    ctx.sp = this.spd *
       C.T *
       (this.slow > 0 ? 0.6 : 1) *
       (this.hasteT > 0 ? 1.3 : 1) *
       (this.chg ? 1 - (0.55 * this.chg.t) / 1.2 : 1);
     {
-      const bx = p.body.velocity.x,
-        by = p.body.velocity.y,
+      const bx = ctx.p.body.velocity.x,
+        by = ctx.p.body.velocity.y,
         lx = this.lgX || 0,
         ly = this.lgY || 0;
       this.vx = lx && Math.abs(bx) < Math.abs(lx) * 0.99 && Math.sign(bx) !== Math.sign(lx) ? 0 : bx - lx;
@@ -99,16 +114,19 @@
       if (lx && Math.sign(bx) !== Math.sign(lx) && Math.abs(bx) < 1) this.vx = 0;
       if (ly && Math.sign(by) !== Math.sign(ly) && Math.abs(by) < 1) this.vy = 0;
     }
-    const kk = Math.min(1, dt * 22);
-    this.jx += (ix * fr - this.jx) * kk;
-    this.jy += (iy * fr - this.jy) * kk;
-    const fw = this.vtG > this.time.now ? [0, 0] : this.flowAt(p.x, p.y),
-      tx = this.jx * sp + fw[0],
-      ty = this.jy * sp + fw[1],
+  }
+  // 매 프레임 갱신 — move(upd에서 나눔)
+  upd_move(t, ms, ctx) {
+    const kk = Math.min(1, ctx.dt * 22);
+    this.jx += (ctx.ix * ctx.fr - this.jx) * kk;
+    this.jy += (ctx.iy * ctx.fr - this.jy) * kk;
+    const fw = this.vtG > this.time.now ? [0, 0] : this.flowAt(ctx.p.x, ctx.p.y),
+      tx = this.jx * ctx.sp + fw[0],
+      ty = this.jy * ctx.sp + fw[1],
       dx = tx - this.vx,
       dy = ty - this.vy,
       l2 = Math.hypot(dx, dy),
-      m = (sp / C.ACC) * dt;
+      m = (ctx.sp / C.ACC) * ctx.dt;
     if (l2 <= m) {
       this.vx = tx;
       this.vy = ty;
@@ -117,33 +135,33 @@
       this.vy += (dy / l2) * m;
     }
     if (this.dshT > 0) {
-      this.dshT -= dt;
+      this.dshT -= ctx.dt;
       const c = Math.cos(this.dshA),
         sn = Math.sin(this.dshA),
-        v = this.dshT > 0 ? 490 : sp;
-      p.setVelocity(c * v, sn * v);
+        v = this.dshT > 0 ? 490 : ctx.sp;
+      ctx.p.setVelocity(c * v, sn * v);
       this.lgX = this.lgY = 0;
       if (this.dshT <= 0) {
-        this.vx = c * sp;
-        this.vy = sn * sp;
+        this.vx = c * ctx.sp;
+        this.vy = sn * ctx.sp;
       }
     } else if (this.lgT > 0) {
-      this.lgT -= dt;
+      this.lgT -= ctx.dt;
       this.lgX = Math.cos(this.lgA) * 110;
       this.lgY = Math.sin(this.lgA) * 110;
-      p.setVelocity(this.vx + this.lgX, this.vy + this.lgY);
+      ctx.p.setVelocity(this.vx + this.lgX, this.vy + this.lgY);
     } else {
       this.lgX = this.lgY = 0;
-      p.setVelocity(this.vx, this.vy);
+      ctx.p.setVelocity(this.vx, this.vy);
     }
     // 모서리 미끄러짐: 한 축으로 밀다 바위 모서리에 살짝 걸리면 옆으로 비켜 지나감
     {
-      const B = p.body,
+      const B = ctx.p.body,
         bl = B.blocked,
         hx = Math.abs(this.jx) > Math.abs(this.jy) * 1.4,
         hy = Math.abs(this.jy) > Math.abs(this.jx) * 1.4;
       if (
-        fr > 0.3 &&
+        ctx.fr > 0.3 &&
         ((hx && (this.jx > 0 ? bl.right : bl.left)) || (hy && (this.jy > 0 ? bl.down : bl.up)))
       ) {
         const sx = hx ? Math.sign(this.jx) : 0,
@@ -159,24 +177,24 @@
             }
           }
         if (sd) {
-          const v = sp * 0.9;
-          if (hx) p.setVelocity(sx * sp * 0.4, sd * v);
-          else p.setVelocity(sd * v, sy * sp * 0.4);
+          const v = ctx.sp * 0.9;
+          if (hx) ctx.p.setVelocity(sx * ctx.sp * 0.4, sd * v);
+          else ctx.p.setVelocity(sd * v, sy * ctx.sp * 0.4);
         }
       }
     }
     // 방향 (경계 10도 떨림 방지)
-    if (fr > 0.05) {
-      const ang = ((Math.atan2(iy, ix) * 180) / Math.PI + 360) % 360,
+    if (ctx.fr > 0.05) {
+      const ang = ((Math.atan2(ctx.iy, ctx.ix) * 180) / Math.PI + 360) % 360,
         cu = (90 + 90 * this.dir) % 360,
         df = Math.abs(((ang - cu + 540) % 360) - 180);
       if (df > 57) this.dir = Math.round(((ang - 90 + 360) % 360) / 90) % 4;
     }
-    const spd = Math.hypot(this.vx, this.vy);
+    ctx.spd = Math.hypot(this.vx, this.vy);
 
     {
-      const rk = a.en.some(m => m.on && m.k == 'rek'),
-        qt = rk && fr > 0.05 && spd > 8 && spd <= 70;
+      const rk = ctx.a.en.some(m => m.on && m.k == 'rek'),
+        qt = rk && ctx.fr > 0.05 && ctx.spd > 8 && ctx.spd <= 70;
       if (rk && !this.qtx)
         this.qtx = this.add.text(16, 64, '', ST({ fontSize: '12px', fontStyle: 'bold' })).setDepth(61);
       if (this.qtx) {
@@ -191,17 +209,20 @@
             .setText(
               qt
                 ? '● 조용히 이동 중 — 땅울음이 못 느낀다'
-                : spd > 70
+                : ctx.spd > 70
                   ? '○ 발소리가 땅을 울린다 (천천히: 조이스틱 반만 / Shift)'
                   : ''
             )
             .setColor(qt ? '#7be0a8' : '#ff9ac0');
       }
     }
-    this.worm(dt, t, spd, sp);
-    this.moApply(dt);
-    this.brDraw(dt);
-    const zk = this.zone(p.x, p.y + 4);
+  }
+  // 매 프레임 갱신 — world(upd에서 나눔)
+  upd_world(t, ms, ctx) {
+    this.worm(ctx.dt, t, ctx.spd, ctx.sp);
+    this.moApply(ctx.dt);
+    this.brDraw(ctx.dt);
+    const zk = this.zone(ctx.p.x, ctx.p.y + 4);
     if (zk !== this.zk) {
       this.zk = zk;
       this.pt = 0;
@@ -211,15 +232,15 @@
         else o.clearTint();
       });
     }
-    this.bushU(dt, zk == 2);
+    this.bushU(ctx.dt, zk == 2);
     if (zk == 3) {
       this.lpz = this.time.now;
-      this.en -= 1.5 * dt;
-      this.pt = (this.pt || 0) - dt;
-      if (this.pt <= 0) this.tox(p);
+      this.en -= 1.5 * ctx.dt;
+      this.pt = (this.pt || 0) - ctx.dt;
+      if (this.pt <= 0) this.tox(ctx.p);
     }
     if (this.zi > 1) {
-      this.mt = (this.mt || 0) - dt;
+      this.mt = (this.mt || 0) - ctx.dt;
       if (this.mt <= 0) {
         this.mt = 0.28;
         const x = 40 + Math.random() * 720,
@@ -237,10 +258,10 @@
         });
       }
     }
-    this.bt = (this.bt || 0) - dt;
-    if (this.bt <= 0 && a.pl && a.pl.length) {
+    this.bt = (this.bt || 0) - ctx.dt;
+    if (this.bt <= 0 && ctx.a.pl && ctx.a.pl.length) {
       this.bt = 0.22;
-      const l = pick(pick(a.pl).lb),
+      const l = pick(pick(ctx.a.pl).lb),
         an = Math.random() * 6.283,
         rr = Math.random() * 0.7,
         b = this.add
@@ -254,20 +275,23 @@
           .setDepth(0.65);
       this.tweens.add({ targets: b, scale: 1.8, alpha: 0, duration: 700, onComplete: () => b.destroy() });
     }
+  }
+  // 매 프레임 갱신 — room(upd에서 나눔)
+  upd_room(t, ms, ctx) {
     // 땅굴 진입
-    if (this.hlk && Math.hypot(p.x - this.hlk[0], p.y - this.hlk[1]) > 40) this.hlk = null;
-    for (const kk in a.hp || {}) {
-      if (!a.d[kk] || (a.ct[kk] != 'hole' && a.ct[kk] != 'rift' && a.ct[kk] != 'vort')) continue;
-      const [hc, hr] = a.hp[kk],
+    if (this.hlk && Math.hypot(ctx.p.x - this.hlk[0], ctx.p.y - this.hlk[1]) > 40) this.hlk = null;
+    for (const kk in ctx.a.hp || {}) {
+      if (!ctx.a.d[kk] || (ctx.a.ct[kk] != 'hole' && ctx.a.ct[kk] != 'rift' && ctx.a.ct[kk] != 'vort')) continue;
+      const [hc, hr] = ctx.a.hp[kk],
         hx = (hc + 0.5) * C.T,
         hy = (hr + 0.5) * C.T;
-      if (!this.seenP[a.ct[kk]] && Math.hypot(p.x - hx, p.y - hy) < 120) {
-        this.seenP[a.ct[kk]] = 1;
+      if (!this.seenP[ctx.a.ct[kk]] && Math.hypot(ctx.p.x - hx, ctx.p.y - hy) < 120) {
+        this.seenP[ctx.a.ct[kk]] = 1;
         const tx = this.add
           .text(
             Phaser.Math.Clamp(hx, 110, 690),
             Math.max(52, hy - 30),
-            a.ct[kk] == 'hole' ? '땅울음 굴' : a.ct[kk] == 'vort' ? '소용돌이' : '공허 균열',
+            ctx.a.ct[kk] == 'hole' ? '땅울음 굴' : ctx.a.ct[kk] == 'vort' ? '소용돌이' : '공허 균열',
             ST({
               fontSize: '12px',
               fontStyle: 'bold',
@@ -286,49 +310,52 @@
           onComplete: () => tx.destroy()
         });
       }
-      if (!this.hlk && Math.hypot(p.x - hx, p.y - hy) < 15) {
+      if (!this.hlk && Math.hypot(ctx.p.x - hx, ctx.p.y - hy) < 15) {
         const DD = { N: [-1, 0, 'S'], S: [1, 0, 'N'], W: [0, -1, 'E'], E: [0, 1, 'W'] }[kk],
-          b = L.at(a.r + DD[0], a.c + DD[1]);
+          b = ctx.L.at(ctx.a.r + DD[0], ctx.a.c + DD[1]);
         if (b) {
-          this.tr = { t: 0, hx, hy, b, o: DD[2], x0: p.x, y0: p.y, kind: a.ct[kk] };
-          p.setVelocity(0, 0);
-          return;
+          this.tr = { t: 0, hx, hy, b, o: DD[2], x0: ctx.p.x, y0: ctx.p.y, kind: ctx.a.ct[kk] };
+          ctx.p.setVelocity(0, 0);
+          return 1;
         }
       }
     }
     // 방 이동
     let nr = null,
-      nx = p.x,
-      ny = p.y;
-    if (p.x < 6) {
-      nr = L.at(a.r, a.c - 1);
+      nx = ctx.p.x,
+      ny = ctx.p.y;
+    if (ctx.p.x < 6) {
+      nr = ctx.L.at(ctx.a.r, ctx.a.c - 1);
       nx = 748;
-    } else if (p.x > C.W - 6) {
-      nr = L.at(a.r, a.c + 1);
+    } else if (ctx.p.x > C.W - 6) {
+      nr = ctx.L.at(ctx.a.r, ctx.a.c + 1);
       nx = 52;
-    } else if (p.y < 6) {
-      nr = L.at(a.r - 1, a.c);
+    } else if (ctx.p.y < 6) {
+      nr = ctx.L.at(ctx.a.r - 1, ctx.a.c);
       ny = 300;
-    } else if (p.y > C.H - 6) {
-      nr = L.at(a.r + 1, a.c);
+    } else if (ctx.p.y > C.H - 6) {
+      nr = ctx.L.at(ctx.a.r + 1, ctx.a.c);
       ny = 60;
     }
     if (nr) {
-      p.setPosition(nx, ny);
+      ctx.p.setPosition(nx, ny);
       this.sp.forEach((q, i) => {
         q.x = nx - Math.cos(this.ang) * 7 * (i + 1);
         q.y = ny + 4 - Math.sin(this.ang) * 7 * (i + 1);
       });
       this.enter(nr);
     }
+  }
+  // 매 프레임 갱신 — eat(upd에서 나눔)
+  upd_eat(t, ms, ctx) {
     // 섭취
-    const hold = (this.eat && this.eat.isDown) || k.W.isDown;
+    const hold = (this.eat && this.eat.isDown) || ctx.k.W.isDown;
     let tg = null,
       bd = 34;
     this.moEat = null;
     for (const f of this.cur.food)
       if (f.on) {
-        const d = Math.hypot(f.spr.x - p.x, f.spr.y - p.y);
+        const d = Math.hypot(f.spr.x - ctx.p.x, f.spr.y - ctx.p.y);
         if (d < bd) {
           bd = d;
           tg = f;
@@ -346,26 +373,29 @@
         if (f.hm && f.spr) {
           f.spr.setScale(1 + 0.08 * Math.sin(t / 70), 1 - 0.06 * Math.sin(t / 70));
         } else if (f.t != 'c' && f.t != 'h' && !(hold && f === tg)) {
-          this.flee(f, dt, p);
+          this.flee(f, ctx.dt, ctx.p);
         }
         if (hold && f === tg && !(f.ready > t) && !(this.sil > 0)) {
-          f.p += dt / C.F[f.t].t;
+          f.p += ctx.dt / C.F[f.t].t;
           this.moEat = f;
-        } else f.p = Math.max(0, f.p - dt * 2);
+        } else f.p = Math.max(0, f.p - ctx.dt * 2);
         if (f.p >= 1) this.consume(f);
       }
-    this.bcd -= dt;
-    this.inv -= dt;
-    this.sil = Math.max(0, (this.sil || 0) - dt);
-    if (a.vt) this.swirl(dt);
-    this.regen(dt);
-    this.ecoU(dt);
-    this.v131U(dt);
-    this.v134U(dt);
-    this.v136U(dt);
+  }
+  // 매 프레임 갱신 — systems(upd에서 나눔)
+  upd_systems(t, ms, ctx) {
+    this.bcd -= ctx.dt;
+    this.inv -= ctx.dt;
+    this.sil = Math.max(0, (this.sil || 0) - ctx.dt);
+    if (ctx.a.vt) this.swirl(ctx.dt);
+    this.regen(ctx.dt);
+    this.ecoU(ctx.dt);
+    this.v131U(ctx.dt);
+    this.v134U(ctx.dt);
+    this.v136U(ctx.dt);
     this.v139U();
-    this.v141U(dt);
-    this.gateU(t, p);
+    this.v141U(ctx.dt);
+    this.gateU(t, ctx.p);
     if (this.rfs && this.rfs.length && Math.random() < 0.3) {
       const [x, y] = pick(this.rfs),
         an = Math.random() * 6.283,
@@ -376,21 +406,21 @@
       this.dk
         .clear()
         .fill(0x05030a, 0.94)
-        .erase('lit', p.x - 110, p.y - 106);
-      if (a.gm) {
+        .erase('lit', ctx.p.x - 110, ctx.p.y - 106);
+      if (ctx.a.gm) {
         if (!this.lsm) this.lsm = this.make.image({ key: 'lit', add: false });
-        for (const [x, y] of a.gm) {
+        for (const [x, y] of ctx.a.gm) {
           this.lsm.setScale(0.48 + Math.sin(t / 400 + x) * 0.04).setPosition(x, y);
           this.dk.erase(this.lsm);
         }
       }
     }
-    if (a.wtc) {
-      this.pt2 = (this.pt2 || 0) - dt;
+    if (ctx.a.wtc) {
+      this.pt2 = (this.pt2 || 0) - ctx.dt;
       if (this.pt2 <= 0) {
         this.pt2 = 0.18;
-        const cx = (a.wtc[0] + 1) * C.T,
-          cy = (a.wtc[1] + 0.2) * C.T,
+        const cx = (ctx.a.wtc[0] + 1) * C.T,
+          cy = (ctx.a.wtc[1] + 0.2) * C.T,
           b = this.add
             .circle(
               cx + (Math.random() - 0.5) * 110,
@@ -410,32 +440,34 @@
         });
       }
     }
-    this.atkU(dt, k);
+    this.atkU(ctx.dt, ctx.k);
     this.req = 0;
     this.linPre();
-    if (this.bmD) this.beamU(dt);
+    if (this.bmD) this.beamU(ctx.dt);
     else this.lit = 0;
-    this.foe(dt, p);
-    this.linPost(dt);
-    this.prjU(dt, p);
-    this.eprjU(dt, p);
-    this.mbU(dt, p);
-    if (this.cine) return;
+    this.foe(ctx.dt, ctx.p);
+    this.linPost(ctx.dt);
+    this.prjU(ctx.dt, ctx.p);
+    this.eprjU(ctx.dt, ctx.p);
+    this.mbU(ctx.dt, ctx.p);
+    if (this.cine) return 1;
     if (this.cur.cor) this.corU();
-    this.pprjU(dt);
-    this.famU(dt);
+    this.pprjU(ctx.dt);
+    this.famU(ctx.dt);
     // 에너지/종료
-
+  }
+  // 매 프레임 갱신 — death(upd에서 나눔)
+  upd_death(t, ms, ctx) {
     if (this.en <= 0 && this.lin.c >= 3 && !this.rvU) this.revive();
     if (this.en <= 0) {
       this.en = 0;
       this.hud();
-      const n = L.rooms.filter(r => r.seen).length,
+      const n = ctx.L.rooms.filter(r => r.seen).length,
         lh = this.lastHit,
         byHit = lh && this.time.now - lh.t < 1500,
         pz = !byHit && this.time.now - (this.lpz ?? -9e9) < 1500,
         tm = Math.round((this.time.now - this.t0) / 1000);
-      return this.end(
+      { this.end(
         byHit ? lh.src + '에 쓰러졌다' : pz ? '독 웅덩이에 쓰러졌다' : '힘이 다해 쓰러졌다',
         (this.zi > 1 ? this.zi + '구역  ·  ' : '') +
           '생존 ' +
@@ -547,14 +579,17 @@
           : pz
             ? '독 웅덩이 위에서는 체력이 초당 1.5씩 빠진다 — 오래 머물지 말 것'
             : '체력은 먹이를 섭취하거나 탈피하면 회복된다'
-      );
+      ); return 1; }
     }
-    if (this.cur === L.exit && Math.hypot(p.x - 400, p.y - 180) < 30) {
-      this.exT = (this.exT || 0) + dt;
+  }
+  // 매 프레임 갱신 — finish(upd에서 나눔)
+  upd_finish(t, ms, ctx) {
+    if (this.cur === ctx.L.exit && Math.hypot(ctx.p.x - 400, ctx.p.y - 180) < 30) {
+      this.exT = (this.exT || 0) + ctx.dt;
       this.artExitProg(this.exT);
       if (this.exT >= 1) {
-        if (this.zi < 2) return this.nextZone();
-        return this.bossStart();
+        if (this.zi < 2) { this.nextZone(); return 1; }
+        { this.bossStart(); return 1; }
       }
     } else {
       this.exT = 0;
