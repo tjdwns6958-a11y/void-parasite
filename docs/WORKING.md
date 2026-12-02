@@ -5,6 +5,7 @@
 
 | 대화 주제 | 브랜치 | 예약 버전 | 건드리는 메서드·영역 | 시작 |
 |---|---|---|---|---|
+| [PM] PM-06 거대 메서드 상태별로 나누기 | ccr-9b49d57b-kav591 | v162 | monsters/kha.js · core_upd.js · hud.js · bosses/gdk·obs_gap·hcr.js 등 300줄↑ 메서드 | 2026-12-02 |
 
 ## 구현하지 않는 대화 (점검·시안·문서만)
 - 아트 디렉터 대화 — `docs/art/`·작업 카드만 고침(`docs/art/RULES_ART.md`).
