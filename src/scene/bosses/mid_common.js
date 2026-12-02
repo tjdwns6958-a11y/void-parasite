@@ -704,6 +704,7 @@
     this.mbb.push(q);
     return q;
   }
+  // 중간 보스 방 매 프레임(예고·탄·스킬)
   mbU(dt, p) {
     this.telU(dt);
     this.mbbU(dt, p);
