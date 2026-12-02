@@ -198,6 +198,7 @@ def main():
         after = collect(ROOT)
         print(f'| 항목 | {ref} | 지금 |\n|---|---|---|')
         for k in after:
+            if k.startswith('_'): continue
             b, c = before.get(k), after[k]
             b = len(b) if isinstance(b, list) else b
             c = len(c) if isinstance(c, list) else c
