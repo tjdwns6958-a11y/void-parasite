@@ -19,15 +19,24 @@
 - `src/gfx/zone2.js` — 2구역 텍스처
 - `src/level/shapes.js` — 웅덩이·바위 모양 도우미(inL · pbox · poolTex · rockTex)
 - `src/level/gen.js` — 구역 생성(4x4 방 격자)
-- `src/scene/core.js` — G 메서드 32개: constructor create enter zone threat los …
-- `src/scene/player.js` — G 메서드 62개: v136Consume0 tox worm hurt kill bite …
+- `src/scene/core.js` — G 메서드 12개: constructor create enter zone threat los …
+- `src/scene/core_zone.js` — G 메서드 6개: nextZone mkSpr hudVis cineStart cineU revive
+- `src/scene/core_save.js` — G 메서드 9개: saveG clearSave loadSave resumeAsk rsClose resume …
+- `src/scene/core_upd.js` — G 메서드 5개: update upd vShk fTex skin
+- `src/scene/player.js` — G 메서드 27개: v136Consume0 tox worm hurt kill bite …
+- `src/scene/player_skill.js` — G 메서드 20개: atkU dshU dshFx dshBtn cryAtk slamF …
+- `src/scene/player_jaw.js` — G 메서드 15개: pjBlade pjPix pjU dvUse dvU cdU …
 - `src/scene/evolve.js` — G 메서드 35개: lvl xpn gainXp recalc lcost lmax …
-- `src/scene/ui_title.js` — G 메서드 38개: bsOpen bsClose bsGo bsTap bsUp bsDraw …
+- `src/scene/ui_help.js` — G 메서드 12개: bsOpen bsClose bsGo bsTap bsUp bsDraw …
+- `src/scene/ui_ending.js` — G 메서드 15개: dimOpen fsBtn fsMsg lqInfo lqCol lqIcon …
+- `src/scene/ui_title.js` — G 메서드 11개: ttlOpen ttlClose inMode tapPad askBox setOpen …
 - `src/scene/hud.js` — G 메서드 1개: hud
-- `src/scene/dex.js` — G 메서드 1개: dexOpen
+- `src/scene/dex_screen.js` — G 메서드 1개: dexOpen
 - `src/scene/ending.js` — G 메서드 4개: ending endRift recEp recCard
-- `src/scene/eco.js` — G 메서드 33개: ecoRekEat0 ecoDevour0 flee ecoBg ecoU ecoNear …
-- `src/scene/floor.js` — G 메서드 30개: bushU tunnel dirt gateU corMk corHit …
+- `src/scene/eco.js` — G 메서드 22개: ecoRekEat0 ecoDevour0 flee ecoBg ecoU ecoNear …
+- `src/scene/eco_trait.js` — G 메서드 11개: v131U lmpHome frogHome ecoFuNear minSmall minBig …
+- `src/scene/floor.js` — G 메서드 17개: bushU tunnel dirt gateU corMk corHit …
+- `src/scene/floor_bg.js` — G 메서드 13개: v117Bg v117Frame v118Amb v134Room v134U v139U …
 - `src/scene/art_fx.js` — G 메서드 5개: artExit artExitProg artCorKey artPillarKey artSwRoom
 - `src/scene/monsters/common.js` — G 메서드 1개: foe
 - `src/scene/monsters/kha.js` — G 메서드 4개: khaWalk khaSpot khaHide khaAI2
@@ -38,20 +47,25 @@
 - `src/scene/monsters/zone2.js` — G 메서드 19개: eshot eprjU spnAI spnLos lspAI qnAI …
 - `src/scene/bosses/mid_common.js` — G 메서드 21개: bossStart emoTex mbBushNear mbLos mqStart mqRift …
 - `src/scene/bosses/hcr.js` — G 메서드 14개: hcrAI hcClamp hcLunge hcPair hcCross hcTeeth …
-- `src/scene/bosses/gdk.js` — G 메서드 46개: gdkShardFly gdkTex gdkKb gdkAI gdkCharge gdkSlam …
-- `src/scene/bosses/obs.js` — G 메서드 22개: obsNTex obsNOff obsN2 obsNBeam vdOrbTex obsEyeSet …
-- `src/scene/bosses/sw.js` — G 메서드 79개: swTex swTex0 swCaps swInPalm swPalmPts swHitPalm …
+- `src/scene/bosses/gdk.js` — G 메서드 19개: gdkShardFly gdkTex gdkKb gdkAI gdkCharge gdkSlam …
+- `src/scene/bosses/gdk_bub.js` — G 메서드 27개: gdkBubTex gdkBubble gdkBubFire gdkBubPop gdkBubU gdkBubBite …
+- `src/scene/bosses/obs.js` — G 메서드 9개: obsNTex obsNOff obsN2 obsNBeam vdOrbTex obsEyeSet …
+- `src/scene/bosses/obs_gap.js` — G 메서드 13개: obsAI obsBeam obsClose obsTent obsWhip obsWhipW …
+- `src/scene/bosses/sw.js` — G 메서드 35개: swTex swTex0 swCaps swInPalm swPalmPts swHitPalm …
+- `src/scene/bosses/sw_palm.js` — G 메서드 15개: sw_press0 swPressNew sw_press sw_grab0 swGrabNew sw_grab …
+- `src/scene/bosses/sw_late.js` — G 메서드 17개: swTrans swTransU swDie swDanger sw_ring30 sw_ring3 …
+- `src/scene/bosses/sw_hand.js` — G 메서드 12개: sw_hand0 swHandLanes sw_hand swHandStart swHandTipsAt swHandStep …
 - `src/sys/sound.js` — 소리 VPS: 외부 파일 없이 WebAudio로 합성(효과음·배경음·잔향·음량)
-- `src/hooks/01_v142.js` — 훅 — 감싸는 메서드: bite, pprjU, slamF, orbShoot, kill, mbDie, hurt, dshFx, consume, feed, gulp, gainXp, moltDone, revive, fire, eshot, enter, mbEnter, swStart, end, ending, v141U
-- `src/hooks/02_v142.js` — 훅 — 감싸는 메서드: bsClose, create
-- `src/hooks/03_v144.js` — 훅 — 감싸는 메서드: update, bite, hurt, end, ending, hstop
-- `src/hooks/04_v144.js` — 훅 — 감싸는 메서드: create
+- `src/hooks/sound_link.js` — 훅 — 감싸는 메서드: bite, pprjU, slamF, orbShoot, kill, mbDie, hurt, dshFx, consume, feed, gulp, gainXp, moltDone, revive, fire, eshot, enter, mbEnter, swStart, end, ending, v141U
+- `src/hooks/shake_setting.js` — 훅 — 감싸는 메서드: bsClose, create
+- `src/hooks/hitstop_end.js` — 훅 — 감싸는 메서드: update, bite, hurt, end, ending, hstop
+- `src/hooks/loading_fade.js` — 훅 — 감싸는 메서드: create
 - `src/sys/pad.js` — 게임패드 VPPAD: 표준 배치를 키 입력으로 바꿔 넣음 · 진동
-- `src/hooks/05_v147.js` — 훅 — 감싸는 메서드: hurt, kill, moltDone, end
-- `src/hooks/06_v148.js` — 훅 — 감싸는 메서드: recalc, end, recCard
-- `src/sys/dex.js` — 생태 도감 VPDEX: 판이 끝나도 남는 기록(localStorage 'vp_dex')
-- `src/hooks/07_v149.js` — 훅 — 감싸는 메서드: ecoNote, kill, enter
-- `src/hooks/08_v153.js` — 훅 — 감싸는 메서드: flee
+- `src/hooks/pad_buzz.js` — 훅 — 감싸는 메서드: hurt, kill, moltDone, end
+- `src/hooks/easy_mode.js` — 훅 — 감싸는 메서드: recalc, end, recCard
+- `src/sys/dex_store.js` — 생태 도감 VPDEX: 판이 끝나도 남는 기록(localStorage 'vp_dex')
+- `src/hooks/eco_dex_hook.js` — 훅 — 감싸는 메서드: ecoNote, kill, enter
+- `src/hooks/flee_hook.js` — 훅 — 감싸는 메서드: flee
 - `src/core/main.js` — 부팅: Phaser.Game 만들기 · 화면 배율 감시
 
 ## 구조 한눈에
@@ -95,7 +109,7 @@
 | `wd` | 감시자(2구역) | `wdAI` (`src/scene/monsters/zone2.js`) | charge cool fire idle pchg phunt tail track |
 | `hcr` | 중간 보스 · 허기의 왕관(포식) | `hcrAI` (`src/scene/bosses/hcr.js`) | aim clamp crown fallW go hold inhale inhaleW intro jrain land lunge rSky rUp rest ring scatter sky spin spinW up |
 | `gdk` | 중간 보스 · 정동 집게왕(갑각) | `gdkAI` (`src/scene/bosses/gdk.js`) | bub call ch chW held idle intro plW ret rip roll sl slW stag stun swW swp thW |
-| `obs` | 중간 보스 · 틈 너머의 관찰자 → 공허 앵무조개(공허) | `obsAI` (`src/scene/bosses/obs.js`) | back intro pulled sweep sweepW watch |
+| `obs` | 중간 보스 · 틈 너머의 관찰자 → 공허 앵무조개(공허) | `obsAI` (`src/scene/bosses/obs.js`) | — |
 | `sw` | 최종 보스 · 한 몸의 무리 | `swAI` (`src/scene/bosses/sw.js`) | dead expose idle intro sk trans |
 
 ## 생태
@@ -104,7 +118,7 @@
   먹이 키: `fl` 개구리 · `fs` 진드기 · `fc` 결정 · `fu` 균사 · `h` 사체. 몬스터 키는 위 표.
 - 화면 안: `ecoLive`(살아 있는 방의 사냥·번식) · `ecoRot`(사체가 썩음) · `ecoRemain`(죽은 개체가 사체로 남음) · `ecoNote`(관계를 처음 봤을 때 알림·도감 기록).
 - 화면 밖: `ecoSimRoom(a, dt)` — 플레이어가 없는 방을 숫자로만 굴림(개체 수·먹고 먹힘).
-- 판 끝: `ecoRecap`(이번 판에 본 관계 요약). 도감은 `VPDEX`(`src/sys/dex.js`, localStorage `vp_dex`) · 화면 `dexOpen`.
+- 판 끝: `ecoRecap`(이번 판에 본 관계 요약). 도감은 `VPDEX`(`src/sys/dex_store.js`, localStorage `vp_dex`) · 화면 `dexOpen`.
 
 ## 전역 · 저장
 
@@ -115,7 +129,7 @@
 | `LN` `LCS` `LK` `LCOST` `LMAX` `ND` | 계통(포식 p·갑각 c·공허 v) 이름·색·비용·노드 설명 | `src/core/config.js` |
 | `VPS` | 소리(WebAudio 합성 효과음·배경음·음량) | `src/sys/sound.js` |
 | `VPPAD` | 게임패드 → 키 입력 · 진동 | `src/sys/pad.js` |
-| `VPDEX` | 생태 도감 기록 | `src/sys/dex.js` |
+| `VPDEX` | 생태 도감 기록 | `src/sys/dex_store.js` |
 | `GAME` | Phaser.Game (`GAME.scene.scenes[0]`이 장면 G) | `src/core/main.js` |
 | `VP_VER` | 버전 문자열(`<title>`과 함께 build.py가 맞춤) | `src/boot.js` |
 | `vpErr(e, where)` | 오류 보고(화면 상자 + `vp_err`) | `src/boot.js` |
@@ -204,11 +218,11 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 
 `gen`
 
-### `src/scene/core.js` — G 메서드 32개
+### `src/scene/core.js` — G 메서드 12개
 
 - `constructor()` — 장면 키 'G'
-- `create()` — 장면 시작: 지난 판의 객체 정리, 구역 생성, 텍스처·입력·HUD 준비, 저장 이어하기 [훅: 02_v142, 04_v144]
-- `enter(a)` — 방 들어가기: 현재 방 교체, 장애물·먹이·몬스터·장식 다시 그리기 [훅: 01_v142, 07_v149]
+- `create()` — 장면 시작: 지난 판의 객체 정리, 구역 생성, 텍스처·입력·HUD 준비, 저장 이어하기 [훅: shake_setting, loading_fade]
+- `enter(a)` — 방 들어가기: 현재 방 교체, 장애물·먹이·몬스터·장식 다시 그리기 [훅: sound_link, eco_dex_hook]
 - `zone(x, y)` — 좌표의 지형 종류(0 바닥 · 2 포자 풀숲 · 3 웅덩이)
 - `threat(x, y, r, self, nr)` — 반경 안에서 가장 가까운 위협(플레이어 또는 다른 몬스터)
 - `los(x1, y1, x2, y2)` — 두 점 사이 시야가 트였는지(풀숲·장애물에 가리면 false)
@@ -218,12 +232,18 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `steer(o, a, v, dt, m = 30)` — 방향을 골라 속도만큼 이동, 끼면 비켜 가기 값(stk)을 바꿈
 - `nearCover(o, th, w)` — 가까운 엄폐물(바위·광물) 찾기
 - `nearPool(o, th)` — 가까운 웅덩이 찾기
+
+### `src/scene/core_zone.js` — G 메서드 6개
+
 - `nextZone()` — 2구역
 - `mkSpr(e)` — 몬스터 스프라이트·레벨 글자 만들기
 - `hudVis(v)` — HUD 전체 보이기/숨기기(연출 중)
 - `cineStart(dur, fn, end)` — 연출 시작: 조작 멈추고 HUD 숨김, 끝나면 콜백
 - `cineU(dt)` — 연출 진행(스페이스·엔터로 건너뛰기)
-- `revive()` — 갑각 3단계 부활: 껍질을 벗고 체력 일부로 다시 일어남 [훅: 01_v142]
+- `revive()` — 갑각 3단계 부활: 껍질을 벗고 체력 일부로 다시 일어남 [훅: sound_link]
+
+### `src/scene/core_save.js` — G 메서드 9개
+
 - `saveG()` — ----- v33: 저장 · 이어하기 · 그래픽 끊김 대응 -----
 - `clearSave()` — 저장 지우기(localStorage 'vp_save')
 - `loadSave()` — 저장 불러오기(형식이 맞을 때만)
@@ -232,23 +252,26 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `resume(sv)` — 저장값으로 진행 상태 되살리기
 - `freeTex(lv, z)` — 다른 구역으로 갈 때 안 쓰는 방 텍스처 지우기
 - `glWatch()` — WebGL 문맥을 잃으면 안내 띄우고 되살아나면 다시 그림
-- `end(a, b, c, tip)` — 게임 오버 화면: 쓰러진 몸(채도 뺌·꼬리 꺾임)·균사·공허 입자, 기록 칸, '다음엔' 팁, 다시 시작 / 제목으로 [훅: 01_v142, 03_v144, 05_v147, 06_v148]
-- `update(t, ms)` — Phaser 매 프레임 진입점: upd()를 오류 보호 안에서 부름 [훅: 03_v144]
+- `end(a, b, c, tip)` — 게임 오버 화면: 쓰러진 몸(채도 뺌·꼬리 꺾임)·균사·공허 입자, 기록 칸, '다음엔' 팁, 다시 시작 / 제목으로 [훅: sound_link, hitstop_end, pad_buzz, easy_mode]
+
+### `src/scene/core_upd.js` — G 메서드 5개
+
+- `update(t, ms)` — Phaser 매 프레임 진입점: upd()를 오류 보호 안에서 부름 [훅: hitstop_end]
 - `upd(t, ms)` — 매 프레임 본체: 입력·이동·전투·몬스터·생태·HUD 갱신
 - `vShk()` — 공허 보스전(틈 너머의 관찰자 · 공허 앵무조개): 화면 흔들림을 세기 35% · 길이 60%로
 - `fTex(f)` — 먹이 텍스처 키(모양 변형 중 하나를 골라 고정)
 - `skin(o, b)` — 몬스터 그림 변형 고르기(개체마다 고정)
 
-### `src/scene/player.js` — G 메서드 62개
+### `src/scene/player.js` — G 메서드 27개
 
 - `v136Consume0(f)` — 먹이 섭취 기본 처리(에너지·재료·흩어지는 조각)
 - `tox(p)` — 독 웅덩이 피해 연출(몸 붉게·화면 흔들림·-0.6)
 - `worm(dt, t, spd, sp)` — 플레이어 몸(머리·마디) 위치·각도 갱신
-- `hurt(d, src, m)` — 플레이어가 피해를 받음(회피·벽·방패·반사 처리 포함) [훅: 01_v142, 03_v144, 05_v147]
-- `kill(m)` — 몬스터 처치: 보스·종류별 처리, 경험치·재료, 사체 [훅: 01_v142, 05_v147, 07_v149]
-- `bite()` — 물기 공격(계통별 범위·피해, 몬스터·보스·거품 판정) [훅: 01_v142, 03_v144]
+- `hurt(d, src, m)` — 플레이어가 피해를 받음(회피·벽·방패·반사 처리 포함) [훅: sound_link, hitstop_end, pad_buzz]
+- `kill(m)` — 몬스터 처치: 보스·종류별 처리, 경험치·재료, 사체 [훅: sound_link, pad_buzz, eco_dex_hook]
+- `bite()` — 물기 공격(계통별 범위·피해, 몬스터·보스·거품 판정) [훅: sound_link, hitstop_end]
 - `slash(m, dx, dy, d)` — 낫그늘의 베기 공격 연출·판정
-- `fire(x, y, a, m)` — 가시 투사체 쏘기 [훅: 01_v142]
+- `fire(x, y, a, m)` — 가시 투사체 쏘기 [훅: sound_link]
 - `prjU(dt, p)` — 가시 투사체 이동·명중
 - `boom(x, y, p, df, bm)` — 공허 폭발(범위 피해 연출)
 - `pop(t, x, y)` — 머리 위 짧은 알림 글자
@@ -258,22 +281,25 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `wormSkin()` — 진화 단계에 맞게 몸 텍스처 바꾸기
 - `dtx(x, y, t, c)` — ----- 계통 능력 -----
 - `dmgM(m, d, q)` — 몬스터에게 피해(배율·흰 번쩍임·처치 확인)
-- `gulp(m)` — 포식 3단계: 약한 적 통째 삼키기 [훅: 01_v142]
-- `feed()` — 포식 성장: 물어서 처치하면 최대 체력·체력 증가 [훅: 01_v142]
+- `gulp(m)` — 포식 3단계: 약한 적 통째 삼키기 [훅: sound_link]
+- `feed()` — 포식 성장: 물어서 처치하면 최대 체력·체력 증가 [훅: sound_link]
 - `sdmg()` — 뱉기(구체) 기본 피해
 - `spit()` — 공허 계통 구체 뱉기
-- `pprjU(dt)` — 플레이어 구체 이동·명중, 대시·가속 시간 감소 [훅: 01_v142]
+- `pprjU(dt)` — 플레이어 구체 이동·명중, 대시·가속 시간 감소 [훅: sound_link]
 - `famAdd(x, y)` — 공허 동료(작은 공허체) 추가
 - `famU(dt)` — 공허 동료 따라오기·공격
 - `exc(m)` — 몬스터 머리 위 "!" 표시
 - `ess(n, x, y)` — 공허 정수 얻기(공허 계통이면 체력 회복)
 - `dmul(m, bt)` — 받는 피해 배율: 숨은 산호충 ×0.5 · 감시자 등(약점) ×1.6 / 앞껍질 ×0.5
+
+### `src/scene/player_skill.js` — G 메서드 20개
+
 - `atkU(dt, k)` — 갑각(가장 높은 계통): 기본 박치기가 느리지만(재사용 0.9초) 피해 ×1.3. 누르고 있으면 차지(최대 1.2초) — 차지할수록 이동이 느려지고(최대 −55%) 떼면 피해 최대 ×2.8 · 더 멀리 들이받음 · 파편 더 많이
 - `dshU(dt, k)` — 완벽 회피: 공격이 닿기 직전(대시 시작 0.2초 안)에 피하면 '완벽 회피!' — 0.25초 느려지는 연출 + 재사용 절반 즉시 회복
-- `dshFx(x, y, a)` — 대시 잔상 연출 [훅: 01_v142]
+- `dshFx(x, y, a)` — 대시 잔상 연출 [훅: sound_link]
 - `dshBtn()` — 대시 버튼(쿨타임 원) 그리기
 - `cryAtk(sl)` — 수정이 있으면 기본 공격(박치기/물기)이 '수정 박치기': 피해 ×1.7(갑각 3단계 ×1.9) · 재사용 +0.5초(느리지만 강함) · 맞히면 수정 1개 소모 + 수정 파편이 튀는 충돌 연출
-- `slamF(f)` — 갑각 박치기: 세게 물기 + 기절 [훅: 01_v142]
+- `slamF(f)` — 갑각 박치기: 세게 물기 + 기절 [훅: sound_link]
 - `chgDraw(g)` — 차지 그림: 머리 둘레 수정 고리가 커지고 수정 셋이 빨라짐, 다 차면 하얗게 깜빡
 - `skUse()` — ----- 특수 스킬 -----
 - `skU(dt)` — 특수 스킬 진행(돌진·소용돌이 등)과 쿨타임
@@ -286,8 +312,11 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `domK()` — 판정·피해는 물기 그대로(바로 앞 적은 물기로 맞음 → 보스·특수 장치도 그대로). 공허는 빗나가면 구체가 날아감.
 - `bmAdd(m, an)` — 물린 자국 표시 추가
 - `orbPop(x, y)` — 구체가 터진 자리 표시
-- `orbShoot(hit)` — 공허 구체: 공허 1단계 = 곧게 날아감 · 2단계부터 앞쪽 ±40° 적을 따라가고 맞으면 둔화. 큰 보스에게는 절반. [훅: 01_v142]
+- `orbShoot(hit)` — 공허 구체: 공허 1단계 = 곧게 날아감 · 2단계부터 앞쪽 ±40° 적을 따라가고 맞으면 둔화. 큰 보스에게는 절반. [훅: sound_link]
 - `brDraw(dt)` — 물린 자국·물기 범위 그리기
+
+### `src/scene/player_jaw.js` — G 메서드 15개
+
 - `pjBlade(sg, r)` — 칼날 턱 한쪽(머리 기준 좌표, sg=±1 위/아래): 밑동이 두껍고 바깥으로 휘었다가 끝이 날카롭게 안쪽으로 — 안쪽 날에 톱니 둘
 - `pjPix(g, Q, wf, toW, al)` — 픽셀 칼날 (v75): 머리 기준 좌표의 다각형 Q를 1칸 격자로 채움 — 정지 그림 skBlade와 같은 규칙(흰 날 wf · 둘레 어두운 테두리). toW = 칸 좌표 → 화면 좌표
 - `pjU()` — 포식 계통 턱 그리기(매 프레임 후)
@@ -302,14 +331,14 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `cryBlock(d, src, m)` — 반사 비율 CRR(테스트로 정함). window.__vpCR로 바꿔 볼 수 있음.
 - `cryBTex()` — 등의 수정: 더 크고 진한 테두리(옅은 갑각 몸 위에서도 보이게) · 살짝 반짝임
 - `wormDeco()` — 갑각 계통 등 수정 장식
-- `consume(f)` — 먹이 섭취: 결정이면 보상 선택 처리 [훅: 01_v142]
+- `consume(f)` — 먹이 섭취: 결정이면 보상 선택 처리 [훅: sound_link]
 
 ### `src/scene/evolve.js` — G 메서드 35개
 
 - `lvl(e)` — 몬스터 레벨 정하기(방 깊이·구역 기준)
 - `xpn()` — 다음 레벨까지 필요한 경험치
-- `gainXp(v)` — 경험치 얻기, 레벨 업 [훅: 01_v142]
-- `recalc()` — 레벨·계통으로 능력치 다시 계산(속도·체력·물기) [훅: 06_v148]
+- `gainXp(v)` — 경험치 얻기, 레벨 업 [훅: sound_link]
+- `recalc()` — 레벨·계통으로 능력치 다시 계산(속도·체력·물기) [훅: easy_mode]
 - `lcost(k)` — 계통 다음 단계 비용
 - `lmax()` — 구역별 탈피 한계(1구역 3번)
 - `lavail(k)` — 계통별 쓸 수 있는 재료
@@ -325,7 +354,7 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `moltTap(x, y)` — 탈피 창 터치 처리
 - `moltClose()` — 탈피 창 닫기
 - `moltAskX()` — 탈피 확인 창 닫기
-- `moltDone(ok)` — 탈피 확정: 재료 쓰고 계통 단계 올림(ok = 확인 창에서 이미 확인함) [훅: 01_v142, 05_v147]
+- `moltDone(ok)` — 탈피 확정: 재료 쓰고 계통 단계 올림(ok = 확인 창에서 이미 확인함) [훅: sound_link, pad_buzz]
 - `linPre()` — 공허 둔화: 이동 전 위치 기억
 - `linPost(dt)` — 공허 둔화: 이동량 절반으로 되돌림
 - `artImg(A, key, x, y, h, dep)` — v60: 그림 도우미 — 진화 나무 · 계통 기초 슬라이드 · 게임 설명에서 같이 씀
@@ -342,10 +371,10 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `moStart(k)` — v45: 물기·섭취 모션 = M3 용수철 꿈틀 (확정)
 - `moApply(dt)` — 플레이어 머리 움직임 보정(먹는 동안 먹이 쪽으로)
 
-### `src/scene/ui_title.js` — G 메서드 38개
+### `src/scene/ui_help.js` — G 메서드 12개
 
 - `bsOpen(st)` — v60: 계통 기초 슬라이드 2장 (처음 시작할 때 · 일시정지 → 게임 설명) — 넘기기 / 화살표 / 아래 단추
-- `bsClose()` — 시작 설명서 닫기(처음 본 뒤 vp_seen 저장은 훅) [훅: 02_v142]
+- `bsClose()` — 시작 설명서 닫기(처음 본 뒤 vp_seen 저장은 훅) [훅: shake_setting]
 - `bsGo(d)` — 설명서 쪽 넘기기
 - `bsTap(x, y)` — 설명서 터치 시작 위치 기억
 - `bsUp(P)` — 설명서 밀기(스와이프) 처리
@@ -356,6 +385,9 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `codeGo(b)` — 코드 플레이 시작(장면 다시 시작)
 - `codeRun(q)` — 코드 플레이: 계통·레벨 맞추고 보스 방으로
 - `helpClose()` — 도움말 창 닫기
+
+### `src/scene/ui_ending.js` — G 메서드 15개
+
 - `dimOpen(sub)` — 금이 번지고 → 세로로 찢어진 틈이 열리며 → 바깥의 빛·별이 쏟아지고 → 부서진 공허 조각이 빨려 든다
 - `fsBtn(x, y, dp)` — 전체 화면 버튼
 - `fsMsg(b)` — 전체 화면을 못 쓸 때 안내
@@ -371,6 +403,9 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `lqPill(q)` — 퀘스트 알약 글자
 - `lqDraw()` — 계통 퀘스트 창(HUD) 그리기
 - `bsNames()` — v121: 첫 설명 페이지 — 몬스터 그림에 이름표 (PC는 마우스를 올리면, 폰은 누르면)
+
+### `src/scene/ui_title.js` — G 메서드 11개
+
 - `ttlOpen()` — v143 제목 화면 · 설정 · 기록
 - `ttlClose()` — 제목 화면 닫기
 - `inMode()` — 마지막으로 쓴 입력 방식: 'kb' · 'touch' · 'pad' (boot.js·VPPAD가 window.__vpIn에 기록)
@@ -387,22 +422,22 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 
 - `hud()` — HUD 그리기(체력·에너지·재료·레벨)
 
-### `src/scene/dex.js` — G 메서드 1개
+### `src/scene/dex_screen.js` — G 메서드 1개
 
 - `dexOpen()` — 생태 도감(v153): 1구역 / 2구역 탭
 
 ### `src/scene/ending.js` — G 메서드 4개
 
-- `ending(sub, pt)` — 엔딩(최종 보스 처치 후 선택·연출) [훅: 01_v142, 03_v144]
+- `ending(sub, pt)` — 엔딩(최종 보스 처치 후 선택·연출) [훅: sound_link, hitstop_end]
 - `endRift(bx, A)` — 엔딩 선택: '밖으로' 단추 축 아래로 내려가는 픽셀 지그재그 틈 + 바닥의 낮은 계단식 번짐(ART-R09). 틈·번짐 묶음(컨테이너) 반환
 - `recEp()` — v38: 엔딩 B — 진화 기록 카드
-- `recCard(title, body)` — 진화 기록 카드(별명·탈피 순서·보스 기록·지난 기록) [훅: 06_v148]
+- `recCard(title, body)` — 진화 기록 카드(별명·탈피 순서·보스 기록·지난 기록) [훅: easy_mode]
 
-### `src/scene/eco.js` — G 메서드 33개
+### `src/scene/eco.js` — G 메서드 22개
 
 - `ecoRekEat0(m, q)` — 땅울음 먹기 기본 처리
 - `ecoDevour0(m, f)` — 낫그늘이 먹이를 먹음(배고픔 회복)
-- `flee(f, dt, p)` — v126 모션: 먹이 움직임(flee) — 작은 먹이(s)는 애벌레처럼 접었다 펴며 전진, 큰 먹이(l, 개구리)는 앉았다 웅크려 뜀 [훅: 08_v153]
+- `flee(f, dt, p)` — v126 모션: 먹이 움직임(flee) — 작은 먹이(s)는 애벌레처럼 접었다 펴며 전진, 큰 먹이(l, 개구리)는 앉았다 웅크려 뜀 [훅: flee_hook]
 - `ecoBg(a)` — 방 종류마다 바닥 위에 한 겹(깊이 0.3, 바위·연못 아래) — 둥지 이끼 · 번식지 알 · 광맥 결정 줄기 · 독 늪 진흙 · 소용돌이 물살 · 포식자 둥지 뼈와 발톱 자국 · 암흑 발광 균 · 산호 숲 모래와 산호 조각 · 감시탑 무너진 돌바닥
 - `ecoU(dt)` — 먹고 먹히는 관계는 ECO 표(위)에 있다. 화면 안: 몬스터 AI가 직접 사냥·분해 / 화면 밖(다른 방): 3초마다 ecoSimRoom이 같은 관계로 돌아간다.
 - `ecoNear(x, y, ts, r)` — 가까운 먹이(종류 지정) 찾기
@@ -420,8 +455,11 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `ecoBorn(x, y, t)` — 새 개체가 태어나는 연출
 - `ecoBase(a)` — 방의 처음 개체 수 기억
 - `ecoSimRoom(a, dt)` — 다른 방(화면 밖): 같은 먹이 관계를 3초마다 확률로 계산. 그 방에 들어가면 결과(줄어든 개구리, 배부른 낫그늘, 분해된 사체, 새 진드기)가 보인다
-- `ecoNote(p, q, x, y)` — 관찰 기록: 화면 안에서 처음 본 먹이 관계마다 한 번 알려 줌 (생태 관찰 n/N) [훅: 07_v149]
+- `ecoNote(p, q, x, y)` — 관찰 기록: 화면 안에서 처음 본 먹이 관계마다 한 번 알려 줌 (생태 관찰 n/N) [훅: eco_dex_hook]
 - `ecoRecap(a)` — 다시 들어온 방: 자리를 비운 사이 그 방에서 일어난 일(화면 밖 생태) 한 줄 요약
+
+### `src/scene/eco_trait.js` — G 메서드 11개
+
 - `v131U(dt)` — v131 생태 특성 (매 프레임)
 - `lmpHome(m)` — 칠성장어의 집 = 소용돌이 쪽 각도
 - `frogHome(f)` — 개구리: 먹을 진드기가 없으면 연못 쪽으로 돌아간다(멀리 있을 때)
@@ -434,7 +472,7 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `v136U(dt)` — 진드기 그림자·등짐(광물 조각) 줍기·떨어뜨리기
 - `v136Got(f, nm)` — 진드기가 조각을 주웠을 때 연출
 
-### `src/scene/floor.js` — G 메서드 30개
+### `src/scene/floor.js` — G 메서드 17개
 
 - `bushU(dt, inB)` — 포자 풀숲 잎 흔들림·숨음 표시
 - `tunnel(dt)` — 방 사이 이동(굴·균열·소용돌이) 연출
@@ -453,6 +491,9 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `vtxOut(x, y)` — 이웃 방 쪽 출구: 작은 소용돌이
 - `flowAt(x, y)` — 좌표의 물살 방향(소용돌이·끌어당김)
 - `swirl(dt)` — 매 프레임 (소용돌이 방에서만): 맥박 · 섬모 · 가끔 뜨는 눈 · 빛 알갱이 · 먹이 삼키기 · 칠성장어가 기어 나옴
+
+### `src/scene/floor_bg.js` — G 메서드 13개
+
 - `v117Bg()` — v117 배경: 방 한 장짜리 바닥 + 울퉁불퉁한 동굴 벽 (3안)
 - `v117Frame(a)` — 방 테두리(바위 틀) 그리기
 - `v118Amb(a)` — v118 구역별 분위기: 1구역 밝은 수정 동굴(빛줄기·먼지) / 2구역 공허가 스며듦(보라 티끌·짙은 어둠) / 3구역 공허
@@ -464,7 +505,7 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `flPlace(t)` — 떠오르는 글을 화면 안쪽 8px 안에 두고, 이미 떠 있는 글과 겹치면 위로 한 줄씩 비켜 놓음(최대 4번). 비킨 높이를 돌려줌
 - `flBusy(ms, x, y)` — 떠오르는 글(경험치·피해 수치 등)이 나오는 동안 첫 설명을 미루고, 가까이 떠 있던 설명은 지움
 - `v117Floor()` — 바닥 텍스처 만들기(구역·배경 종류별)
-- `v141U(dt)` — v141 동굴 분위기: 천장에서 물방울 [훅: 01_v142]
+- `v141U(dt)` — v141 동굴 분위기: 천장에서 물방울 [훅: sound_link]
 - `bushMk(a)` — v152: 포자 풀숲 — 네모 점선 대신 불규칙한 포자 테두리, 바깥 모서리 둥글게, 잎 실루엣 들쭉날쭉
 
 ### `src/scene/art_fx.js` — G 메서드 5개
@@ -507,7 +548,7 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 
 ### `src/scene/monsters/zone2.js` — G 메서드 19개
 
-- `eshot(x, y, a, o)` — 적 투사체 쏘기 [훅: 01_v142]
+- `eshot(x, y, a, o)` — 적 투사체 쏘기 [훅: sound_link]
 - `eprjU(dt, p)` — 적 투사체 이동·명중
 - `spnAI(m, dt, p)` — 가시 산호충: 산호 속(받는 피해 ×0.5)에서 노란 조준선 0.55초 → 가시 3연발 · 산호가 부서지면 2초 기절 후 노출
 - `spnLos(m, p, hid)` — 산호충 시야(숨은 곳 보정)
@@ -535,11 +576,11 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `mbLos(x1, y1, x2, y2)` — 보스용 시야 확인(촘촘하게)
 - `mqStart(k)` — ----- 퀘스트 -----
 - `mqRift(a)` — 특수 퀘스트 균열 표시
-- `mbEnter()` — ----- 중간 보스 방 ----- [훅: 01_v142]
+- `mbEnter()` — ----- 중간 보스 방 ----- [훅: sound_link]
 - `mbReturn()` — 중간 보스 방에서 원래 방으로 돌아가기
 - `mbBar(g, m)` — 중간 보스 체력바
 - `mbMul(m, bt)` — 중간 보스 피해 배율(갑주·공중 등)
-- `mbDie(m)` — 중간 보스 쓰러짐: 보상·귀환문 [훅: 01_v142]
+- `mbDie(m)` — 중간 보스 쓰러짐: 보상·귀환문 [훅: sound_link]
 - `mbWin()` — 중간 보스 승리 처리(기록·스킬)
 - `telAdd(o)` — ----- 예고 (원 · 선 · 부채꼴) -----
 - `telIn(q, x, y)` — 예고 영역 안인지(원·선)
@@ -568,7 +609,7 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `hcPairRain(m, A, B, en)` — 날아올라(rUp) → 위에서 잠깐 대기(rSky) → 나를 따라 찍히는 붉은 원(0.55초) 위로 내리꽂힘(fallW) → 0.5초 박혀 있다(land) → 다시 날아오름 … 흩어짐이 끝날 때까지. 두 턱은 엇갈려서.
 - `hcRainStrike(m, j, en)` — 허기의 왕관: 턱 비 한 번 내려찍기
 
-### `src/scene/bosses/gdk.js` — G 메서드 46개
+### `src/scene/bosses/gdk.js` — G 메서드 19개
 
 - `gdkShardFly(x0, y0, n)` — v86: 정동 집게왕 — 수정 기둥에서 무기물이 떨어져 나온다
 - `gdkTex()` — 2페이즈(체력 50%): 정동을 뜯어 굴린다 — 돌알이 벽·기둥에 튕기며 굴러다니고, 가끔 불러들여 던진다. 몸은 맨살(×1.05), 돌진 2연속
@@ -589,6 +630,9 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `gdkEggBreak(m, e)` — 정동 집게왕: 알 깨짐(보상)
 - `gdkKidKill(k)` — 정동 집게왕: 새끼 게 죽음
 - `gdkBite(m, fx, fy)` — 정동 집게왕 방 물기 판정
+
+### `src/scene/bosses/gdk_bub.js` — G 메서드 27개
+
 - `gdkBubTex()` — 거품: 55~80px/s로 흔들리며 천천히 다가옴 · 닿으면 톡 터지며 피해 7 + 잠깐 느려짐 · 수정 기둥·벽에 닿으면 터짐 · 물거나 구체로 터뜨릴 수 있음 · 8초 뒤 사라짐
 - `gdkBubble(m)` — 정동 집게왕: 거품 준비
 - `gdkBubFire(m)` — 정동 집게왕: 거품 발사
@@ -617,7 +661,7 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `gdkBiteFx(m, a, T)` — 정동 집게왕: 집게 물기 연출
 - `gdkBiteHit(m, a)` — 정동 집게왕: 집게 물기 명중
 
-### `src/scene/bosses/obs.js` — G 메서드 22개
+### `src/scene/bosses/obs.js` — G 메서드 9개
 
 - `obsNTex()` — 패턴: 나선 구체 · 촉수 잡기(이때 촉수를 물어 끊을 수 있음, 3개 다 끊으면 기절) · 껍데기 블랙홀(숨음, 끌어당김) · 눈빛 쓸기
 - `obsNOff(m)` — 앵무조개 눈·팔 위치
@@ -628,6 +672,9 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `obsRev(m)` — v88: 2페이즈 등장 — 눈이 틈 앞으로 돌아가며 세 번 깜빡이고, 감긴 채 사라지면 틈이 크게 열리며 나선 껍데기가 빠져나온다 (대사 없음)
 - `obsRevU(m, dt, p)` — 관찰자 → 앵무조개 변신 연출
 - `obsEyeTex()` — v89: 공허 눈 3단계 색을 누그러뜨림 — 붉은빛 대신 최대 주황빛 (obsE1 연한 살구빛 · obsE2 주황빛)
+
+### `src/scene/bosses/obs_gap.js` — G 메서드 13개
+
 - `obsAI(m, dt, p)` — 틈 너머의 관찰자
 - `obsBeam(m, a)` — 관찰자 광선 판정
 - `obsClose(m, q)` — 관찰자 가장자리 눈 감기
@@ -642,7 +689,7 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `obsLingerCut(m, t)` — 촉수 끊기
 - `obsNBite(m, fx, fy)` — 물기: 잡기 중 촉수 + 내려찍고 누워 있는 촉수
 
-### `src/scene/bosses/sw.js` — G 메서드 79개
+### `src/scene/bosses/sw.js` — G 메서드 35개
 
 - `swTex()` — 무리 = 유충 점(m.P) 수백 개가 목표 위치(q.tx,q.ty)로 흘러간다. 판정은 점이 아니라 예고 모양으로 한다.
 - `swTex0()` — 최종 보스 텍스처(여왕·유충) 만들기
@@ -653,7 +700,7 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `swPalmW(H, u, v)` — 손 좌표 → 화면 좌표
 - `swPalmDraw(g, H, col, al)` — 손바닥 그리기
 - `swToPalm(m, H, i0, n, oy)` — 손바닥 모양으로 점 목표 배치 (i0부터 n개)
-- `swStart()` — 최종 보스 「한 몸의 무리」 시작: 방 정리·입장 연출 [훅: 01_v142]
+- `swStart()` — 최종 보스 「한 몸의 무리」 시작: 방 정리·입장 연출 [훅: sound_link]
 - `swBar(g, m)` — 최종 보스 체력바
 - `swDraw(m)` — 무리(유충 점들) 그리기
 - `swMove(m, dt, k)` — 유충들을 목표 자리로
@@ -679,6 +726,9 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `sw_galaxy(m, dt, p, K)` — 패턴: 은하(별똥)
 - `sw_rain0(m, p, K)` — ---------- 1페이즈: 유충 비 + 혜성 ----------
 - `sw_rain(m, dt, p, K)` — 패턴: 유충 비
+
+### `src/scene/bosses/sw_palm.js` — G 메서드 15개
+
 - `sw_press0(m, p, K)` — ---------- 손바닥 ② 누르기 ----------
 - `swPressNew(m, p, K)` — 누르기 손 새로
 - `sw_press(m, dt, p, K)` — 패턴: 손바닥 누르기
@@ -694,6 +744,9 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `sw_orbit(m, dt, p, K)` — 패턴: 행성 궤도
 - `sw_tide0(m, p, K)` — ---------- 2페이즈 (체력 15% 이하): 밀물 + 잡아채는 손 ----------
 - `sw_tide(m, dt, p, K)` — 패턴: 밀물
+
+### `src/scene/bosses/sw_late.js` — G 메서드 17개
+
 - `swTrans(m)` — ---------- 변신: 여왕이 무리를 입는다 ----------
 - `swTransU(m, dt)` — 2페이즈로 넘어가는 연출
 - `swDie(m)` — ---------- 처치 ----------
@@ -711,6 +764,9 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `sw_gstar0(m, p, K)` — v39: G3 별똥 은하 + 은하 끝의 금빛 유도탄
 - `sw_gstar(m, dt, p, K)` — 패턴: 금빛 별 유도탄
 - `swMsU(m, dt, p)` — 금빛 유도탄 (패턴이 끝나도 수명 동안 쫓아온다)
+
+### `src/scene/bosses/sw_hand.js` — G 메서드 12개
+
 - `sw_hand0(m, p, K)` — ② 그 손이 손가락 끝으로 서서 나를 따라 걸어오며 찍는다 → 박혀 있는 손끝마디를 물면 터지고 느려진다 → 다섯 개를 다 터뜨리면 멈추고 무너진다
 - `swHandLanes(K)` — 손 쓸기 줄 위치
 - `sw_hand(m, dt, p, K)` — 패턴: 따라 걷는 손
@@ -730,19 +786,19 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 
 `VPS`
 
-### `src/hooks/01_v142.js`
+### `src/hooks/sound_link.js`
 
 [훅] G.prototype 메서드를 감싸거나(원래 함수를 부르고 앞뒤에 덧붙임) 새로 붙인다: bite, pprjU, slamF, orbShoot, kill, mbDie, hurt, dshFx, consume, feed, gulp, gainXp, moltDone, revive, fire, eshot, enter, mbEnter, swStart, end, ending, v141U
 
-### `src/hooks/02_v142.js`
+### `src/hooks/shake_setting.js`
 
 [훅] G.prototype 메서드를 감싸거나(원래 함수를 부르고 앞뒤에 덧붙임) 새로 붙인다: bsClose, create
 
-### `src/hooks/03_v144.js`
+### `src/hooks/hitstop_end.js`
 
 [훅] G.prototype 메서드를 감싸거나(원래 함수를 부르고 앞뒤에 덧붙임) 새로 붙인다: update, bite, hurt, end, ending, hstop
 
-### `src/hooks/04_v144.js`
+### `src/hooks/loading_fade.js`
 
 [훅] G.prototype 메서드를 감싸거나(원래 함수를 부르고 앞뒤에 덧붙임) 새로 붙인다: create
 
@@ -752,25 +808,25 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 
 `VPPAD`
 
-### `src/hooks/05_v147.js`
+### `src/hooks/pad_buzz.js`
 
 [훅] G.prototype 메서드를 감싸거나(원래 함수를 부르고 앞뒤에 덧붙임) 새로 붙인다: hurt, kill, moltDone, end
 
-### `src/hooks/06_v148.js`
+### `src/hooks/easy_mode.js`
 
 [훅] G.prototype 메서드를 감싸거나(원래 함수를 부르고 앞뒤에 덧붙임) 새로 붙인다: recalc, end, recCard
 
-### `src/sys/dex.js`
+### `src/sys/dex_store.js`
 
 생태 도감 VPDEX: 판이 끝나도 남는 기록(localStorage 'vp_dex')
 
 `VPDEX`
 
-### `src/hooks/07_v149.js`
+### `src/hooks/eco_dex_hook.js`
 
 [훅] G.prototype 메서드를 감싸거나(원래 함수를 부르고 앞뒤에 덧붙임) 새로 붙인다: ecoNote, kill, enter
 
-### `src/hooks/08_v153.js`
+### `src/hooks/flee_hook.js`
 
 [훅] G.prototype 메서드를 감싸거나(원래 함수를 부르고 앞뒤에 덧붙임) 새로 붙인다: flee
 

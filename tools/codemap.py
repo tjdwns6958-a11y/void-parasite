@@ -137,7 +137,7 @@ ECO = """
   먹이 키: `fl` 개구리 · `fs` 진드기 · `fc` 결정 · `fu` 균사 · `h` 사체. 몬스터 키는 위 표.
 - 화면 안: `ecoLive`(살아 있는 방의 사냥·번식) · `ecoRot`(사체가 썩음) · `ecoRemain`(죽은 개체가 사체로 남음) · `ecoNote`(관계를 처음 봤을 때 알림·도감 기록).
 - 화면 밖: `ecoSimRoom(a, dt)` — 플레이어가 없는 방을 숫자로만 굴림(개체 수·먹고 먹힘).
-- 판 끝: `ecoRecap`(이번 판에 본 관계 요약). 도감은 `VPDEX`(`src/sys/dex.js`, localStorage `vp_dex`) · 화면 `dexOpen`.
+- 판 끝: `ecoRecap`(이번 판에 본 관계 요약). 도감은 `VPDEX`(`src/sys/dex_store.js`, localStorage `vp_dex`) · 화면 `dexOpen`.
 
 ## 전역 · 저장
 
@@ -148,7 +148,7 @@ ECO = """
 | `LN` `LCS` `LK` `LCOST` `LMAX` `ND` | 계통(포식 p·갑각 c·공허 v) 이름·색·비용·노드 설명 | `src/core/config.js` |
 | `VPS` | 소리(WebAudio 합성 효과음·배경음·음량) | `src/sys/sound.js` |
 | `VPPAD` | 게임패드 → 키 입력 · 진동 | `src/sys/pad.js` |
-| `VPDEX` | 생태 도감 기록 | `src/sys/dex.js` |
+| `VPDEX` | 생태 도감 기록 | `src/sys/dex_store.js` |
 | `GAME` | Phaser.Game (`GAME.scene.scenes[0]`이 장면 G) | `src/core/main.js` |
 | `VP_VER` | 버전 문자열(`<title>`과 함께 build.py가 맞춤) | `src/boot.js` |
 | `vpErr(e, where)` | 오류 보고(화면 상자 + `vp_err`) | `src/boot.js` |
