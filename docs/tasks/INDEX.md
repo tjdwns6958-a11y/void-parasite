@@ -2,7 +2,6 @@
 
 | id | 우선 | 상태 | 맡는 역할 | 검토 역할 | 먼저 | 제목 |
 |---|---|---|---|---|---|---|
-| DEC-01 | P0 | needs-decision | developer | - | - | 공개 게임을 v152로 다시 배포할지 |
 | DEC-02 | P0 | needs-decision | developer | - | - | eco-reviewer 기준표에 2개 추가할지 |
 | DEC-03 | P0 | needs-decision | developer | - | - | 대표 그림(R16) 만드는 방식 |
 | ART-R16 | P1 | todo | implementer | eco-reviewer,ux-reviewer | DEC-03 | 제목 화면 대표 그림(키 아트) |
@@ -25,6 +24,7 @@
 | ART-R04 | P0 | done | implementer | ux-reviewer,eco-reviewer | - | 구역 소개 배너를 가운데 → 위쪽 띠로 |
 | ART-R05 | P0 | done | implementer | ux-reviewer | - | 최소 글자 12px · 대비 4.5:1 |
 | ART-R06 | P0 | done | implementer | ux-reviewer | - | 터치 영역 높이 40px 이상 · 안전 영역 |
+| DEC-01 | P0 | done | developer | - | - | 공개 게임을 v152로 다시 배포할지 |
 | PM-01 | P0 | done | pm | - | - | 문서 정리 1단계: CLAUDE.md 약 2.8KB · implementer 필수/참고 분리 · 낡은 내용·중복 정리 |
 | PM-02 | P0 | done | pm | - | - | 대화 마무리 규칙을 CLAUDE.md에(3줄) |
 | ART-R07 | P1 | done | implementer | ux-reviewer,eco-reviewer | ART-R02 | 게임 오버 화면 새로 |
