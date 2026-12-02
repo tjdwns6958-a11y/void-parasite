@@ -174,292 +174,65 @@
       this.dtx(m.x, m.y - 70, '등의 정동이 깨진다!', '#ff9ac0');
       this.cameras.main.shake(500, 0.004);
     }
+    const c = { now, D, P2, en, g, dx, dy, d, sx, sy };
     if (this.gdkClimbU(m, dt, p, D)) {
     } else
       switch (m.st) {
-        case 'idle':
-          {
-            const sp = P2 ? 70 : 46,
-              far = P2 ? 165 : 210,
-              near = P2 ? 105 : 125;
-            if (d > far) {
-              m.x += (dx / d) * sp * dt;
-              m.y += (dy / d) * sp * dt * 0.7;
-            } else if (d < near) {
-              m.x -= (dx / d) * 34 * dt;
-              m.y -= (dy / d) * 24 * dt;
-            }
-            m.x = Phaser.Math.Clamp(m.x, 110, 690);
-            m.y = Phaser.Math.Clamp(m.y, 96, 250);
-            if (m.cd <= 0) {
-              const r = Math.random();
-              if (d < 88 && r < 0.3 && !(m.snc > now)) {
-                m.snc = now + 2600;
-                this.gdkSnap(m, D);
-              } else {
-                const CY0 = P2 ? ['egg', 'bubble', 'climb', 'sweep'] : ['climb', 'egg', 'bubble'],
-                  CY = (m.cyN || 0) % 2 ? CY0.map(x => (x == 'climb' ? 'charge2' : x)) : CY0,
-                  step = (m.ci || 0) < CY.length ? CY[m.ci || 0] : 'charge';
-                if (step == 'charge') {
-                  const inLine = m.pt.some(q => {
-                    if (!q.on) return false;
-                    const ux = p.x - m.x,
-                      uy = p.y - m.y,
-                      L2 = ux * ux + uy * uy || 1,
-                      t = ((q.x - m.x) * ux + (q.y - m.y) * uy) / L2;
-                    return t > 0 && t < 1.3 && Math.hypot(q.x - m.x - ux * t, q.y - m.y - uy * t) < 40;
-                  });
-                  m.ci = 0;
-                  m.cyN = (m.cyN || 0) + 1;
-                  this.gdkCharge(m, en, 3);
-                } else {
-                  m.ci = (m.ci || 0) + 1;
-                  if (step == 'climb') this.gdkClimb(m);
-                  else if (step == 'charge2') this.gdkCharge(m, en, 3);
-                  else if (step == 'egg') this.gdkEgg(m);
-                  else if (step == 'bubble') this.gdkBubble(m);
-                  else if (step == 'sweep') this.gdkSweep(m, D, en);
-                  else if (step == 'throw' && m.ball && m.ball.st == 'roll') {
-                    m.st = 'call';
-                    m.tm = 2.5;
-                    m.ball.st = 'ret';
-                    this.dtx(m.x, m.y - 60, '돌알을 불러들인다', '#ffd0a0');
-                  } else if (d < 130) this.gdkSlam(m, D, en);
-                  else this.gdkWave(m, D, en);
-                }
-              }
-            }
-          }
-          break;
-        case 'bubW':
-          sy = Math.sin(now / 50) * 1;
-          if (Math.random() < 0.5) {
-            const b = this.add
-              .circle(m.x + (Math.random() - 0.5) * 36, m.y + 30, 1.5 + Math.random() * 2.5, 0xffffff, 0.8)
-              .setDepth(12);
-            this.tweens.add({
-              targets: b,
-              y: b.y - 8,
-              alpha: 0,
-              duration: 350,
-              onComplete: () => b.destroy()
-            });
-          }
-          if (m.tm <= 0) {
-            m.st = 'bub';
-            m.tm = 2.6;
-            m.bt = 0;
-          }
-          break;
-        case 'bub':
-          m.bt -= dt;
-          if (m.bt <= 0) {
-            m.bt = 0.42;
-            this.gdkBubFire(m);
-          }
-          if (m.tm <= 0) {
-            m.st = 'idle';
-            m.cd = 0.8 * en;
-          }
-          break;
-        case 'egg':
-          sy = Math.sin(now / 60) * 1.5;
-          if (!m.lay && m.tm <= 0.5) {
-            m.lay = 1;
-            this.gdkLay(m);
-          }
-          if (m.tm <= 0) {
-            m.st = 'idle';
-            m.cd = 0.7 * en;
-          }
-          break;
-        case 'chW':
-          sx = (Math.random() - 0.5) * 3;
-          if (m.tm <= 0) {
-            m.st = 'ch';
-            m.cl = 560;
-            m.hp0 = 0;
-          }
-          break;
-        case 'ch':
-          {
-            const v = (P2 ? 660 : 600) * dt;
-            m.x += m.cdx * v;
-            m.y += m.cdy * v;
-            m.cl -= v;
-            if (!(m.chH > now) && Math.hypot(p.x - m.x, p.y - m.y) < 62) {
-              m.chH = now + 800;
-              this.hurt(D(P2 ? 27 : 24), '정동 집게왕의 돌진', m);
-              if (!m.on) return;
-              if (m.st != 'ch') break;
-              const sd = Math.sign(m.cdx * dy - m.cdy * dx) || 1;
-              this.gdkKb((m.cdx - m.cdy * sd * 0.8) * 320, (m.cdy + m.cdx * sd * 0.8) * 320, 0.22);
-            }
-            for (const q of m.pt) if (q.on && Math.hypot(q.x - m.x, q.y - m.y) < 70) this.gdkSmash(m, q);
-            if (m.x < 100 || m.x > 700 || m.y < 92 || m.y > 262) {
-              m.x = Phaser.Math.Clamp(m.x, 100, 700);
-              m.y = Phaser.Math.Clamp(m.y, 92, 262);
-              m.st = 'stag';
-              m.tm = 0.55;
-              this.cameras.main.shake(120, 0.0025);
-              this.gdkDust(m.x, m.y + 30, 6);
-              break;
-            }
-            if (m.cl <= 0) {
-              if (m.rep > 0) {
-                m.rep--;
-                this.gdkCharge(m, en, 0, 0.45);
-              } else {
-                m.st = 'idle';
-                m.cd = 0.8 * en;
-              }
-            }
-          }
-          break;
-        case 'stag':
-          sx = (Math.random() - 0.5) * 2;
-          if (m.tm <= 0) {
-            if (m.rep > 0) {
-              m.rep--;
-              this.gdkCharge(m, en, 0, 0.45);
-            } else {
-              m.st = 'idle';
-              m.cd = 0.7 * en;
-            }
-          }
-          break;
-        case 'stun':
-          {
-            sx = Math.sin(now / 40) * 1.5;
-            const k = m.tm;
-            for (let i = 0; i < 4; i++) {
-              const a = now / 260 + i * 1.571;
-              g.fillStyle(0xffe066, 0.9).fillCircle(m.x + Math.cos(a) * 34, m.y - 56 + Math.sin(a) * 8, 2.6);
-            }
-            g.lineStyle(2, 0xffe066, 0.5 + 0.4 * Math.sin(now / 90)).strokeEllipse(m.x, m.y, 140, 98);
-            if (m.tm <= 0) {
-              m.st = 'idle';
-              m.cd = 0.5;
-            }
-          }
-          break;
-        case 'slW':
-          sy = -Math.min(3, (1 - m.tm) * 4);
-          if (m.tm <= 0) {
-            m.st = 'sl';
-            m.tm = 0.5;
-            this.cameras.main.shake(180, 0.008);
-            this.gdkDust(m.slx, m.sly, 10);
-            for (let i = 1; i <= 5; i++) {
-              const x = m.slx + m.sdx * i * 38,
-                y = m.sly + m.sdy * i * 30;
-              if (x < 60 || x > 740 || y < 60 || y > 305) break;
-              this.telAdd({
-                k: 'c',
-                x,
-                y,
-                r: 20,
-                sy: 0.8,
-                t: 0.2 + i * 0.08,
-                dmg: D(14),
-                src: '수정 가시',
-                m
-              });
-            }
-          }
-          break;
-        case 'sl':
-          if (m.tm <= 0) {
-            m.st = 'idle';
-            m.cd = 0.9 * en;
-          }
-          break;
-        case 'plW':
-          sy = -Math.min(3, (0.55 - m.tm) * 6);
-          if (m.tm <= 0) {
-            this.gdkPlantGo(m, D);
-            m.st = 'idle';
-            m.cd = 0.5;
-          }
-          break;
-        case 'rain':
-          sy = Math.sin(now / 50) * 1.2;
-          if (m.tm <= 0) {
-            m.st = 'idle';
-            m.cd = 0.8 * en;
-          }
-          break;
-        case 'snap':
-          if (m.tm <= 0) {
-            m.st = 'idle';
-            m.cd = 0.55 * en;
-          }
-          break;
-        case 'swW':
-          sy = -Math.min(4, (0.85 - m.tm) * 6);
-          if (m.tm <= 0) {
-            m.st = 'swp';
-            m.tm = 0.35;
-          }
-          break;
-        case 'swp':
-          if (m.tm <= 0) {
-            m.st = 'idle';
-            m.cd = 0.9 * en;
-          }
-          break;
-        case 'rip':
-          sx = (Math.random() - 0.5) * 4;
-          if (m.tm <= 0) {
-            m.ph = 2;
-            this.gdkGeoBreak(m);
-            for (let i = 0; i < 2; i++) this.gdkShard(m.x + (i ? 50 : -50), m.y + 40);
-            m.st = 'idle';
-            m.cd = 1.2;
-            m.thc = now + 6000;
-          }
-          break;
-        case 'call':
-          if (m.ball && m.ball.st == 'held') {
-            m.st = 'thW';
-            m.tm = 0.7 * en;
-            const a = Math.atan2(p.y - m.y, p.x - m.x);
-            m.tdx = Math.cos(a);
-            m.tdy = Math.sin(a);
-            this.telAdd({
-              k: 'l',
-              x: m.x,
-              y: m.y - 24,
-              x2: m.x + m.tdx * 620,
-              y2: m.y - 24 + m.tdy * 620,
-              w: 56,
-              t: m.tm,
-              src: '',
-              fx: 0,
-              m,
-              ch: 1
-            });
-          } else if (m.tm <= 0) {
-            if (m.ball) m.ball.st = 'roll';
-            m.st = 'idle';
-            m.cd = 0.6;
-          }
-          break;
-        case 'thW':
-          if (m.tm <= 0 && m.ball) {
-            const b = m.ball;
-            b.st = 'roll';
-            b.vx = m.tdx;
-            b.vy = m.tdy;
-            b.spd = 540;
-            b.x = m.x + m.tdx * 40;
-            b.y = m.y - 20 + m.tdy * 30;
-            m.st = 'idle';
-            m.cd = 0.9 * en;
-            this.cameras.main.shake(100, 0.0025);
-          }
-          break;
-      }
+      case 'idle':
+        if (this.gdkAI_idle(m, dt, p, c)) return;
+        break;
+      case 'bubW':
+        if (this.gdkAI_bubW(m, dt, p, c)) return;
+        break;
+      case 'bub':
+        if (this.gdkAI_bub(m, dt, p, c)) return;
+        break;
+      case 'egg':
+        if (this.gdkAI_egg(m, dt, p, c)) return;
+        break;
+      case 'chW':
+        if (this.gdkAI_chW(m, dt, p, c)) return;
+        break;
+      case 'ch':
+        if (this.gdkAI_ch(m, dt, p, c)) return;
+        break;
+      case 'stag':
+        if (this.gdkAI_stag(m, dt, p, c)) return;
+        break;
+      case 'stun':
+        if (this.gdkAI_stun(m, dt, p, c)) return;
+        break;
+      case 'slW':
+        if (this.gdkAI_slW(m, dt, p, c)) return;
+        break;
+      case 'sl':
+        if (this.gdkAI_sl(m, dt, p, c)) return;
+        break;
+      case 'plW':
+        if (this.gdkAI_plW(m, dt, p, c)) return;
+        break;
+      case 'rain':
+        if (this.gdkAI_rain(m, dt, p, c)) return;
+        break;
+      case 'snap':
+        if (this.gdkAI_snap(m, dt, p, c)) return;
+        break;
+      case 'swW':
+        if (this.gdkAI_swW(m, dt, p, c)) return;
+        break;
+      case 'swp':
+        if (this.gdkAI_swp(m, dt, p, c)) return;
+        break;
+      case 'rip':
+        if (this.gdkAI_rip(m, dt, p, c)) return;
+        break;
+      case 'call':
+        if (this.gdkAI_call(m, dt, p, c)) return;
+        break;
+      case 'thW':
+        if (this.gdkAI_thW(m, dt, p, c)) return;
+        break;
+    }
     this.gdkBudU(m, dt, D);
     if (!m.on) return;
     // 굴러다니는 정동
@@ -573,10 +346,326 @@
       } else if (mv < 0.2) scy *= 1 + 0.018 * Math.sin(now / 320);
       S.setScale(scx, scy).setRotation(rot);
     }
-    S.setPosition(m.x + sx, m.y + sy + Math.sin(now / 420) * 1.2);
+    S.setPosition(m.x + c.sx, m.y + c.sy + Math.sin(now / 420) * 1.2);
     if (m.st != 'stun') S.clearTint();
     else S.setTint(now % 300 < 150 ? 0xfff0c0 : 0xffffff);
     this.gdkClimbFx(m, S, g, now);
+  }
+  // 정동 집게왕 AI — 'idle' 상태(gdkAI에서 나눔)
+  gdkAI_idle(m, dt, p, c) {
+    const { now, D, P2, en, dx, dy, d } = c;
+{
+          const sp = P2 ? 70 : 46,
+            far = P2 ? 165 : 210,
+            near = P2 ? 105 : 125;
+          if (d > far) {
+            m.x += (dx / d) * sp * dt;
+            m.y += (dy / d) * sp * dt * 0.7;
+          } else if (d < near) {
+            m.x -= (dx / d) * 34 * dt;
+            m.y -= (dy / d) * 24 * dt;
+          }
+          m.x = Phaser.Math.Clamp(m.x, 110, 690);
+          m.y = Phaser.Math.Clamp(m.y, 96, 250);
+          if (m.cd <= 0) {
+            const r = Math.random();
+            if (d < 88 && r < 0.3 && !(m.snc > now)) {
+              m.snc = now + 2600;
+              this.gdkSnap(m, D);
+            } else {
+              const CY0 = P2 ? ['egg', 'bubble', 'climb', 'sweep'] : ['climb', 'egg', 'bubble'],
+                CY = (m.cyN || 0) % 2 ? CY0.map(x => (x == 'climb' ? 'charge2' : x)) : CY0,
+                step = (m.ci || 0) < CY.length ? CY[m.ci || 0] : 'charge';
+              if (step == 'charge') {
+                const inLine = m.pt.some(q => {
+                  if (!q.on) return false;
+                  const ux = p.x - m.x,
+                    uy = p.y - m.y,
+                    L2 = ux * ux + uy * uy || 1,
+                    t = ((q.x - m.x) * ux + (q.y - m.y) * uy) / L2;
+                  return t > 0 && t < 1.3 && Math.hypot(q.x - m.x - ux * t, q.y - m.y - uy * t) < 40;
+                });
+                m.ci = 0;
+                m.cyN = (m.cyN || 0) + 1;
+                this.gdkCharge(m, en, 3);
+              } else {
+                m.ci = (m.ci || 0) + 1;
+                if (step == 'climb') this.gdkClimb(m);
+                else if (step == 'charge2') this.gdkCharge(m, en, 3);
+                else if (step == 'egg') this.gdkEgg(m);
+                else if (step == 'bubble') this.gdkBubble(m);
+                else if (step == 'sweep') this.gdkSweep(m, D, en);
+                else if (step == 'throw' && m.ball && m.ball.st == 'roll') {
+                  m.st = 'call';
+                  m.tm = 2.5;
+                  m.ball.st = 'ret';
+                  this.dtx(m.x, m.y - 60, '돌알을 불러들인다', '#ffd0a0');
+                } else if (d < 130) this.gdkSlam(m, D, en);
+                else this.gdkWave(m, D, en);
+              }
+            }
+          }
+        }
+  }
+  // 정동 집게왕 AI — 'bubW' 상태(gdkAI에서 나눔)
+  gdkAI_bubW(m, dt, p, c) {
+    const { now } = c;
+c.sy = Math.sin(now / 50) * 1;
+        if (Math.random() < 0.5) {
+          const b = this.add
+            .circle(m.x + (Math.random() - 0.5) * 36, m.y + 30, 1.5 + Math.random() * 2.5, 0xffffff, 0.8)
+            .setDepth(12);
+          this.tweens.add({
+            targets: b,
+            y: b.y - 8,
+            alpha: 0,
+            duration: 350,
+            onComplete: () => b.destroy()
+          });
+        }
+        if (m.tm <= 0) {
+          m.st = 'bub';
+          m.tm = 2.6;
+          m.bt = 0;
+        }
+  }
+  // 정동 집게왕 AI — 'bub' 상태(gdkAI에서 나눔)
+  gdkAI_bub(m, dt, p, c) {
+    const { en } = c;
+m.bt -= dt;
+        if (m.bt <= 0) {
+          m.bt = 0.42;
+          this.gdkBubFire(m);
+        }
+        if (m.tm <= 0) {
+          m.st = 'idle';
+          m.cd = 0.8 * en;
+        }
+  }
+  // 정동 집게왕 AI — 'egg' 상태(gdkAI에서 나눔)
+  gdkAI_egg(m, dt, p, c) {
+    const { now, en } = c;
+c.sy = Math.sin(now / 60) * 1.5;
+        if (!m.lay && m.tm <= 0.5) {
+          m.lay = 1;
+          this.gdkLay(m);
+        }
+        if (m.tm <= 0) {
+          m.st = 'idle';
+          m.cd = 0.7 * en;
+        }
+  }
+  // 정동 집게왕 AI — 'chW' 상태(gdkAI에서 나눔)
+  gdkAI_chW(m, dt, p, c) {
+c.sx = (Math.random() - 0.5) * 3;
+        if (m.tm <= 0) {
+          m.st = 'ch';
+          m.cl = 560;
+          m.hp0 = 0;
+        }
+  }
+  // 정동 집게왕 AI — 'ch' 상태(gdkAI에서 나눔)
+  gdkAI_ch(m, dt, p, c) {
+    const { now, D, P2, en, dx, dy } = c;
+{
+          const v = (P2 ? 660 : 600) * dt;
+          m.x += m.cdx * v;
+          m.y += m.cdy * v;
+          m.cl -= v;
+          if (!(m.chH > now) && Math.hypot(p.x - m.x, p.y - m.y) < 62) {
+            m.chH = now + 800;
+            this.hurt(D(P2 ? 27 : 24), '정동 집게왕의 돌진', m);
+            if (!m.on) return 1;
+            if (m.st != 'ch') return;
+            const sd = Math.sign(m.cdx * dy - m.cdy * dx) || 1;
+            this.gdkKb((m.cdx - m.cdy * sd * 0.8) * 320, (m.cdy + m.cdx * sd * 0.8) * 320, 0.22);
+          }
+          for (const q of m.pt) if (q.on && Math.hypot(q.x - m.x, q.y - m.y) < 70) this.gdkSmash(m, q);
+          if (m.x < 100 || m.x > 700 || m.y < 92 || m.y > 262) {
+            m.x = Phaser.Math.Clamp(m.x, 100, 700);
+            m.y = Phaser.Math.Clamp(m.y, 92, 262);
+            m.st = 'stag';
+            m.tm = 0.55;
+            this.cameras.main.shake(120, 0.0025);
+            this.gdkDust(m.x, m.y + 30, 6);
+            return;
+          }
+          if (m.cl <= 0) {
+            if (m.rep > 0) {
+              m.rep--;
+              this.gdkCharge(m, en, 0, 0.45);
+            } else {
+              m.st = 'idle';
+              m.cd = 0.8 * en;
+            }
+          }
+        }
+  }
+  // 정동 집게왕 AI — 'stag' 상태(gdkAI에서 나눔)
+  gdkAI_stag(m, dt, p, c) {
+    const { en } = c;
+c.sx = (Math.random() - 0.5) * 2;
+        if (m.tm <= 0) {
+          if (m.rep > 0) {
+            m.rep--;
+            this.gdkCharge(m, en, 0, 0.45);
+          } else {
+            m.st = 'idle';
+            m.cd = 0.7 * en;
+          }
+        }
+  }
+  // 정동 집게왕 AI — 'stun' 상태(gdkAI에서 나눔)
+  gdkAI_stun(m, dt, p, c) {
+    const { now, g } = c;
+{
+          c.sx = Math.sin(now / 40) * 1.5;
+          const k = m.tm;
+          for (let i = 0; i < 4; i++) {
+            const a = now / 260 + i * 1.571;
+            g.fillStyle(0xffe066, 0.9).fillCircle(m.x + Math.cos(a) * 34, m.y - 56 + Math.sin(a) * 8, 2.6);
+          }
+          g.lineStyle(2, 0xffe066, 0.5 + 0.4 * Math.sin(now / 90)).strokeEllipse(m.x, m.y, 140, 98);
+          if (m.tm <= 0) {
+            m.st = 'idle';
+            m.cd = 0.5;
+          }
+        }
+  }
+  // 정동 집게왕 AI — 'slW' 상태(gdkAI에서 나눔)
+  gdkAI_slW(m, dt, p, c) {
+    const { D } = c;
+c.sy = -Math.min(3, (1 - m.tm) * 4);
+        if (m.tm <= 0) {
+          m.st = 'sl';
+          m.tm = 0.5;
+          this.cameras.main.shake(180, 0.008);
+          this.gdkDust(m.slx, m.sly, 10);
+          for (let i = 1; i <= 5; i++) {
+            const x = m.slx + m.sdx * i * 38,
+              y = m.sly + m.sdy * i * 30;
+            if (x < 60 || x > 740 || y < 60 || y > 305) break;
+            this.telAdd({
+              k: 'c',
+              x,
+              y,
+              r: 20,
+              sy: 0.8,
+              t: 0.2 + i * 0.08,
+              dmg: D(14),
+              src: '수정 가시',
+              m
+            });
+          }
+        }
+  }
+  // 정동 집게왕 AI — 'sl' 상태(gdkAI에서 나눔)
+  gdkAI_sl(m, dt, p, c) {
+    const { en } = c;
+if (m.tm <= 0) {
+          m.st = 'idle';
+          m.cd = 0.9 * en;
+        }
+  }
+  // 정동 집게왕 AI — 'plW' 상태(gdkAI에서 나눔)
+  gdkAI_plW(m, dt, p, c) {
+    const { D } = c;
+c.sy = -Math.min(3, (0.55 - m.tm) * 6);
+        if (m.tm <= 0) {
+          this.gdkPlantGo(m, D);
+          m.st = 'idle';
+          m.cd = 0.5;
+        }
+  }
+  // 정동 집게왕 AI — 'rain' 상태(gdkAI에서 나눔)
+  gdkAI_rain(m, dt, p, c) {
+    const { now, en } = c;
+c.sy = Math.sin(now / 50) * 1.2;
+        if (m.tm <= 0) {
+          m.st = 'idle';
+          m.cd = 0.8 * en;
+        }
+  }
+  // 정동 집게왕 AI — 'snap' 상태(gdkAI에서 나눔)
+  gdkAI_snap(m, dt, p, c) {
+    const { en } = c;
+if (m.tm <= 0) {
+          m.st = 'idle';
+          m.cd = 0.55 * en;
+        }
+  }
+  // 정동 집게왕 AI — 'swW' 상태(gdkAI에서 나눔)
+  gdkAI_swW(m, dt, p, c) {
+c.sy = -Math.min(4, (0.85 - m.tm) * 6);
+        if (m.tm <= 0) {
+          m.st = 'swp';
+          m.tm = 0.35;
+        }
+  }
+  // 정동 집게왕 AI — 'swp' 상태(gdkAI에서 나눔)
+  gdkAI_swp(m, dt, p, c) {
+    const { en } = c;
+if (m.tm <= 0) {
+          m.st = 'idle';
+          m.cd = 0.9 * en;
+        }
+  }
+  // 정동 집게왕 AI — 'rip' 상태(gdkAI에서 나눔)
+  gdkAI_rip(m, dt, p, c) {
+    const { now } = c;
+c.sx = (Math.random() - 0.5) * 4;
+        if (m.tm <= 0) {
+          m.ph = 2;
+          this.gdkGeoBreak(m);
+          for (let i = 0; i < 2; i++) this.gdkShard(m.x + (i ? 50 : -50), m.y + 40);
+          m.st = 'idle';
+          m.cd = 1.2;
+          m.thc = now + 6000;
+        }
+  }
+  // 정동 집게왕 AI — 'call' 상태(gdkAI에서 나눔)
+  gdkAI_call(m, dt, p, c) {
+    const { en } = c;
+if (m.ball && m.ball.st == 'held') {
+          m.st = 'thW';
+          m.tm = 0.7 * en;
+          const a = Math.atan2(p.y - m.y, p.x - m.x);
+          m.tdx = Math.cos(a);
+          m.tdy = Math.sin(a);
+          this.telAdd({
+            k: 'l',
+            x: m.x,
+            y: m.y - 24,
+            x2: m.x + m.tdx * 620,
+            y2: m.y - 24 + m.tdy * 620,
+            w: 56,
+            t: m.tm,
+            src: '',
+            fx: 0,
+            m,
+            ch: 1
+          });
+        } else if (m.tm <= 0) {
+          if (m.ball) m.ball.st = 'roll';
+          m.st = 'idle';
+          m.cd = 0.6;
+        }
+  }
+  // 정동 집게왕 AI — 'thW' 상태(gdkAI에서 나눔)
+  gdkAI_thW(m, dt, p, c) {
+    const { en } = c;
+if (m.tm <= 0 && m.ball) {
+          const b = m.ball;
+          b.st = 'roll';
+          b.vx = m.tdx;
+          b.vy = m.tdy;
+          b.spd = 540;
+          b.x = m.x + m.tdx * 40;
+          b.y = m.y - 20 + m.tdy * 30;
+          m.st = 'idle';
+          m.cd = 0.9 * en;
+          this.cameras.main.shake(100, 0.0025);
+        }
   }
   // 정동 집게왕: 돌진
   gdkCharge(m, en, rep, t) {

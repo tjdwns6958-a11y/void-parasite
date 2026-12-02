@@ -19,10 +19,10 @@
 - `src/gfx/zone2.js` — 2구역 텍스처
 - `src/level/shapes.js` — 웅덩이·바위 모양 도우미(inL · pbox · poolTex · rockTex)
 - `src/level/gen.js` — 구역 생성(4x4 방 격자)
-- `src/scene/core.js` — G 메서드 12개: constructor create enter zone threat los …
+- `src/scene/core.js` — G 메서드 23개: constructor create create_reset create_fields create_keys create_stats …
 - `src/scene/core_zone.js` — G 메서드 6개: nextZone mkSpr hudVis cineStart cineU revive
 - `src/scene/core_save.js` — G 메서드 9개: saveG clearSave loadSave resumeAsk rsClose resume …
-- `src/scene/core_upd.js` — G 메서드 5개: update upd vShk fTex skin
+- `src/scene/core_upd.js` — G 메서드 14개: update upd upd_pre upd_input upd_move upd_world …
 - `src/scene/player.js` — G 메서드 27개: v136Consume0 tox worm hurt kill bite …
 - `src/scene/player_skill.js` — G 메서드 20개: atkU dshU dshFx dshBtn cryAtk slamF …
 - `src/scene/player_jaw.js` — G 메서드 15개: pjBlade pjPix pjU dvUse dvU cdU …
@@ -30,7 +30,7 @@
 - `src/scene/ui_help.js` — G 메서드 12개: bsOpen bsClose bsGo bsTap bsUp bsDraw …
 - `src/scene/ui_ending.js` — G 메서드 15개: dimOpen fsBtn fsMsg lqInfo lqCol lqIcon …
 - `src/scene/ui_title.js` — G 메서드 11개: ttlOpen ttlClose inMode tapPad askBox setOpen …
-- `src/scene/hud.js` — G 메서드 1개: hud
+- `src/scene/hud.js` — G 메서드 7개: hud hud_bars hud_joy hud_molt hud_map hud_foes …
 - `src/scene/dex_screen.js` — G 메서드 1개: dexOpen
 - `src/scene/ending.js` — G 메서드 4개: ending endRift recEp recCard
 - `src/scene/eco.js` — G 메서드 22개: ecoRekEat0 ecoDevour0 flee ecoBg ecoU ecoNear …
@@ -39,17 +39,17 @@
 - `src/scene/floor_bg.js` — G 메서드 13개: v117Bg v117Frame v118Amb v134Room v134U v139U …
 - `src/scene/art_fx.js` — G 메서드 5개: artExit artExitProg artCorKey artPillarKey artSwRoom
 - `src/scene/monsters/common.js` — G 메서드 1개: foe
-- `src/scene/monsters/kha.js` — G 메서드 4개: khaWalk khaSpot khaHide khaAI2
+- `src/scene/monsters/kha.js` — G 메서드 17개: khaWalk khaSpot khaHide khaAI2 khaAI2_hide khaAI2_idle …
 - `src/scene/monsters/rek.js` — G 메서드 3개: rekAI rkClod rkTrail
 - `src/scene/monsters/gna.js` — G 메서드 1개: gnaAI
 - `src/scene/monsters/lmp.js` — G 메서드 2개: lmpAI lmpBite
 - `src/scene/monsters/vdl.js` — G 메서드 1개: vdlAI
 - `src/scene/monsters/zone2.js` — G 메서드 19개: eshot eprjU spnAI spnLos lspAI qnAI …
 - `src/scene/bosses/mid_common.js` — G 메서드 21개: bossStart emoTex mbBushNear mbLos mqStart mqRift …
-- `src/scene/bosses/hcr.js` — G 메서드 14개: hcrAI hcClamp hcLunge hcPair hcCross hcTeeth …
-- `src/scene/bosses/gdk.js` — G 메서드 19개: gdkShardFly gdkTex gdkKb gdkAI gdkCharge gdkSlam …
+- `src/scene/bosses/hcr.js` — G 메서드 22개: hcrAI hcrAI_crown hcrAI_jrain hcrAI_spinW hcrAI_spin hcrAI_scatter …
+- `src/scene/bosses/gdk.js` — G 메서드 37개: gdkShardFly gdkTex gdkKb gdkAI gdkAI_idle gdkAI_bubW …
 - `src/scene/bosses/gdk_bub.js` — G 메서드 27개: gdkBubTex gdkBubble gdkBubFire gdkBubPop gdkBubU gdkBubBite …
-- `src/scene/bosses/obs.js` — G 메서드 9개: obsNTex obsNOff obsN2 obsNBeam vdOrbTex obsEyeSet …
+- `src/scene/bosses/obs.js` — G 메서드 19개: obsNTex obsNOff obsN2 obsN2_idle obsN2_spW obsN2_spiral …
 - `src/scene/bosses/obs_gap.js` — G 메서드 13개: obsAI obsBeam obsClose obsTent obsWhip obsWhipW …
 - `src/scene/bosses/sw.js` — G 메서드 35개: swTex swTex0 swCaps swInPalm swPalmPts swHitPalm …
 - `src/scene/bosses/sw_palm.js` — G 메서드 15개: sw_press0 swPressNew sw_press sw_grab0 swGrabNew sw_grab …
@@ -98,7 +98,7 @@
 
 | 키 `m.k` | 이름 | AI 메서드 | 상태값 `m.st` (AI 안에서 쓰는 것) |
 |---|---|---|---|
-| `(없음)` | 낫그늘 | `khaAI2` (`src/scene/monsters/kha.js`) | ambush chase claw claw0 flee hide hunt idle rec sting threat |
+| `(없음)` | 낫그늘 | `khaAI2` (`src/scene/monsters/kha.js`) | ambush chase hide sting threat |
 | `rek` | 땅울음 | `rekAI` (`src/scene/monsters/rek.js`) | dig under up warn |
 | `gna` | 제르사이 유생 | `gnaAI` (`src/scene/monsters/gna.js`) | curl eat hide idle |
 | `lmp` | 공허 칠성장어 | `lmpAI` (`src/scene/monsters/lmp.js`) | dart flee prey swim |
@@ -107,8 +107,8 @@
 | `lsp` | 빛 포자(2구역) | `lspAI` (`src/scene/monsters/zone2.js`) | — |
 | `qn` | 산호 여왕(2구역) | `qnAI` (`src/scene/monsters/zone2.js`) | bite cast fight idle qeat |
 | `wd` | 감시자(2구역) | `wdAI` (`src/scene/monsters/zone2.js`) | charge cool fire idle pchg phunt tail track |
-| `hcr` | 중간 보스 · 허기의 왕관(포식) | `hcrAI` (`src/scene/bosses/hcr.js`) | aim clamp crown fallW go hold inhale inhaleW intro jrain land lunge rSky rUp rest ring scatter sky spin spinW up |
-| `gdk` | 중간 보스 · 정동 집게왕(갑각) | `gdkAI` (`src/scene/bosses/gdk.js`) | bub call ch chW held idle intro plW ret rip roll sl slW stag stun swW swp thW |
+| `hcr` | 중간 보스 · 허기의 왕관(포식) | `hcrAI` (`src/scene/bosses/hcr.js`) | aim clamp fallW go hold inhale inhaleW intro jrain land lunge rSky rUp rest ring scatter sky spin up |
+| `gdk` | 중간 보스 · 정동 집게왕(갑각) | `gdkAI` (`src/scene/bosses/gdk.js`) | call ch chW held idle intro plW ret rip roll sl slW stun swW thW |
 | `obs` | 중간 보스 · 틈 너머의 관찰자 → 공허 앵무조개(공허) | `obsAI` (`src/scene/bosses/obs_gap.js`) | back intro pulled sweep sweepW watch |
 | `sw` | 최종 보스 · 한 몸의 무리 | `swAI` (`src/scene/bosses/sw.js`) | dead expose idle intro sk trans |
 
@@ -218,11 +218,22 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 
 `gen`
 
-### `src/scene/core.js` — G 메서드 12개
+### `src/scene/core.js` — G 메서드 23개
 
 - `constructor()` — 장면 키 'G'
 - `create()` — 장면 시작: 지난 판의 객체 정리, 구역 생성, 텍스처·입력·HUD 준비, 저장 이어하기 [훅: shake_setting, loading_fade]
+- `create_reset(cx)` — 씬 생성 — reset(create에서 나눔)
+- `create_fields(cx)` — 씬 생성 — fields(create에서 나눔)
+- `create_keys(cx)` — 씬 생성 — keys(create에서 나눔)
+- `create_stats(cx)` — 씬 생성 — stats(create에서 나눔)
+- `create_world(cx)` — 씬 생성 — world(create에서 나눔)
+- `create_ui(cx)` — 씬 생성 — ui(create에서 나눔)
+- `create_input(cx)` — 씬 생성 — input(create에서 나눔)
 - `enter(a)` — 방 들어가기: 현재 방 교체, 장애물·먹이·몬스터·장식 다시 그리기 [훅: sound_link, eco_dex_hook]
+- `enter_reset(a, cx)` — 방 입장 — reset(enter에서 나눔)
+- `enter_clear(a, cx)` — 방 입장 — clear(enter에서 나눔)
+- `enter_build(a, cx)` — 방 입장 — build(enter에서 나눔)
+- `enter_finish(a, cx)` — 방 입장 — finish(enter에서 나눔)
 - `zone(x, y)` — 좌표의 지형 종류(0 바닥 · 2 포자 풀숲 · 3 웅덩이)
 - `threat(x, y, r, self, nr)` — 반경 안에서 가장 가까운 위협(플레이어 또는 다른 몬스터)
 - `los(x1, y1, x2, y2)` — 두 점 사이 시야가 트였는지(풀숲·장애물에 가리면 false)
@@ -254,10 +265,19 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `glWatch()` — WebGL 문맥을 잃으면 안내 띄우고 되살아나면 다시 그림
 - `end(a, b, c, tip)` — 게임 오버 화면: 쓰러진 몸(채도 뺌·꼬리 꺾임)·균사·공허 입자, 기록 칸, '다음엔' 팁, 다시 시작 / 제목으로 [훅: sound_link, hitstop_end, pad_buzz, easy_mode]
 
-### `src/scene/core_upd.js` — G 메서드 5개
+### `src/scene/core_upd.js` — G 메서드 14개
 
 - `update(t, ms)` — Phaser 매 프레임 진입점: upd()를 오류 보호 안에서 부름 [훅: hitstop_end]
 - `upd(t, ms)` — 매 프레임 본체: 입력·이동·전투·몬스터·생태·HUD 갱신
+- `upd_pre(t, ms, ctx)` — 매 프레임 갱신 — pre(upd에서 나눔)
+- `upd_input(t, ms, ctx)` — 매 프레임 갱신 — input(upd에서 나눔)
+- `upd_move(t, ms, ctx)` — 매 프레임 갱신 — move(upd에서 나눔)
+- `upd_world(t, ms, ctx)` — 매 프레임 갱신 — world(upd에서 나눔)
+- `upd_room(t, ms, ctx)` — 매 프레임 갱신 — room(upd에서 나눔)
+- `upd_eat(t, ms, ctx)` — 매 프레임 갱신 — eat(upd에서 나눔)
+- `upd_systems(t, ms, ctx)` — 매 프레임 갱신 — systems(upd에서 나눔)
+- `upd_death(t, ms, ctx)` — 매 프레임 갱신 — death(upd에서 나눔)
+- `upd_finish(t, ms, ctx)` — 매 프레임 갱신 — finish(upd에서 나눔)
 - `vShk()` — 공허 보스전(틈 너머의 관찰자 · 공허 앵무조개): 화면 흔들림을 세기 35% · 길이 60%로
 - `fTex(f)` — 먹이 텍스처 키(모양 변형 중 하나를 골라 고정)
 - `skin(o, b)` — 몬스터 그림 변형 고르기(개체마다 고정)
@@ -418,9 +438,15 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `diffAsk(done)` — v151: 처음 한 번 난이도 고르기
 - `pz()` — 일시정지 켜기/끄기(창)
 
-### `src/scene/hud.js` — G 메서드 1개
+### `src/scene/hud.js` — G 메서드 7개
 
 - `hud()` — HUD 그리기(체력·에너지·재료·레벨)
+- `hud_bars(ctx)` — HUD 그리기 — bars(hud에서 나눔)
+- `hud_joy(ctx)` — HUD 그리기 — joy(hud에서 나눔)
+- `hud_molt(ctx)` — HUD 그리기 — molt(hud에서 나눔)
+- `hud_map(ctx)` — HUD 그리기 — map(hud에서 나눔)
+- `hud_foes(ctx)` — HUD 그리기 — foes(hud에서 나눔)
+- `hud_lin(ctx)` — HUD 그리기 — lin(hud에서 나눔)
 
 ### `src/scene/dex_screen.js` — G 메서드 1개
 
@@ -520,12 +546,25 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 
 - `foe(dt, p)` — 매 프레임 지금 방 몬스터마다 this[m.k+'AI'] 호출(낫그늘은 khaAI2), 겹침 밀어내기
 
-### `src/scene/monsters/kha.js` — G 메서드 4개
+### `src/scene/monsters/kha.js` — G 메서드 17개
 
 - `khaWalk(m, s, rot)` — 낫그늘: 실제로 움직인 거리만큼 걸음이 나아감 → 다리 그림 2장 번갈아 + 들썩 + 좌우로 조금 · 바닥 그림자
 - `khaSpot(m)` — 숨어서 진동 감지(천천히 몸을 돌림) → 매복 덮치기(집게로 잡음, 잠깐 느려짐) → 꼬리 독침 · 쫓기(다가가기↔멈춤) · 다치면 위협 자세 후 은신처로 물러나 회복
 - `khaHide(m, on)` — 낫그늘 숨기/드러내기(색·깊이)
 - `khaAI2(m, dt, p)` — 낫그늘 AI(v140 전갈식): 숨기·매복·집게·독침·먹이 사냥·쫓기·위협·후퇴 (상태 m.st)
+- `khaAI2_hide(m, dt, p, c)` — 낫그늘 AI — 'hide' 상태(khaAI2에서 나눔)
+- `khaAI2_idle(m, dt, p, c)` — 낫그늘 AI — 'idle' 상태(khaAI2에서 나눔)
+- `khaAI2_hunt(m, dt, p, c)` — 낫그늘 AI — 'hunt' 상태(khaAI2에서 나눔)
+- `khaAI2_eat(m, dt, p, c)` — 낫그늘 AI — 'eat' 상태(khaAI2에서 나눔)
+- `khaAI2_chase(m, dt, p, c)` — 낫그늘 AI — 'chase' 상태(khaAI2에서 나눔)
+- `khaAI2_claw0(m, dt, p, c)` — 낫그늘 AI — 'claw0' 상태(khaAI2에서 나눔)
+- `khaAI2_claw(m, dt, p, c)` — 낫그늘 AI — 'claw' 상태(khaAI2에서 나눔)
+- `khaAI2_ambush(m, dt, p, c)` — 낫그늘 AI — 'ambush' 상태(khaAI2에서 나눔)
+- `khaAI2_sting(m, dt, p, c)` — 낫그늘 AI — 'sting' 상태(khaAI2에서 나눔)
+- `khaAI2_rec(m, dt, p, c)` — 낫그늘 AI — 'rec' 상태(khaAI2에서 나눔)
+- `khaAI2_threat(m, dt, p, c)` — 낫그늘 AI — 'threat' 상태(khaAI2에서 나눔)
+- `khaAI2_flee(m, dt, p, c)` — 낫그늘 AI — 'flee' 상태(khaAI2에서 나눔)
+- `khaAI2_default(m, dt, p, c)` — 낫그늘 AI — 'default' 상태(khaAI2에서 나눔)
 
 ### `src/scene/monsters/rek.js` — G 메서드 3개
 
@@ -592,9 +631,17 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `mb30Tex()` — v30: 중간 보스 교체 (허기의 왕관 · 숨 쉬는 산호 환초 · 틈 너머의 관찰자)
 - `mbBite(fx, fy)` — 중간 보스 방에서 물기 판정
 
-### `src/scene/bosses/hcr.js` — G 메서드 14개
+### `src/scene/bosses/hcr.js` — G 메서드 22개
 
 - `hcrAI(m, dt, p)` — 허기의 왕관
+- `hcrAI_crown(m, dt, p, c)` — 허기의 왕관 AI — 'crown' 상태(hcrAI에서 나눔)
+- `hcrAI_jrain(m, dt, p, c)` — 허기의 왕관 AI — 'jrain' 상태(hcrAI에서 나눔)
+- `hcrAI_spinW(m, dt, p, c)` — 허기의 왕관 AI — 'spinW' 상태(hcrAI에서 나눔)
+- `hcrAI_spin(m, dt, p, c)` — 허기의 왕관 AI — 'spin' 상태(hcrAI에서 나눔)
+- `hcrAI_scatter(m, dt, p, c)` — 허기의 왕관 AI — 'scatter' 상태(hcrAI에서 나눔)
+- `hcrAI_clamp(m, dt, p, c)` — 허기의 왕관 AI — 'clamp' 상태(hcrAI에서 나눔)
+- `hcrAI_inhaleW(m, dt, p, c)` — 허기의 왕관 AI — 'inhaleW' 상태(hcrAI에서 나눔)
+- `hcrAI_inhale(m, dt, p, c)` — 허기의 왕관 AI — 'inhale' 상태(hcrAI에서 나눔)
 - `hcClamp(m, D, en)` — v76: 허기의 왕관 — 맞물림 더 어렵게 (예고 0.75초, 닫힘 속도 760, 체력 60% 아래면 두 쌍이 엇갈려 닫힘 0.3초 차)
 - `hcLunge(m, j, en)` — 난이도 단계 = 보스 df(레벨 배율) 1.5 / 2.1 기준 + 체력 50% 아래면 한 단계 더: 0 = 30px 앞에서 멈춤 · 1 = 2연속 · 2+ = 3연속(빠르게)
 - `hcPair(m, k, en)` — 쌍 k = 턱 k와 k+3 (서로 반대편). 처음 0.3 / 0.9 / 1.5초에 차례로, 그 뒤 쌍마다 1.8 / 2.4 / 2.0(난이도 단계마다 −0.2)초 간격
@@ -609,12 +656,30 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `hcPairRain(m, A, B, en)` — 날아올라(rUp) → 위에서 잠깐 대기(rSky) → 나를 따라 찍히는 붉은 원(0.55초) 위로 내리꽂힘(fallW) → 0.5초 박혀 있다(land) → 다시 날아오름 … 흩어짐이 끝날 때까지. 두 턱은 엇갈려서.
 - `hcRainStrike(m, j, en)` — 허기의 왕관: 턱 비 한 번 내려찍기
 
-### `src/scene/bosses/gdk.js` — G 메서드 19개
+### `src/scene/bosses/gdk.js` — G 메서드 37개
 
 - `gdkShardFly(x0, y0, n)` — v86: 정동 집게왕 — 수정 기둥에서 무기물이 떨어져 나온다
 - `gdkTex()` — 2페이즈(체력 50%): 정동을 뜯어 굴린다 — 돌알이 벽·기둥에 튕기며 굴러다니고, 가끔 불러들여 던진다. 몸은 맨살(×1.05), 돌진 2연속
 - `gdkKb(vx, vy, t)` — 정동 집게왕: 플레이어 밀려남
 - `gdkAI(m, dt, p)` — 정동 집게왕 AI(돌진·내려치기·등반·알·거품, m.st)
+- `gdkAI_idle(m, dt, p, c)` — 정동 집게왕 AI — 'idle' 상태(gdkAI에서 나눔)
+- `gdkAI_bubW(m, dt, p, c)` — 정동 집게왕 AI — 'bubW' 상태(gdkAI에서 나눔)
+- `gdkAI_bub(m, dt, p, c)` — 정동 집게왕 AI — 'bub' 상태(gdkAI에서 나눔)
+- `gdkAI_egg(m, dt, p, c)` — 정동 집게왕 AI — 'egg' 상태(gdkAI에서 나눔)
+- `gdkAI_chW(m, dt, p, c)` — 정동 집게왕 AI — 'chW' 상태(gdkAI에서 나눔)
+- `gdkAI_ch(m, dt, p, c)` — 정동 집게왕 AI — 'ch' 상태(gdkAI에서 나눔)
+- `gdkAI_stag(m, dt, p, c)` — 정동 집게왕 AI — 'stag' 상태(gdkAI에서 나눔)
+- `gdkAI_stun(m, dt, p, c)` — 정동 집게왕 AI — 'stun' 상태(gdkAI에서 나눔)
+- `gdkAI_slW(m, dt, p, c)` — 정동 집게왕 AI — 'slW' 상태(gdkAI에서 나눔)
+- `gdkAI_sl(m, dt, p, c)` — 정동 집게왕 AI — 'sl' 상태(gdkAI에서 나눔)
+- `gdkAI_plW(m, dt, p, c)` — 정동 집게왕 AI — 'plW' 상태(gdkAI에서 나눔)
+- `gdkAI_rain(m, dt, p, c)` — 정동 집게왕 AI — 'rain' 상태(gdkAI에서 나눔)
+- `gdkAI_snap(m, dt, p, c)` — 정동 집게왕 AI — 'snap' 상태(gdkAI에서 나눔)
+- `gdkAI_swW(m, dt, p, c)` — 정동 집게왕 AI — 'swW' 상태(gdkAI에서 나눔)
+- `gdkAI_swp(m, dt, p, c)` — 정동 집게왕 AI — 'swp' 상태(gdkAI에서 나눔)
+- `gdkAI_rip(m, dt, p, c)` — 정동 집게왕 AI — 'rip' 상태(gdkAI에서 나눔)
+- `gdkAI_call(m, dt, p, c)` — 정동 집게왕 AI — 'call' 상태(gdkAI에서 나눔)
+- `gdkAI_thW(m, dt, p, c)` — 정동 집게왕 AI — 'thW' 상태(gdkAI에서 나눔)
 - `gdkCharge(m, en, rep, t)` — 정동 집게왕: 돌진
 - `gdkSlam(m, D, en)` — 정동 집게왕: 내려치기
 - `gdkWave(m, D, en)` — 수정 가시 파도: 바닥을 내리쳐 플레이어 쪽으로 가시가 줄지어 솟는다 (멀리서도)
@@ -661,11 +726,21 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 - `gdkBiteFx(m, a, T)` — 정동 집게왕: 집게 물기 연출
 - `gdkBiteHit(m, a)` — 정동 집게왕: 집게 물기 명중
 
-### `src/scene/bosses/obs.js` — G 메서드 9개
+### `src/scene/bosses/obs.js` — G 메서드 19개
 
 - `obsNTex()` — 패턴: 나선 구체 · 촉수 잡기(이때 촉수를 물어 끊을 수 있음, 3개 다 끊으면 기절) · 껍데기 블랙홀(숨음, 끌어당김) · 눈빛 쓸기
 - `obsNOff(m)` — 앵무조개 눈·팔 위치
 - `obsN2(m, dt, p)` — 공허 앵무조개(2페이즈) AI
+- `obsN2_idle(m, dt, p, c)` — 공허 앵무조개(2페이즈) AI — 'idle' 상태(obsN2에서 나눔)
+- `obsN2_spW(m, dt, p, c)` — 공허 앵무조개(2페이즈) AI — 'spW' 상태(obsN2에서 나눔)
+- `obsN2_spiral(m, dt, p, c)` — 공허 앵무조개(2페이즈) AI — 'spiral' 상태(obsN2에서 나눔)
+- `obsN2_grabW(m, dt, p, c)` — 공허 앵무조개(2페이즈) AI — 'grabW' 상태(obsN2에서 나눔)
+- `obsN2_grab(m, dt, p, c)` — 공허 앵무조개(2페이즈) AI — 'grab' 상태(obsN2에서 나눔)
+- `obsN2_stun(m, dt, p, c)` — 공허 앵무조개(2페이즈) AI — 'stun' 상태(obsN2에서 나눔)
+- `obsN2_hideW(m, dt, p, c)` — 공허 앵무조개(2페이즈) AI — 'hideW' 상태(obsN2에서 나눔)
+- `obsN2_hide(m, dt, p, c)` — 공허 앵무조개(2페이즈) AI — 'hide' 상태(obsN2에서 나눔)
+- `obsN2_sweepW(m, dt, p, c)` — 공허 앵무조개(2페이즈) AI — 'sweepW' 상태(obsN2에서 나눔)
+- `obsN2_sweep(m, dt, p, c)` — 공허 앵무조개(2페이즈) AI — 'sweep' 상태(obsN2에서 나눔)
 - `obsNBeam(m, o, a)` — 앵무조개 눈빛 판정
 - `vdOrbTex()` — v87: 공허 구체 — 검은 핵 · 보랏빛 테 · 별 점 · 소용돌이
 - `obsEyeSet(m)` — 관찰자 눈 3단계 그림
@@ -835,4 +910,4 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 부팅: Phaser.Game 만들기 · 화면 배율 감시
 
 ---
-G 메서드 454개 · 설명 없는 메서드 0개
+G 메서드 529개 · 설명 없는 메서드 0개

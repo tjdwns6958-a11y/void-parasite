@@ -215,149 +215,245 @@
       p.body.reset(m.rx, m.ry);
       g.lineStyle(2, 0xc8a8ff, 0.8).strokeCircle(p.x, p.y, 12);
     }
+    const c = { now, D, en, g, o, ta };
     switch (m.st) {
       case 'idle':
-        if (m.cd <= 0) {
-          const r = Math.random(),
-            d = Math.hypot(p.x - o.ax, p.y - o.ay);
-          if (!(m.hdc > now) && r < 0.22) {
-            m.st = 'hideW';
-            m.tm = 0.7;
-            m.hdc = now + 9500;
-            this.dtx(m.x, m.y - 70, '껍데기에 숨는다 — 입구에서 멀리!', '#c8a8ff');
-          } else if (d < 300 && r < 0.55) {
-            m.st = 'grabW';
-            m.tm = 0.7 * en;
-            m.tn = [];
-            for (let i = 0; i < 3; i++) {
-              const a = Math.atan2(p.y - o.ay, p.x - o.ax) + (i - 1) * 0.42,
-                L = Math.min(330, d + 40 + i * 10);
-              const tx = Phaser.Math.Clamp(o.ax + Math.cos(a) * L, 50, 750),
-                ty = Phaser.Math.Clamp(o.ay + Math.sin(a) * L, 60, 310);
-              m.tn.push({ i, tx, ty, hp: 2, on: 0, k: 0 });
-              this.telAdd({ k: 'l', x: o.ax, y: o.ay, x2: tx, y2: ty, w: 26, t: m.tm, src: '', fx: 0, m });
-            }
-          } else if (r < 0.8) {
-            m.st = 'spW';
-            m.tm = 0.5;
-            m.sa = Math.random() * 6.283;
-            m.st2 = 0;
-            m.sp2 = 0;
-            m.sf = 0.4;
-            m.vn = 0;
-            m.sseed = Math.random() * 6.283;
-          } else {
-            m.st = 'sweepW';
-            m.tm = 0.9;
-            m.ga = Math.atan2(p.y - o.ey, p.x - o.ex) - 0.9 * (Math.random() < 0.5 ? 1 : -1);
-            m.sd = Phaser.Math.Angle.Wrap(ta - m.ga) > 0 ? 1 : -1;
-          }
-        }
+        if (this.obsN2_idle(m, dt, p, c)) return;
         break;
       case 'spW':
-        {
-          const pu = 0.5 + 0.5 * Math.sin(now / 45);
-          for (const k of [0, 2.094, 4.189]) {
-            const a = m.sa + k;
-            g.lineStyle(7, 0xff3b4f, 0.18 + 0.2 * pu).lineBetween(
-              o.ax,
-              o.ay,
-              o.ax + Math.cos(a) * 110,
-              o.ay + Math.sin(a) * 110
-            );
-            g.lineStyle(2, 0xff5a7a, 0.9).lineBetween(
-              o.ax,
-              o.ay,
-              o.ax + Math.cos(a) * 110,
-              o.ay + Math.sin(a) * 110
-            );
-          }
-          g.lineStyle(2, 0xff3b4f, 0.8).strokeCircle(o.ax, o.ay, 14 + 6 * pu);
-          if (m.tm <= 0) {
-            m.st = 'spiral';
-            m.tm = 2.8;
-          }
-        }
+        if (this.obsN2_spW(m, dt, p, c)) return;
         break;
       case 'spiral':
-        this.obsSpiralU(m, o, dt, D, p);
-        if (m.tm <= 0) {
-          m.st = 'idle';
-          m.cd = 0.8 * en;
-        }
+        if (this.obsN2_spiral(m, dt, p, c)) return;
         break;
       case 'grabW':
-        if (m.tm <= 0) {
-          m.st = 'grab';
-          m.tm = 2;
-          m.tn.forEach(q => {
-            q.on = 1;
-            q.k = 0;
-            q.wt = 0;
-          });
-          this.cameras.main.shake(120, 0.005);
-          for (const q of m.tn) {
-            const ux = q.tx - o.ax,
-              uy = q.ty - o.ay,
-              L = Math.hypot(ux, uy) || 1,
-              t = ((p.x - o.ax) * ux + (p.y - o.ay) * uy) / (L * L),
-              n = Math.abs((p.x - o.ax) * uy - (p.y - o.ay) * ux) / L;
-            if (t > 0 && t < 1.05 && n < 19 && !(m.root > 0)) {
-              this.hurt(D(26), '공허 촉수', m);
-              if (!m.on) return;
-              if (!(this.dshI > 0)) {
-                m.root = 1;
-                m.rx = p.x;
-                m.ry = p.y;
-                this.dtx(p.x, p.y - 24, '붙잡혔다!', '#c8a8ff');
-              }
-            }
-          }
-          this.dtx(m.x, m.y - 72, '촉수를 물어 끊을 것!', '#ffe066');
-        }
+        if (this.obsN2_grabW(m, dt, p, c)) return;
         break;
       case 'grab':
-        if (en < 1) {
-          g.lineStyle(2, 0xff3b4f, 0.5 + 0.4 * Math.sin(now / 60)).strokeCircle(o.ax, o.ay, 16);
-          m.st2 = (m.st2 || 0) - dt;
-          if (m.st2 <= 0) {
-            m.st2 = 0.35;
-            m.sa = (m.sa || 0) + 0.5;
-            this.mbShot(o.ax, o.ay, m.sa, 150, D(12), '나선 구체', m, 'vdOrb');
-          }
-        }
-        if (m.tm <= 0 || !m.tn.some(q => q.on)) {
-          if (!m.tn.some(q => q.on) && m.tm > 0) {
-            m.st = 'stun';
-            m.tm = 1.6;
-            this.dtx(m.x, m.y - 70, '촉수가 모두 끊겼다 — 기절!', '#ffe066');
-            this.cameras.main.shake(250, 0.01);
-          } else {
-            m.st = 'idle';
-            m.cd = 0.9 * en;
-            const Lq = m.tn.filter(q => q.on);
-            if (Lq.length) this.obsLingerStart(m, Lq);
-          }
-          m.tn = null;
-        }
+        if (this.obsN2_grab(m, dt, p, c)) return;
         break;
       case 'stun':
-        for (let i = 0; i < 4; i++) {
-          const a = now / 260 + i * 1.571;
-          g.fillStyle(0xffe066, 0.9).fillCircle(m.x + Math.cos(a) * 40, m.y - 66 + Math.sin(a) * 8, 2.6);
-        }
-        if (m.tm <= 0) {
-          m.st = 'idle';
-          m.cd = 0.6;
-        }
+        if (this.obsN2_stun(m, dt, p, c)) return;
         break;
       case 'hideW':
-        {
-          const k = 1 - m.tm / 0.7;
-          g.fillStyle(0xff3b4f, 0.1 + 0.12 * k).fillCircle(o.ax, o.ay, 48);
-          g.lineStyle(2, 0xff5a7a, 0.9).strokeCircle(o.ax, o.ay, 48);
+        if (this.obsN2_hideW(m, dt, p, c)) return;
+        break;
+      case 'hide':
+        if (this.obsN2_hide(m, dt, p, c)) return;
+        break;
+      case 'sweepW':
+        if (this.obsN2_sweepW(m, dt, p, c)) return;
+        break;
+      case 'sweep':
+        if (this.obsN2_sweep(m, dt, p, c)) return;
+        break;
+    }
+  }
+  // 공허 앵무조개(2페이즈) AI — 'idle' 상태(obsN2에서 나눔)
+  obsN2_idle(m, dt, p, c) {
+    const { now, en, o, ta } = c;
+if (m.cd <= 0) {
+        const r = Math.random(),
+          d = Math.hypot(p.x - o.ax, p.y - o.ay);
+        if (!(m.hdc > now) && r < 0.22) {
+          m.st = 'hideW';
+          m.tm = 0.7;
+          m.hdc = now + 9500;
+          this.dtx(m.x, m.y - 70, '껍데기에 숨는다 — 입구에서 멀리!', '#c8a8ff');
+        } else if (d < 300 && r < 0.55) {
+          m.st = 'grabW';
+          m.tm = 0.7 * en;
+          m.tn = [];
+          for (let i = 0; i < 3; i++) {
+            const a = Math.atan2(p.y - o.ay, p.x - o.ax) + (i - 1) * 0.42,
+              L = Math.min(330, d + 40 + i * 10);
+            const tx = Phaser.Math.Clamp(o.ax + Math.cos(a) * L, 50, 750),
+              ty = Phaser.Math.Clamp(o.ay + Math.sin(a) * L, 60, 310);
+            m.tn.push({ i, tx, ty, hp: 2, on: 0, k: 0 });
+            this.telAdd({ k: 'l', x: o.ax, y: o.ay, x2: tx, y2: ty, w: 26, t: m.tm, src: '', fx: 0, m });
+          }
+        } else if (r < 0.8) {
+          m.st = 'spW';
+          m.tm = 0.5;
+          m.sa = Math.random() * 6.283;
+          m.st2 = 0;
+          m.sp2 = 0;
+          m.sf = 0.4;
+          m.vn = 0;
+          m.sseed = Math.random() * 6.283;
+        } else {
+          m.st = 'sweepW';
+          m.tm = 0.9;
+          m.ga = Math.atan2(p.y - o.ey, p.x - o.ex) - 0.9 * (Math.random() < 0.5 ? 1 : -1);
+          m.sd = Phaser.Math.Angle.Wrap(ta - m.ga) > 0 ? 1 : -1;
+        }
+      }
+  }
+  // 공허 앵무조개(2페이즈) AI — 'spW' 상태(obsN2에서 나눔)
+  obsN2_spW(m, dt, p, c) {
+    const { now, g, o } = c;
+{
+        const pu = 0.5 + 0.5 * Math.sin(now / 45);
+        for (const k of [0, 2.094, 4.189]) {
+          const a = m.sa + k;
+          g.lineStyle(7, 0xff3b4f, 0.18 + 0.2 * pu).lineBetween(
+            o.ax,
+            o.ay,
+            o.ax + Math.cos(a) * 110,
+            o.ay + Math.sin(a) * 110
+          );
+          g.lineStyle(2, 0xff5a7a, 0.9).lineBetween(
+            o.ax,
+            o.ay,
+            o.ax + Math.cos(a) * 110,
+            o.ay + Math.sin(a) * 110
+          );
+        }
+        g.lineStyle(2, 0xff3b4f, 0.8).strokeCircle(o.ax, o.ay, 14 + 6 * pu);
+        if (m.tm <= 0) {
+          m.st = 'spiral';
+          m.tm = 2.8;
+        }
+      }
+  }
+  // 공허 앵무조개(2페이즈) AI — 'spiral' 상태(obsN2에서 나눔)
+  obsN2_spiral(m, dt, p, c) {
+    const { D, en, o } = c;
+this.obsSpiralU(m, o, dt, D, p);
+      if (m.tm <= 0) {
+        m.st = 'idle';
+        m.cd = 0.8 * en;
+      }
+  }
+  // 공허 앵무조개(2페이즈) AI — 'grabW' 상태(obsN2에서 나눔)
+  obsN2_grabW(m, dt, p, c) {
+    const { D, o } = c;
+if (m.tm <= 0) {
+        m.st = 'grab';
+        m.tm = 2;
+        m.tn.forEach(q => {
+          q.on = 1;
+          q.k = 0;
+          q.wt = 0;
+        });
+        this.cameras.main.shake(120, 0.005);
+        for (const q of m.tn) {
+          const ux = q.tx - o.ax,
+            uy = q.ty - o.ay,
+            L = Math.hypot(ux, uy) || 1,
+            t = ((p.x - o.ax) * ux + (p.y - o.ay) * uy) / (L * L),
+            n = Math.abs((p.x - o.ax) * uy - (p.y - o.ay) * ux) / L;
+          if (t > 0 && t < 1.05 && n < 19 && !(m.root > 0)) {
+            this.hurt(D(26), '공허 촉수', m);
+            if (!m.on) return 1;
+            if (!(this.dshI > 0)) {
+              m.root = 1;
+              m.rx = p.x;
+              m.ry = p.y;
+              this.dtx(p.x, p.y - 24, '붙잡혔다!', '#c8a8ff');
+            }
+          }
+        }
+        this.dtx(m.x, m.y - 72, '촉수를 물어 끊을 것!', '#ffe066');
+      }
+  }
+  // 공허 앵무조개(2페이즈) AI — 'grab' 상태(obsN2에서 나눔)
+  obsN2_grab(m, dt, p, c) {
+    const { now, D, en, g, o } = c;
+if (en < 1) {
+        g.lineStyle(2, 0xff3b4f, 0.5 + 0.4 * Math.sin(now / 60)).strokeCircle(o.ax, o.ay, 16);
+        m.st2 = (m.st2 || 0) - dt;
+        if (m.st2 <= 0) {
+          m.st2 = 0.35;
+          m.sa = (m.sa || 0) + 0.5;
+          this.mbShot(o.ax, o.ay, m.sa, 150, D(12), '나선 구체', m, 'vdOrb');
+        }
+      }
+      if (m.tm <= 0 || !m.tn.some(q => q.on)) {
+        if (!m.tn.some(q => q.on) && m.tm > 0) {
+          m.st = 'stun';
+          m.tm = 1.6;
+          this.dtx(m.x, m.y - 70, '촉수가 모두 끊겼다 — 기절!', '#ffe066');
+          this.cameras.main.shake(250, 0.01);
+        } else {
+          m.st = 'idle';
+          m.cd = 0.9 * en;
+          const Lq = m.tn.filter(q => q.on);
+          if (Lq.length) this.obsLingerStart(m, Lq);
+        }
+        m.tn = null;
+      }
+  }
+  // 공허 앵무조개(2페이즈) AI — 'stun' 상태(obsN2에서 나눔)
+  obsN2_stun(m, dt, p, c) {
+    const { now, g } = c;
+for (let i = 0; i < 4; i++) {
+        const a = now / 260 + i * 1.571;
+        g.fillStyle(0xffe066, 0.9).fillCircle(m.x + Math.cos(a) * 40, m.y - 66 + Math.sin(a) * 8, 2.6);
+      }
+      if (m.tm <= 0) {
+        m.st = 'idle';
+        m.cd = 0.6;
+      }
+  }
+  // 공허 앵무조개(2페이즈) AI — 'hideW' 상태(obsN2에서 나눔)
+  obsN2_hideW(m, dt, p, c) {
+    const { D, g, o } = c;
+{
+        const k = 1 - m.tm / 0.7;
+        g.fillStyle(0xff3b4f, 0.1 + 0.12 * k).fillCircle(o.ax, o.ay, 48);
+        g.lineStyle(2, 0xff5a7a, 0.9).strokeCircle(o.ax, o.ay, 48);
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * 6.283;
+          g.lineStyle(3, 0xff3b4f, 0.4 + 0.5 * k).lineBetween(
+            o.ax + Math.cos(a) * 20,
+            o.ay + Math.sin(a) * 20,
+            o.ax + Math.cos(a) * (20 + 26 * k),
+            o.ay + Math.sin(a) * (20 + 26 * k)
+          );
+        }
+      }
+      if (m.tm <= 0) {
+        m.st = 'hide';
+        m.tm = 3;
+        this.emPull = { x: o.ax, y: o.ay, v: 30 };
+        this.obsNRing(m, o, D, 0);
+      }
+  }
+  // 공허 앵무조개(2페이즈) AI — 'hide' 상태(obsN2에서 나눔)
+  obsN2_hide(m, dt, p, c) {
+    const { now, D, en, g, o } = c;
+{
+        const k = 1 - m.tm / 3;
+        if (this.emPull) {
+          this.emPull.x = o.ax;
+          this.emPull.y = o.ay;
+          this.emPull.v = 50 + 60 * k;
+        }
+        for (let i = 0; i < 3; i++) {
+          const R = 18 + i * 14 + Math.sin(now / 120 + i) * 3;
+          g.lineStyle(2, 0x9a60ff, 0.6 - 0.15 * i).strokeEllipse(o.ax, o.ay, R * 2, R * 1.4);
+        }
+        for (let i = 0; i < 2; i++) {
+          const a = Math.random() * 6.283,
+            r = 90 + Math.random() * 120,
+            b = this.add
+              .circle(o.ax + Math.cos(a) * r, o.ay + Math.sin(a) * r * 0.6, 1.6, 0xc8b8ff, 0.8)
+              .setDepth(12);
+          this.tweens.add({
+            targets: b,
+            x: o.ax,
+            y: o.ay,
+            alpha: 0,
+            duration: 500,
+            onComplete: () => b.destroy()
+          });
+        }
+        g.lineStyle(2, 0xff5a7a, 0.7).strokeCircle(o.ax, o.ay, 48);
+        if (m.tm < 0.45) {
+          const k = 1 - m.tm / 0.45;
           for (let i = 0; i < 12; i++) {
-            const a = (i / 12) * 6.283;
+            const a = 0.15 + (i / 12) * 6.283;
             g.lineStyle(3, 0xff3b4f, 0.4 + 0.5 * k).lineBetween(
               o.ax + Math.cos(a) * 20,
               o.ay + Math.sin(a) * 20,
@@ -366,111 +462,66 @@
             );
           }
         }
+        if (Math.hypot(p.x - o.ax, p.y - o.ay) < 48 && !(m.bhT > now)) {
+          m.bhT = now + 700;
+          this.hurt(D(20), '껍데기 속 공허', m);
+          if (!m.on) return 1;
+        }
         if (m.tm <= 0) {
-          m.st = 'hide';
-          m.tm = 3;
-          this.emPull = { x: o.ax, y: o.ay, v: 30 };
-          this.obsNRing(m, o, D, 0);
+          this.emPull = null;
+          m.st = 'idle';
+          m.cd = 0.9 * en;
+          this.obsNRing(m, o, D, 0.15);
         }
-        break;
-      case 'hide':
-        {
-          const k = 1 - m.tm / 3;
-          if (this.emPull) {
-            this.emPull.x = o.ax;
-            this.emPull.y = o.ay;
-            this.emPull.v = 50 + 60 * k;
-          }
-          for (let i = 0; i < 3; i++) {
-            const R = 18 + i * 14 + Math.sin(now / 120 + i) * 3;
-            g.lineStyle(2, 0x9a60ff, 0.6 - 0.15 * i).strokeEllipse(o.ax, o.ay, R * 2, R * 1.4);
-          }
-          for (let i = 0; i < 2; i++) {
-            const a = Math.random() * 6.283,
-              r = 90 + Math.random() * 120,
-              b = this.add
-                .circle(o.ax + Math.cos(a) * r, o.ay + Math.sin(a) * r * 0.6, 1.6, 0xc8b8ff, 0.8)
-                .setDepth(12);
-            this.tweens.add({
-              targets: b,
-              x: o.ax,
-              y: o.ay,
-              alpha: 0,
-              duration: 500,
-              onComplete: () => b.destroy()
-            });
-          }
-          g.lineStyle(2, 0xff5a7a, 0.7).strokeCircle(o.ax, o.ay, 48);
-          if (m.tm < 0.45) {
-            const k = 1 - m.tm / 0.45;
-            for (let i = 0; i < 12; i++) {
-              const a = 0.15 + (i / 12) * 6.283;
-              g.lineStyle(3, 0xff3b4f, 0.4 + 0.5 * k).lineBetween(
-                o.ax + Math.cos(a) * 20,
-                o.ay + Math.sin(a) * 20,
-                o.ax + Math.cos(a) * (20 + 26 * k),
-                o.ay + Math.sin(a) * (20 + 26 * k)
-              );
-            }
-          }
-          if (Math.hypot(p.x - o.ax, p.y - o.ay) < 48 && !(m.bhT > now)) {
-            m.bhT = now + 700;
-            this.hurt(D(20), '껍데기 속 공허', m);
-            if (!m.on) return;
-          }
-          if (m.tm <= 0) {
-            this.emPull = null;
-            m.st = 'idle';
-            m.cd = 0.9 * en;
-            this.obsNRing(m, o, D, 0.15);
-          }
+      }
+  }
+  // 공허 앵무조개(2페이즈) AI — 'sweepW' 상태(obsN2에서 나눔)
+  obsN2_sweepW(m, dt, p, c) {
+    const { now, g, o } = c;
+{
+        const L = this.obsNBeam(m, o, m.ga);
+        g.lineStyle(1.5, 0xff5a5a, 0.5 + 0.4 * Math.sin(now / 50)).lineBetween(
+          o.ex,
+          o.ey,
+          o.ex + Math.cos(m.ga) * L,
+          o.ey + Math.sin(m.ga) * L
+        );
+        if (m.tm <= 0) {
+          m.st = 'sweep';
+          m.tm = 2.2;
+          m.bt = 0;
         }
-        break;
-      case 'sweepW':
-        {
-          const L = this.obsNBeam(m, o, m.ga);
-          g.lineStyle(1.5, 0xff5a5a, 0.5 + 0.4 * Math.sin(now / 50)).lineBetween(
-            o.ex,
-            o.ey,
-            o.ex + Math.cos(m.ga) * L,
-            o.ey + Math.sin(m.ga) * L
-          );
-          if (m.tm <= 0) {
-            m.st = 'sweep';
-            m.tm = 2.2;
-            m.bt = 0;
-          }
+      }
+  }
+  // 공허 앵무조개(2페이즈) AI — 'sweep' 상태(obsN2에서 나눔)
+  obsN2_sweep(m, dt, p, c) {
+    const { D, en, g, o } = c;
+{
+        m.ga += m.sd * 0.75 * dt;
+        const L = this.obsNBeam(m, o, m.ga),
+          bx = o.ex + Math.cos(m.ga) * L,
+          by = o.ey + Math.sin(m.ga) * L;
+        g.lineStyle(16, 0xff8a40, 0.35)
+          .lineBetween(o.ex, o.ey, bx, by)
+          .lineStyle(5, 0xfff0d0, 0.95)
+          .lineBetween(o.ex, o.ey, bx, by);
+        g.fillStyle(0xffd0a0, 0.6).fillCircle(bx, by, 7);
+        m.bt -= dt;
+        const px = p.x - o.ex,
+          py = p.y - o.ey,
+          t = px * Math.cos(m.ga) + py * Math.sin(m.ga),
+          n = Math.abs(-px * Math.sin(m.ga) + py * Math.cos(m.ga));
+        if (t > 0 && t < L && n < 13 && m.bt <= 0) {
+          m.bt = 0.3;
+          this.inv = 0;
+          this.hurt(D(14), '앵무조개의 눈빛', m);
+          if (!m.on) return 1;
         }
-        break;
-      case 'sweep':
-        {
-          m.ga += m.sd * 0.75 * dt;
-          const L = this.obsNBeam(m, o, m.ga),
-            bx = o.ex + Math.cos(m.ga) * L,
-            by = o.ey + Math.sin(m.ga) * L;
-          g.lineStyle(16, 0xff8a40, 0.35)
-            .lineBetween(o.ex, o.ey, bx, by)
-            .lineStyle(5, 0xfff0d0, 0.95)
-            .lineBetween(o.ex, o.ey, bx, by);
-          g.fillStyle(0xffd0a0, 0.6).fillCircle(bx, by, 7);
-          m.bt -= dt;
-          const px = p.x - o.ex,
-            py = p.y - o.ey,
-            t = px * Math.cos(m.ga) + py * Math.sin(m.ga),
-            n = Math.abs(-px * Math.sin(m.ga) + py * Math.cos(m.ga));
-          if (t > 0 && t < L && n < 13 && m.bt <= 0) {
-            m.bt = 0.3;
-            this.inv = 0;
-            this.hurt(D(14), '앵무조개의 눈빛', m);
-            if (!m.on) return;
-          }
-          if (m.tm <= 0) {
-            m.st = 'idle';
-            m.cd = 1.1 * en;
-          }
+        if (m.tm <= 0) {
+          m.st = 'idle';
+          m.cd = 1.1 * en;
         }
-        break;
-    }
+      }
   }
   // 앵무조개 눈빛 판정
   obsNBeam(m, o, a) {
