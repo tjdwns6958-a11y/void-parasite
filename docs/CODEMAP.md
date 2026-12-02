@@ -39,7 +39,7 @@
 - `src/scene/floor_bg.js` — G 메서드 13개: v117Bg v117Frame v118Amb v134Room v134U v139U …
 - `src/scene/art_fx.js` — G 메서드 5개: artExit artExitProg artCorKey artPillarKey artSwRoom
 - `src/scene/monsters/common.js` — G 메서드 1개: foe
-- `src/scene/monsters/kha.js` — G 메서드 4개: khaWalk khaSpot khaHide khaAI2
+- `src/scene/monsters/kha.js` — G 메서드 17개: khaWalk khaSpot khaHide khaAI2 khaAI2_hide khaAI2_idle …
 - `src/scene/monsters/rek.js` — G 메서드 3개: rekAI rkClod rkTrail
 - `src/scene/monsters/gna.js` — G 메서드 1개: gnaAI
 - `src/scene/monsters/lmp.js` — G 메서드 2개: lmpAI lmpBite
@@ -98,7 +98,7 @@
 
 | 키 `m.k` | 이름 | AI 메서드 | 상태값 `m.st` (AI 안에서 쓰는 것) |
 |---|---|---|---|
-| `(없음)` | 낫그늘 | `khaAI2` (`src/scene/monsters/kha.js`) | ambush chase claw claw0 flee hide hunt idle rec sting threat |
+| `(없음)` | 낫그늘 | `khaAI2` (`src/scene/monsters/kha.js`) | ambush chase hide sting threat |
 | `rek` | 땅울음 | `rekAI` (`src/scene/monsters/rek.js`) | dig under up warn |
 | `gna` | 제르사이 유생 | `gnaAI` (`src/scene/monsters/gna.js`) | curl eat hide idle |
 | `lmp` | 공허 칠성장어 | `lmpAI` (`src/scene/monsters/lmp.js`) | dart flee prey swim |
@@ -520,12 +520,25 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 
 - `foe(dt, p)` — 매 프레임 지금 방 몬스터마다 this[m.k+'AI'] 호출(낫그늘은 khaAI2), 겹침 밀어내기
 
-### `src/scene/monsters/kha.js` — G 메서드 4개
+### `src/scene/monsters/kha.js` — G 메서드 17개
 
 - `khaWalk(m, s, rot)` — 낫그늘: 실제로 움직인 거리만큼 걸음이 나아감 → 다리 그림 2장 번갈아 + 들썩 + 좌우로 조금 · 바닥 그림자
 - `khaSpot(m)` — 숨어서 진동 감지(천천히 몸을 돌림) → 매복 덮치기(집게로 잡음, 잠깐 느려짐) → 꼬리 독침 · 쫓기(다가가기↔멈춤) · 다치면 위협 자세 후 은신처로 물러나 회복
 - `khaHide(m, on)` — 낫그늘 숨기/드러내기(색·깊이)
 - `khaAI2(m, dt, p)` — 낫그늘 AI(v140 전갈식): 숨기·매복·집게·독침·먹이 사냥·쫓기·위협·후퇴 (상태 m.st)
+- `khaAI2_hide(m, dt, p, c)` — 낫그늘 AI — 'hide' 상태(khaAI2에서 나눔)
+- `khaAI2_idle(m, dt, p, c)` — 낫그늘 AI — 'idle' 상태(khaAI2에서 나눔)
+- `khaAI2_hunt(m, dt, p, c)` — 낫그늘 AI — 'hunt' 상태(khaAI2에서 나눔)
+- `khaAI2_eat(m, dt, p, c)` — 낫그늘 AI — 'eat' 상태(khaAI2에서 나눔)
+- `khaAI2_chase(m, dt, p, c)` — 낫그늘 AI — 'chase' 상태(khaAI2에서 나눔)
+- `khaAI2_claw0(m, dt, p, c)` — 낫그늘 AI — 'claw0' 상태(khaAI2에서 나눔)
+- `khaAI2_claw(m, dt, p, c)` — 낫그늘 AI — 'claw' 상태(khaAI2에서 나눔)
+- `khaAI2_ambush(m, dt, p, c)` — 낫그늘 AI — 'ambush' 상태(khaAI2에서 나눔)
+- `khaAI2_sting(m, dt, p, c)` — 낫그늘 AI — 'sting' 상태(khaAI2에서 나눔)
+- `khaAI2_rec(m, dt, p, c)` — 낫그늘 AI — 'rec' 상태(khaAI2에서 나눔)
+- `khaAI2_threat(m, dt, p, c)` — 낫그늘 AI — 'threat' 상태(khaAI2에서 나눔)
+- `khaAI2_flee(m, dt, p, c)` — 낫그늘 AI — 'flee' 상태(khaAI2에서 나눔)
+- `khaAI2_default(m, dt, p, c)` — 낫그늘 AI — 'default' 상태(khaAI2에서 나눔)
 
 ### `src/scene/monsters/rek.js` — G 메서드 3개
 
@@ -835,4 +848,4 @@ v117 플레이어 몸 음영·배경 노이즈 도우미
 부팅: Phaser.Game 만들기 · 화면 배율 감시
 
 ---
-G 메서드 454개 · 설명 없는 메서드 0개
+G 메서드 467개 · 설명 없는 메서드 0개
