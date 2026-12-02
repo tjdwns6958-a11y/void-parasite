@@ -370,4 +370,4 @@
 - 실측(같은 종류 1회): `code-structure-reviewer` 약 9.6만 → 2.8만 토큰, `doc-fidelity-reviewer` 약 4.8만 → 2.8만. 지적 반영: 죽은 코드를 이름 횟수 → 호출 그래프, 관문에 빌드 최신·astdiff, pm.md 담당 모순 2건.
 
 ## 151. [PM] 미확정 두 가지를 PM이 정함 (2026-12-02)
-- 개발자가 "스스로 알아서"로 위임. ① 대화 마무리 기준 약 30턴 확정(다른 조건 — 카드·PR 끝·자동 요약 — 이 보통 먼저 걸림). ② `docs/v27`~`docs/v112`와 그 무렵 낱장 그림(43MB)을 `archive/docs/`로(`git mv`). `docs/sim`·`boss_designs`·`midboss_designs`·`concept`·`release`·v153 이후는 지금도 쓰여 남김. README 그림 경로 고침. 이 절 위의 옛 기록(DEVLOG·archive)에 남은 `docs/vNN` 경로는 `archive/docs/vNN`으로 읽는다.
+- 개발자가 "스스로 알아서"로 위임. ① 대화 마무리 기준 약 30턴 확정(다른 조건 — 카드·PR 끝·자동 요약 — 이 보통 먼저 걸림). ② `docs/v27`~`docs/v112`와 그 무렵 낱장 그림(43MB)을 `archive/docs/`로(`git mv`). `docs/sim`·`boss_designs`·`midboss_designs`·`concept`·`release`·v153 이후는 지금도 쓰여 남김. `docs/tests`(32KB, 시험 기록)는 작고 audit 경로 검사에서 기록으로 따로 다뤄 남김. README 그림 경로 고침. 이 절 위의 옛 기록(DEVLOG·archive)에 남은 `docs/vNN` 경로는 `archive/docs/vNN`으로 읽는다.
