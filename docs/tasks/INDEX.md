@@ -13,7 +13,6 @@
 | ART-R20 | P2 | todo | implementer | eco-reviewer | - | 생태 관찰 줄 상시 표시 줄이기 |
 | ART-R21 | P2 | todo | implementer | eco-reviewer,ux-reviewer | - | 기록 빈 상태 · 생태 성과 |
 | ART-R22 | P2 | todo | implementer | ux-reviewer | - | 설정 접근성 옵션 |
-| PM-05 | P2 | todo | pm | - | PM-03 | 큰 파일 나누기(옮기기만, 본문 그대로) |
 | PM-06 | P2 | todo | pm | - | PM-05 | 거대 메서드를 상태별로 나누기 |
 | ART-R10 | P1 | review | implementer | eco-reviewer,ux-reviewer | - | 출구 색: 분홍빨강 → 금색 (빨강은 피해·피에만) |
 | ART-R13 | P1 | review | implementer | eco-reviewer | - | 공허 산호 반복 줄이기 |
@@ -35,3 +34,4 @@
 | ART-R15 | P1 | done | implementer | eco-reviewer,ux-reviewer | - | 최종 보스 방에 생명감 |
 | PM-03 | P1 | done | pm | - | - | tools/astdiff.py: 메서드 이름별 본문이 그대로인지 비교(옮기기만 한 PR 검증용) |
 | PM-04 | P1 | done | pm | - | - | 실행되지 않는 옛 보스 코드 지우기(legacy.js 696줄 + 분기) |
+| PM-05 | P2 | done | pm | - | PM-03 | 큰 파일 나누기(옮기기만, 본문 그대로) |
