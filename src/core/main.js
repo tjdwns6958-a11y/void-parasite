@@ -7,7 +7,7 @@ window.__vpBoot = () => {
     width: C.W * VZ,
     height: C.H * VZ,
     backgroundColor: '#120e1a',
-    fps: { target: 60, limit: 60 },
+    fps: { target: window.__vpFps || 60, limit: window.__vpFps || 60 },
     render: { antialias: false, powerPreference: 'default' },
     physics: { default: 'arcade', arcade: { debug: false } },
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
@@ -39,7 +39,7 @@ setInterval(() => {
   try {
     const g = window.GAME;
     if (!g || document.hidden || window.__vpZ || VZ <= 1 || !g.loop.running) return;
-    window.__vpLowN = g.loop.actualFps < 42 ? (window.__vpLowN || 0) + 1 : 0;
+    window.__vpLowN = g.loop.actualFps < (window.__vpFps == 30 ? 24 : 42) ? (window.__vpLowN || 0) + 1 : 0;
     if (window.__vpLowN < 4) return;
     window.__vpLowN = 0;
     const z = Math.max(1, VZ - 0.5);

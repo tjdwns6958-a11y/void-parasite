@@ -547,11 +547,12 @@
     } catch (e) {}
     lab(Y[4], '화질');
     [
-      ['선명하게', 'auto'],
-      ['가볍게', 'lo']
+      ['선명하게', 'hi'],
+      ['균형', 'auto'],
+      ['절약', 'lo']
     ].forEach(([t, v], i) =>
       pill(
-        372 + i * 96,
+        356 + i * 68,
         Y[4],
         t,
         q == v,
@@ -560,7 +561,7 @@
             localStorage.setItem('vp_q', v);
           } catch (e) {}
         },
-        84
+        64
       )
     );
     lab(Y[5], '진동');
@@ -635,7 +636,7 @@
     A(
       this.add
         .text(
-          560,
+          532,
           Y[4],
           q == (window.__vpQ0 || 'auto') ? '' : '다시 켜면 적용',
           ST({ fontSize: '12px', color: '#ffd27a' })

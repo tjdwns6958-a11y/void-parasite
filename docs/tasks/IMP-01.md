@@ -6,7 +6,7 @@ owner_role: implementer
 review_roles:
 - ux-reviewer
 priority: P1
-status: todo
+status: review
 depends_on: []
 where:
 - 'src/boot.js: window.VZ(렌더 배율 계산)와 아래 setInterval(프레임 42 미만이면 배율 낮춤)'
@@ -30,7 +30,12 @@ acceptance:
 - '설정에 화질 선택이 동작한다(다시 켜면 적용 안내 유지), 기본값은 발열을 줄인 쪽'
 - 'tools/test/run.sh 통과'
 - '(개발자 확인) 폰에서 같은 판을 10분 했을 때 전보다 덜 뜨거운지 — 제일 중요한 판정은 이쪽'
-feedback: []
+feedback:
+- role: ux-reviewer
+  note: 'v163 화면 확인(직접 촬영): 설정 화질 3단이 한 줄에 들어가고 켜짐 색이 분명함. 안내 글(다시 켜면 적용)이 패널 밖으로 나가는 것을 버튼 폭 64로 줄여 안으로 넣음. 글자 12px 이상, 눌리는 범위는 tapPad로 40px'
+  adopted: 'yes'
 ---
 
 메모: 일시정지·창 숨김일 때 루프 멈춤은 이미 있다(src/scene/core.js 'hidden' 이벤트, sound.js suspend) — 새로 만들 필요 없음, 동작만 확인. 관련 코드 위치는 줄 번호가 아니라 이름으로 다시 찾을 것(v162 기준).
+
+구현: v163 — 1단계(자동 배율 상한 3→2)·2단계(화질 선택하게/균형/절약, 절약 = 1.5배 + 30프레임). 폰 기준 캔버스 2.59M→1.15M(균형)·0.65M(절약). 그림 `docs/v163/`, DEVLOG 157절. **남은 것**: 3·4단계는 폰에서 체감을 본 뒤 정함 — status review로 두어 개발자 확인(폰 10분 플레이 온도)을 기다린다.

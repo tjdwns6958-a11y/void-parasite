@@ -6,7 +6,6 @@
 | DEC-02 | P0 | needs-decision | developer | - | - | eco-reviewer 기준표에 2개 추가할지 |
 | DEC-03 | P0 | needs-decision | developer | - | - | 대표 그림(R16) 만드는 방식 |
 | ART-R16 | P1 | todo | implementer | eco-reviewer,ux-reviewer | DEC-03 | 제목 화면 대표 그림(키 아트) |
-| IMP-01 | P1 | todo | implementer | ux-reviewer | - | 게임을 오래 켜면 폰이 뜨거워짐 — 발열 줄이기 |
 | PM-07 | P1 | todo | art-director | - | - | [아트팀 문서] HANDOFF_ART·PIPELINE 필수/참고 나누기 · 낡은 내용 고치기 |
 | PM-08 | P1 | todo | pm | - | - | 저장소 정리 2차: README 다시 쓰기 · 안 쓰는 설계 그림 이동 · 카드 마감 · DEVLOG 낡은 목록 · 브랜치 정리 |
 | ART-R17 | P2 | todo | implementer | eco-reviewer | - | 독 늪·광맥 청록 채도 −20% |
@@ -18,6 +17,7 @@
 | ART-R10 | P1 | review | implementer | eco-reviewer,ux-reviewer | - | 출구 색: 분홍빨강 → 금색 (빨강은 피해·피에만) |
 | ART-R13 | P1 | review | implementer | eco-reviewer | - | 공허 산호 반복 줄이기 |
 | ART-R14 | P1 | review | implementer | eco-reviewer | - | 정동 집게왕 결정 기둥 |
+| IMP-01 | P1 | review | implementer | ux-reviewer | - | 게임을 오래 켜면 폰이 뜨거워짐 — 발열 줄이기 |
 | ART-000 | P0 | done | implementer | eco-reviewer,ux-reviewer | - | v152 포자 풀숲 테두리 (구현 완료) |
 | ART-R01 | P0 | done | implementer | ux-reviewer | - | 일시정지의 개발용 "⌨ 코드" 버튼 숨기기 |
 | ART-R02 | P0 | done | implementer | ux-reviewer | - | 오버레이 화면 뒤 HUD·안내 글 비침 막기 |
