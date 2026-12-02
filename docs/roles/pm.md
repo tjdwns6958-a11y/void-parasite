@@ -25,6 +25,6 @@
 
 ## 지금 상태 (2026-12-01 마감 — 다음 PM 대화가 여기서 시작)
 - **끝낸 일**: PM-01(문서 정리 1단계 — CLAUDE.md 3KB·`docs/PLUGINS.md`·`implementer_ref.md`·CODEMAP 색인·`[훅:]` 표시, PR #46) · PM-02(대화 마무리 규칙, PR #46) · PM-03(`tools/astdiff.py`). 기록 DEVLOG 149절.
-- **할 일**: `--inbox pm`은 비었다. 넘긴 일 PM-04(옛 보스 코드)·PM-05(큰 파일 나누기, 이제 PM-03 끝나 시작 가능 — 검증은 `astdiff.py`)·PM-06 → 구현, PM-07(아트 문서) → 아트팀. 상태는 `python3 tools/tasks.py --from pm`.
-- **개발자 미확정(추천안으로 적음)**: 마무리 기준 약 30턴(`CLAUDE.md`·`HANDOFF.md` 두 곳) · 아트 문서는 아트팀 몫 · 코드 정리는 구현 몫. 그 밖의 후보: `docs/v27*`~`docs/v112`·`docs/sim`·`docs/tests`(약 58MB)를 `archive/`로 — 개발자에게 물어볼 것. 옛 '다음 할 일' 목록(DEVLOG 142절 뒤, v154 무렵에서 멈춤)의 개발자 확인 항목 정리도 후보.
+- **할 일**: `--inbox pm`은 비었다. PM-04(옛 보스 코드)·PM-05(큰 파일 나누기, 검증은 `astdiff.py`)·PM-06은 2026-12-02부터 PM 몫(`WORKING.md` 예약 뒤 시작), PM-07(아트 문서) → 아트팀. 상태는 `python3 tools/tasks.py --from pm`.
+- **개발자 미확정(추천안으로 적음)**: 마무리 기준 약 30턴(`CLAUDE.md`·`HANDOFF.md` 두 곳) · 아트 문서는 아트팀 몫. 코드 정리는 PM 몫(2026-12-02 개발자 지시로 확정). 그 밖의 후보: `docs/v27*`~`docs/v112`·`docs/sim`·`docs/tests`(약 58MB)를 `archive/`로 — 개발자에게 물어볼 것. 옛 '다음 할 일' 목록(DEVLOG 142절 뒤, v154 무렵에서 멈춤)의 개발자 확인 항목 정리도 후보.
 - 지난 일(자세한 건 DEVLOG 140·146·148·149절): 코드 정리(PR #24·#26) · 역할별 인수인계서(#39) · 비평 에이전트 3종(#41·#42) · `docs/AGENT_USE.md`(#42) · 문서 정리 1단계(#46).
