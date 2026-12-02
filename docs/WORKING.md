@@ -5,6 +5,7 @@
 
 | 대화 주제 | 브랜치 | 예약 버전 | 건드리는 메서드·영역 | 시작 |
 |---|---|---|---|---|
+| [PM] PM-04 옛 보스(em·rw) 코드 지우기 | ccr-9b49d57b-kav591 | v160 | bosses/legacy.js · player.js · hud.js · core.js · mid_common.js · tools/test/fullbot.js | 2026-12-02 |
 
 ## 구현하지 않는 대화 (점검·시안·문서만)
 - 아트 디렉터 대화 — `docs/art/`·작업 카드만 고침(`docs/art/RULES_ART.md`).
