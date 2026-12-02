@@ -384,3 +384,7 @@
 - 나눔: `sw` → sw·sw_palm·sw_late·sw_hand · `ui_title` → ui_help·ui_ending·ui_title · `core` → core·core_zone·core_save·core_upd · `gdk` → gdk·gdk_bub · `player` → player·player_skill·player_jaw · `floor` → floor·floor_bg · `eco` → eco·eco_trait · `obs` → obs·obs_gap. 각 새 파일 둘째 줄에 내용 한 줄.
 - 이름 바꿈(빌드 순서 그대로): 훅 `01_v142`~`08_v153` → sound_link·shake_setting·hitstop_end·loading_fade·pad_buzz·easy_mode·eco_dex_hook·flee_hook · `scene/dex.js` → dex_screen · `sys/dex.js` → dex_store. 경로를 쓰던 `codemap.py`·`implementer_ref.md`는 고침(`CODEMAP.md`는 재생성).
 - 확인: `audit.py --gate --base 6585b89`(astdiff '바뀜'은 버전 표기 2곳뿐) · `ECO=1 tools/test/run.sh` 전부 통과.
+
+## 154. [PM] WORKING.md가 비어 머지된 사고와 방지 (2026-12-02)
+- PR #51(PM-05)에서 `docs/WORKING.md`가 0바이트로 머지됨. 원인: 마무리 스크립트를 `<<'E'` heredoc으로 돌리며 `'\\n'`이 줄바꿈이 아닌 글자로 들어가 파일 전체가 필터에 걸려 지워짐. 시험·astdiff·관문은 `src/`·빌드만 봐서 못 잡음. 같은 스크립트에서 PM-05 카드에도 `\\n` 글자가 섞였으나 그때 고침.
+- 조치: `WORKING.md` 복원(빈 표) · `audit.py`에 '빈 파일'(막음) 검사 추가(추적 파일 중 .md·.js·.py·.txt·.html이 0바이트면 `--gate` 실패). 교훈: 문서를 파이썬으로 고칠 때는 줄 단위 필터 대신 `str.replace`로, 고친 뒤 `git diff --stat`로 줄 수를 눈으로 본다.

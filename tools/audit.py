@@ -27,6 +27,7 @@ BUDGET = {
     '시작 읽기 pm': (10000, '경고'),
     '시작 읽기 art-director': (12000, '경고'),
     '깨진 경로': (0, '막음'),
+    '빈 파일': (0, '막음'),
     '낡은 버전 표기': (0, '경고'),
     '2,000줄 넘는 파일': (0, '경고'),
     '300줄 넘는 메서드': (0, '경고'),
@@ -87,6 +88,9 @@ def collect(root):
             if not (os.path.exists(os.path.join(root, p)) or os.path.exists(os.path.join(root, os.path.dirname(f), p))):
                 broken.append(f'{f}: {p}')
     r['깨진 경로'] = sorted(set(broken))
+    # 스크립트 실수로 문서·소스가 0바이트가 된 일(2026-12-02 WORKING.md)을 막는다
+    tracked = subprocess.run(['git', 'ls-files'], cwd=root, capture_output=True, text=True).stdout.split('\n')
+    r['빈 파일'] = [f for f in tracked if f and f.endswith(('.md', '.js', '.py', '.txt', '.html')) and os.path.isfile(os.path.join(root, f)) and os.path.getsize(os.path.join(root, f)) == 0]
     ver = re.search(r"VP_VER = '(v\d+)'", rd(root, 'src/boot.js'))
     ver = ver.group(1) if ver else '?'
     stale = []
