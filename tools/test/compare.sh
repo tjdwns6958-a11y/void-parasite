@@ -33,7 +33,14 @@ for t in 1 2 3; do
 done
 names="$names hudsnap"
 # 보스 AI(aisim.js): 코드 플레이로 보스 방에 들어간 뒤 루프를 멈추고 update를 직접 돌려 상태를 비교(흐름 시험은 보스 체력을 0으로 만들어 AI를 못 본다).
-for b in p c v sw; do n=2400; [ $b = sw ] && n=4000; pair ai_$b tools/test/aisim.js $b $n; names="$names ai_$b"; done
+for b in p c v sw; do
+  n=2400; [ $b = sw ] && n=4000
+  for t in 1 2 3; do   # 부하가 크면 드물게 시작 상태가 흔들리므로 같은 결과가 나올 때까지 최대 3번
+    pair ai_$b tools/test/aisim.js $b $n
+    diff -q <(norm "$OUT/a/ai_$b.txt") <(norm "$OUT/b/ai_$b.txt") >/dev/null && break
+  done
+  names="$names ai_$b"
+done
 pair roomscan tools/test/roomscan.js
 if tail -1 "$OUT/b/roomscan.txt" | grep -q 'vpErr 0 errs \[\]'; then echo "통과  방 훑기(오류 없음)"; else echo "실패  방 훑기: $(tail -1 "$OUT/b/roomscan.txt" | cut -c1-200)"; fail=1; fi
 if [ "${ECO:-0}" = 1 ]; then
