@@ -1,7 +1,7 @@
 # 역할 인수인계서 — PM (`pm`)
 
 저장소 구조·문서·도구를 정리하고 역할 사이의 일 흐름을 관리하는 역할(2026-12-01 개발자 지정). 게임 동작은 바꾸지 않는다. 역할 이름(작업 카드): `pm`.
-**이 파일과 아래 '읽을 것'만 읽는다.** 다른 역할의 문서(`docs/roles/implementer.md`, `docs/art/*`)는 역할 체계를 고칠 때만 연다. 대화를 마치기 전에 '지금 상태'를 갱신한다(`vp-wrapup`). 절차는 스킬: `vp-cleanup`(정리 순서 — 반드시) · `vp-agents` · `vp-cards` · `vp-src-lock`(`src/`를 건드릴 때) · `vp-merge-release`.
+**이 파일과 아래 '읽을 것'만 읽는다.** 다른 역할의 문서(`docs/roles/implementer.md`, `docs/art/*`)는 역할 체계를 고칠 때만 연다. 대화를 마치기 전에 '지금 상태'를 갱신한다(`vp-wrapup`). 절차는 스킬: `vp-cleanup`(정리 순서 — 반드시) · `vp-agents`(에이전트를 부를 때만) · `vp-cards` · `vp-src-lock`(`src/`를 건드릴 때) · `vp-merge-release`.
 
 ## 시작할 때 (순서대로)
 1. `python3 tools/tasks.py --inbox pm` — 내게 온 정리 요청(다른 역할이 낸 카드, 하나는 `--id`).
