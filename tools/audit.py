@@ -15,14 +15,18 @@ from collections import Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # 역할별 시작 때 읽는 문서(CLAUDE.md 역할표 · 역할 문서 '시작할 때'와 맞출 것)
+# 시작 읽기 = 이 문서들 + 늘 읽히는 스킬 설명(.claude/skills/*/SKILL.md 머리말 description) 합계
+SKILLS = '.claude/skills'
 ROLE_START = {
-    'implementer': ['CLAUDE.md', 'docs/PLUGINS.md', 'docs/roles/implementer.md'],
-    'pm': ['CLAUDE.md', 'docs/PLUGINS.md', 'docs/roles/pm.md'],
-    'art-director': ['CLAUDE.md', 'docs/PLUGINS.md', 'docs/art/RULES_ART.md', 'docs/art/HANDOFF_ART.md'],
+    'implementer': ['CLAUDE.md', SKILLS + '/vp-start/SKILL.md', 'docs/roles/implementer.md'],
+    'pm': ['CLAUDE.md', SKILLS + '/vp-start/SKILL.md', 'docs/roles/pm.md'],
+    'art-director': ['CLAUDE.md', SKILLS + '/vp-start/SKILL.md', 'docs/art/RULES_ART.md', 'docs/art/HANDOFF_ART.md'],
 }
 # 이름: (한도, '막음'|'경고')
 BUDGET = {
     'CLAUDE.md 바이트': (3072, '막음'),
+    '스킬 설명 합계': (2600, '경고'),          # 모든 대화가 늘 읽음 — 스킬 하나 설명은 짧게
+    '스킬 본문 최대': (6000, '경고'),          # 스킬 하나를 쓸 때 읽는 양
     '시작 읽기 implementer': (12000, '경고'),
     '시작 읽기 pm': (10000, '경고'),
     '시작 읽기 art-director': (12000, '경고'),
@@ -66,12 +70,26 @@ def order(root):
     return out
 
 
+def skills(root):
+    """(이름, 설명 바이트, 본문 바이트) — 설명은 늘 읽히고 본문은 쓸 때만."""
+    out, d = [], os.path.join(root, SKILLS)
+    for n in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        t = rd(root, f'{SKILLS}/{n}/SKILL.md')
+        m = re.search(r'^description:\s*(.+)$', t, re.M)
+        out.append((n, len(m.group(1).encode()) if m else 0, len(t.encode())))
+    return out
+
+
 def collect(root):
     r = {}
     # ---- 문서
     r['CLAUDE.md 바이트'] = len(rd(root, 'CLAUDE.md').encode())
+    sk = skills(root)
+    r['스킬 수'] = len(sk)
+    r['스킬 설명 합계'] = sum(x[1] for x in sk)
+    r['스킬 본문 최대'] = max([x[2] for x in sk] or [0])
     for role, fs in ROLE_START.items():
-        r['시작 읽기 ' + role] = sum(len(rd(root, f).encode()) for f in fs)
+        r['시작 읽기 ' + role] = sum(len(rd(root, f).encode()) for f in fs) + r['스킬 설명 합계']
     mds = md_files(root)
     broken = []
     names = set()
