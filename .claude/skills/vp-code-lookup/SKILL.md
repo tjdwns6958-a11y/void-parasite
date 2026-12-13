@@ -28,7 +28,7 @@ src/scene/                장면 G의 메서드(영역별). monsters/ = 일반 �
 src/sys/                  VPS(소리) · VPPAD(패드) · VPDEX(도감)
 src/hooks/                G.prototype 감싸기(소리·끝 화면·패드·도감…) — 순서 중요
 assets/<묶음>/<키>.png     그림. 코드에서는 'asset:<묶음>/<키>.png'
-tools/                    build.py · dupcheck.py · codemap.py · tasks.py · audit.py · test/ · art/
+tools/                    build.py · dupcheck.py · codemap.py · tasks.py · audit.py · test/ · art/ · v116_sdf/(그림 시안 렌더러)
 archive/                  옛 패치(dev/vNNN)·일회성 스크립트·옛 DEVLOG·옛 HANDOFF
 ```
 - 몬스터 AI는 `this[m.k + 'AI']` 이름 규칙(낫그늘만 `khaAI2`).

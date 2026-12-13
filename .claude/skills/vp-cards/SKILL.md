@@ -44,7 +44,7 @@ feedback:
 ## 각 역할이 고치는 곳
 - `art-director`: 새 카드, `spec`·`evidence`·`acceptance`. 다른 역할의 `feedback`은 지우지 않는다.
 - `pm`: 받은 카드 처리·`status` 변경, 다른 곳 요청을 카드로 옮김.
-- `implementer`: `status` `todo → doing → review → done`, 본문에 `구현: vNNN — …`. `spec`을 바꿔야 하면 고치지 말고 `feedback`에 `role: implementer`로.
+- `implementer`: 할 일은 우선순위 순, `depends_on`이 끝난 것부터. `spec`대로 구현하고 끝나면 `acceptance`로 확인. `status` `todo → doing → review → done`, 본문에 `구현: vNNN — …`. `spec`을 바꿔야 하면 고치지 말고 `feedback`에 `role: implementer`로.
 - `eco-reviewer`·`ux-reviewer`: `feedback`에 자기 역할로 한 줄씩.
 - `developer`: `DEC-*` 카드에 결정을 적고 `done`.
 

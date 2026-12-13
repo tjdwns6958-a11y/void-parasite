@@ -13,7 +13,7 @@ description: 공허 기생충 커밋·PR·머지, 게임 공개 배포 때 — �
 ## 머지 (개발자 개입 최소 — 2026-12-01 개발자 결정)
 - 구현 PR: **총괄이 직접 머지.** 조건: `tools/test/run.sh` 통과 · 검토 지적 반영 · 충돌 없음. 머지한 뒤 잠금 줄을 지운다(`vp-src-lock`).
 - PM PR(문서·도구): 충돌 없음 · `python3 tools/audit.py --gate` 통과 → PM이 머지. 정리 PR은 머지 전 `doc-fidelity-reviewer` **반드시**(`vp-cleanup`). `src/`를 바꾼 PR은 `run.sh` 통과 뒤.
-- 아트 PR: 그림·카드·`docs/art/`만. 아트 디렉터는 `src/`·`index.html`·빌드를 머지하지 않는다.
+- 아트 PR: 그림·카드·`docs/art/`만. `tools/tasks.py --check` 통과·충돌 없음이면 **아트 디렉터가 직접 머지**. 아트 디렉터는 `src/`·`index.html`·빌드가 든 PR은 머지하지 않는다(총괄 몫).
 
 ## 공개 (반드시 머지한 뒤 `main`에서만 · 공개 배포 여부는 개발자에게 묻는다)
 1. `python3 tools/build.py --min` → `dist/index.html`(줄 앞 공백·주석 줄 제거, 약 1.0MB). 시험은 보통 빌드(`index.html`)로 한다.

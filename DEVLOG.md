@@ -228,3 +228,13 @@
 - 개발자 승인(2026-12-02)으로 공개 링크(slug `c6eecabb-06ef-4ea9-86f0-7f1e2915759f`)를 `main` v164 빌드(`build.py --min`, 1.01MB)로 갱신했다. 페이지 기록에 v151이 남아 있다.
 - 공개본에 새로 들어간 것: v152~v164 — 출시 UI(R01~R12), 출구 금색·산호·결정 기둥, 탈피 창·엔딩 연출, 최종 보스 방 소품, 입력 방식별 안내, 발열 줄이기(화질 3단·프레임 상한 수정). 시험용 비공개 페이지(`3apXnJJFXc5wr6AoEPnc7i`)는 같은 v164.
 
+
+## 160. [PM] 스킬 개편 — 절차를 스킬로, 코드 지도·DEVLOG 나눔 (2026-12-13)
+- 개발자 요청: 방대한 규칙·토큰 낭비를 스킬·시스템으로 대체, 목표는 문서 읽기·불러오기 효율과 구조의 분업화. 기준 커밋 `3290a85`, 브랜치 `pm/skills-overhaul`.
+- 스킬 11개(`.claude/skills/vp-*`, 설명만 늘 읽히고 본문은 쓸 때만): start · wrapup · src-lock · cards · build-test · merge-release · agents · cleanup · art-loop · code-lookup · game-rules. `CLAUDE.md` 3.0→2.1KB, 규칙은 한 곳에 두고 스킬 이름으로 가리킴.
+- 옮긴 문서: `docs/PLUGINS.md`→`vp-start` · `docs/AGENT_USE.md`→`vp-agents`·`vp-cleanup` · `docs/roles/implementer_ref.md`→`vp-game-rules`·`vp-code-lookup`·`vp-build-test`·`vp-merge-release` · `docs/tasks/README.md`→`vp-cards`(원본은 모두 `archive/docs/`). HANDOFF_ART 1·2·4·5·6절 → RULES_ART·`vp-art-loop`.
+- 도구: `codemap.py`가 색인 `docs/CODEMAP.md`(65→14KB) + `docs/codemap/` 7개로 나눠 씀 · `tasks.py --id`(카드 1장 4KB, 옛 `--owner implementer --full`은 28KB) · `audit.py` '스킬 설명 합계'·'스킬 본문 최대' 예산, 시작 읽기에 스킬 설명 포함.
+- DEVLOG 126~150절 본문 → `archive/DEVLOG_126-150절.md`(요약표 남김), 63→28KB.
+- 정정(계획 밖이라 따로 적음): `docs/art/PIPELINE.md` 머지 주체를 2026-12-01 개발자 결정(총괄 머지, 공개 여부만 개발자)에 맞춤 · HANDOFF_ART의 R09(v158에서 끝남)를 할 일에서 뺌 · PM-07은 PM이 처리 → `review`(아트팀 확인).
+- 계측(전→후): 시작 읽기 구현 11.8→11.1KB · PM 9.8→9.9KB · 아트 17.0→11.7KB · 구현 카드 1장 처리 56→32KB · PM 정리 1회 16.3→18.2KB(늘어남 — 스킬 설명 1.3KB 고정 비용) · 코드 지도 65→14KB.
+- 확인: `audit.py --gate` · `tasks.py --check` · `codemap.py --check`(메서드 529개 보존) · 빌드 결과 `index.html` 변화 없음 · 옛 문서 토큰 192줄 중 189줄 보존(3줄은 상태 덮어쓰기·같은 뜻 명령) · `doc-fidelity-reviewer` 1차 지적 8개 반영.
