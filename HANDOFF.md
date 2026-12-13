@@ -1,10 +1,10 @@
 # 인수인계 (HANDOFF)
 
-인수인계서는 **역할별로 나뉘어 있다.** 자기 역할의 문서만 읽는다(토큰 절약). 각 역할은 대화를 마치기 전에 자기 문서의 '지금 상태'를 갱신한다.
+인수인계서는 **역할별로 나뉘어 있다.** 자기 역할의 문서만 읽는다(토큰 절약). 반복 절차(시작·마무리·잠금·카드·빌드·머지·에이전트·정리·아트)는 `.claude/skills/vp-*` 스킬로 나뉘어 필요할 때만 읽힌다(2026-12-13). 각 역할은 대화를 마치기 전에 자기 문서의 '지금 상태'를 갱신한다.
 
 | 역할 | 읽을 문서 (순서대로) | 받은 일 |
 |---|---|---|
-| 총괄·구현 | `docs/roles/implementer.md` (참고는 `implementer_ref.md`, 필요한 절만) | `python3 tools/tasks.py --inbox implementer` |
+| 총괄·구현 | `docs/roles/implementer.md` (절차는 `.claude/skills/vp-*` 스킬, 쓸 때만) | `python3 tools/tasks.py --inbox implementer` |
 | 아트 디렉터 `[아트팀]` | `docs/art/RULES_ART.md` → `docs/art/HANDOFF_ART.md` | `python3 tools/tasks.py --inbox art-director` |
 | PM | `docs/roles/pm.md` | `python3 tools/tasks.py --inbox pm` |
 | 개발자(사람) | 이 표 · `docs/tasks/INDEX.md` | `python3 tools/tasks.py --inbox developer`(결정 대기) |

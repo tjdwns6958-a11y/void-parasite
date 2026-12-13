@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""docs/CODEMAP.md 만들기 — src/의 주석에서 파일별 메서드·함수 목록과 한 줄 설명을 모은다.
+"""코드 지도 만들기 — src/의 주석에서 파일별 메서드·함수 목록과 한 줄 설명을 모은다.
+출력: docs/CODEMAP.md(색인·구조·명령·몬스터·생태 — 작음) + docs/codemap/<영역>.md(파일별 메서드 목록, 영역별로 나눔).
+찾을 때: grep -rn "메서드이름" docs/codemap/   (통째로 읽지 않는다)
 메서드 설명 = 메서드 바로 위 주석 줄. 메서드를 새로 만들면 위에 '// 한 줄 설명'을 달고 이것을 다시 돌린다.
-사용: python3 tools/codemap.py          (docs/CODEMAP.md 다시 씀)
+사용: python3 tools/codemap.py          (docs/CODEMAP.md·docs/codemap/ 다시 씀)
       python3 tools/codemap.py --check  (설명 없는 메서드가 있으면 실패)
 """
 import os, re, sys
@@ -93,9 +95,26 @@ MONSTERS = [  # 키, 이름, AI 메서드, 파일
     ('sw', '최종 보스 · 한 몸의 무리', 'swAI', 'scene/bosses/sw.js'),
 ]
 
+AREAS = [  # (영역 파일, 제목, 경로 판정)
+    ('scene_play', '장면 — 핵심·플레이어·진화', lambda r: re.match(r'scene/(core|player|evolve)', r)),
+    ('scene_ui', '장면 — 화면·HUD·엔딩', lambda r: re.match(r'scene/(ui_|hud|dex_screen|ending)', r)),
+    ('scene_world', '장면 — 생태·바닥·연출', lambda r: re.match(r'scene/(eco|floor|art_fx)', r)),
+    ('monsters', '일반 몬스터 AI', lambda r: r.startswith('scene/monsters/')),
+    ('bosses', '중간·최종 보스', lambda r: r.startswith('scene/bosses/')),
+    ('sys_hooks', '소리·패드·도감·훅·시작', lambda r: r.startswith(('sys/', 'hooks/')) or r == 'core/main.js'),
+    ('base', '설정·생태 데이터·그림·텍스처·구역 생성', lambda r: True),
+]
+
+
+def area(rel):
+    for k, t, f in AREAS:
+        if f(rel): return k
+
+
 HEAD = """# 코드 지도 (CODEMAP)
 
 > 이 파일은 `python3 tools/codemap.py`가 만든다. 손으로 고치지 말고 소스 주석을 고친 뒤 다시 돌린다.
+> **이 파일은 색인이다.** 메서드 목록은 영역별 `docs/codemap/<영역>.md` — 찾을 때 `grep -rn "이름" docs/codemap/`(통째로 읽지 않는다).
 > 메서드 설명 = 소스에서 메서드 바로 위 `// 한 줄 설명`. `[훅: 파일]` = `src/hooks/`의 그 파일이 이 메서드를 감싼다(동작이 메서드 본문 밖에서 더해짐).
 
 ## 구조 한눈에
@@ -162,7 +181,7 @@ localStorage 키(이름을 바꾸면 플레이어 기록이 사라진다): {keys
 def main():
     od = order()
     hk = hooked(od)
-    idx = ['## 파일 색인 (한 줄씩 · 메서드 목록은 아래 \'파일별 목록\')\n\n', '- `src/boot.js` — 멈춤 대책·오류 보고·전체 화면·렌더 배율\n']
+    idx = ['## 파일 색인 (한 줄씩 · 메서드 목록은 `docs/codemap/<영역>.md`)\n\n', '- `src/boot.js` → base — 멈춤 대책·오류 보고·전체 화면·렌더 배율\n']
     for rel, inside in od:
         first = rd(rel).split('\n', 1)[0].lstrip('/ ').strip()
         if inside:
@@ -170,40 +189,45 @@ def main():
             first = f'G 메서드 {len(ms)}개: '  + ' '.join(n for n, *_ in ms[:6]) + (' …' if len(ms) > 6 else '')
         elif rel.startswith('hooks/') and '[훅]' in first:
             first = '훅 — 감싸는 메서드: ' + first.rsplit(':', 1)[1].strip()
-        idx.append(f'- `src/{rel}` — {first}\n')
+        idx.append(f'- `src/{rel}` → {area(rel)} — {first}\n')
     md = [HEAD.replace('## 구조 한눈에', ''.join(idx) + '\n## 구조 한눈에', 1)]
     for k, nm, ai, f in MONSTERS:
         md.append(f'| `{k}` | {nm} | `{ai}` (`src/{f}`) | {" ".join(ai_states(f, ai)) or "—"} |\n')
     nrel = len(re.findall(r"\['\w+',\s*'\w+'\]", rd('eco/data.js')))
     keys = sorted(set(re.findall(r"'(vp_[a-z]+)'", ''.join(rd(f) for f, _ in od) + rd('boot.js'))))
     md.append(ECO.replace('{n}', str(nrel)).replace('{keys}', ' · '.join(f'`{k}`' for k in keys)))
-    md.append('\n## 파일별 목록\n')
+    parts = {k: [] for k, _, _ in AREAS}
     missing, total = [], 0
-    md.append('\n### `src/boot.js` (첫 `<script>`, Phaser보다 먼저)\n\n멈춤 대책·오류 보고·전체 화면·렌더 배율.\n')
+    parts['base'].append('\n### `src/boot.js` (첫 `<script>`, Phaser보다 먼저)\n\n멈춤 대책·오류 보고·전체 화면·렌더 배율.\n')
     for rel, inside in od:
         first = rd(rel).split('\n', 1)[0].lstrip('/ ').strip()
+        out_ = parts[area(rel)]
         if inside:
             ms = methods(rel); total += len(ms)
-            md.append(f'\n### `src/{rel}` — G 메서드 {len(ms)}개\n\n')
+            out_.append(f'\n### `src/{rel}` — G 메서드 {len(ms)}개\n\n')
             for n, args, c, ln in ms:
                 if not c: missing.append(f'src/{rel}:{ln} {n}')
                 h = f' [훅: {", ".join(hk[n])}]' if n in hk else ''
-                md.append(f'- `{n}({args})` — {c or "(설명 없음)"}{h}\n')
+                out_.append(f'- `{n}({args})` — {c or "(설명 없음)"}{h}\n')
         else:
-            md.append(f'\n### `src/{rel}`\n\n{first}\n')
+            out_.append(f'\n### `src/{rel}`\n\n{first}\n')
             ts = tops(rel)
             if rel.startswith('hooks/'):
                 continue
             if ts and not rel.startswith('assets/'):
-                md.append('\n' + ' · '.join(f'`{n}`' for n, c, ln in ts) + '\n')
+                out_.append('\n' + ' · '.join(f'`{n}`' for n, c, ln in ts) + '\n')
+    md.append('\n## 영역 파일\n\n' + ''.join(f'- `docs/codemap/{k}.md` — {t}\n' for k, t, _ in AREAS))
     md.append(f'\n---\nG 메서드 {total}개 · 설명 없는 메서드 {len(missing)}개\n')
-    out = os.path.join(ROOT, 'docs', 'CODEMAP.md')
     if '--check' in sys.argv:
         if missing:
             print('설명 없는 메서드:\n' + '\n'.join(missing)); sys.exit(1)
         print(f'메서드 {total}개 모두 설명 있음'); return
-    open(out, 'w', encoding='utf-8').write(''.join(md))
-    print(f'docs/CODEMAP.md · 메서드 {total}개 · 설명 없음 {len(missing)}개')
+    open(os.path.join(ROOT, 'docs', 'CODEMAP.md'), 'w', encoding='utf-8').write(''.join(md))
+    d = os.path.join(ROOT, 'docs', 'codemap'); os.makedirs(d, exist_ok=True)
+    for k, t, _ in AREAS:
+        open(os.path.join(d, k + '.md'), 'w', encoding='utf-8').write(
+            f'# 코드 지도 — {t}\n\n> `python3 tools/codemap.py`가 만든다. 손으로 고치지 않는다. 색인은 `docs/CODEMAP.md`.\n' + ''.join(parts[k]))
+    print(f'docs/CODEMAP.md + docs/codemap/ {len(AREAS)}개 · 메서드 {total}개 · 설명 없음 {len(missing)}개')
 
 
 if __name__ == '__main__':

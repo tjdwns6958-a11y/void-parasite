@@ -1,5 +1,7 @@
 # 총괄·구현 참고 (`implementer_ref`)
 
+> **보관본(2026-12-13 [PM] 스킬 개편).** 내용은 `.claude/skills/vp-game-rules`·`vp-code-lookup`·`vp-build-test`·`vp-merge-release`로 옮겼다. 이 파일은 고치지 않는다.
+
 `docs/roles/implementer.md`(필수)에서 옮겨 온 참고 내용. **통째로 읽지 않는다** — `grep -n "^## \|^### " docs/roles/implementer_ref.md`로 필요한 절만.
 
 ## 게임 개요

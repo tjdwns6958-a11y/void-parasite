@@ -5,6 +5,7 @@
   python3 tools/tasks.py --inbox implementer                  # 역할의 받은 일(맡은 것 + 내 검토 대기)
   python3 tools/tasks.py --owner implementer --status todo   # 구현 대화가 할 일
   python3 tools/tasks.py --review eco-reviewer               # 생태 검토가 필요한 카드
+  python3 tools/tasks.py --id PM-08              # 카드 하나만 전부(--full은 걸린 카드 전부라 길다)
   python3 tools/tasks.py --check             # 필드·역할·상태·참조 검사
   python3 tools/tasks.py --index             # docs/tasks/INDEX.md 다시 만들기
 """
@@ -72,8 +73,12 @@ def index(T):
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--inbox', help='역할의 받은 일: 맡은 카드(끝나지 않은 것) + 내 검토를 기다리는 카드'); ap.add_argument('--owner'); ap.add_argument('--status'); ap.add_argument('--review'); ap.add_argument('--from', dest='frm')
-ap.add_argument('--check', action='store_true'); ap.add_argument('--index', action='store_true'); ap.add_argument('--full', action='store_true')
+ap.add_argument('--check', action='store_true'); ap.add_argument('--index', action='store_true'); ap.add_argument('--full', action='store_true'); ap.add_argument('--id', help='카드 하나만 전부 보기')
 a = ap.parse_args(); T = load()
+if a.id:
+    S = [d for d in T if d['id'] == a.id]
+    if not S: sys.exit(f'카드 없음: {a.id}')
+    print(yaml.safe_dump({k: v for k, v in S[0].items() if not k.startswith('_')}, allow_unicode=True, sort_keys=False, width=200)); sys.exit(0)
 if a.check: sys.exit(1 if check(T) else 0)
 if a.index: index(T); sys.exit(0)
 if a.inbox:
