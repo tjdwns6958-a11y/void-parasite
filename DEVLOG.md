@@ -238,3 +238,6 @@
 - 정정(계획 밖이라 따로 적음): `docs/art/PIPELINE.md` 머지 주체를 2026-12-01 개발자 결정(총괄 머지, 공개 여부만 개발자)에 맞춤 · HANDOFF_ART의 R09(v158에서 끝남)를 할 일에서 뺌 · PM-07은 PM이 처리 → `review`(아트팀 확인).
 - 계측(전→후): 시작 읽기 구현 11.8→11.1KB · PM 9.8→9.9KB · 아트 17.0→11.7KB · 구현 카드 1장 처리 56→32KB · PM 정리 1회 16.3→18.2KB(늘어남 — 스킬 설명 1.3KB 고정 비용) · 코드 지도 65→14KB.
 - 확인: `audit.py --gate` · `tasks.py --check` · `codemap.py --check`(메서드 529개 보존) · 빌드 결과 `index.html` 변화 없음 · 옛 문서 토큰 192줄 중 189줄 보존(3줄은 상태 덮어쓰기·같은 뜻 명령) · `doc-fidelity-reviewer` 1차 지적 8개 반영.
+- 검토 2건(외부 시니어 리뷰어 7.5/10 · `doc-economy-reviewer`) 반영: `vp-start`의 개발자 결정 원문을 `references/decisions.md`로(본문엔 요점 한 줄) · `vp-cleanup` 맨 위에 순서 요약 5줄 · `implementer.md` '지금 상태' 긴 줄을 항목으로 나눔(헤더 날짜 정정) · PM 시작 지시에서 `vp-agents`는 '에이전트를 부를 때만'. 시작 읽기 구현 11.2→10.4KB · PM 10.0→9.4KB · 아트 11.7→11.1KB. 재검증 통과.
+- 제안만 하고 안 한 것(위험·효과 불확실): 스킬 합치기(`vp-impl-cycle`) · `audit.py`에 doc-fidelity 보고서 검사 · 대표 질문 10개로 스킬 호출 정확도 시험 · `docs/codemap/bosses.md` 19KB를 더 쪼개기.
+
